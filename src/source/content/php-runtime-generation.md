@@ -17,7 +17,7 @@ A PHP runtime generation is the operating system and set of system libraries you
 
 Pantheon introduces a new generation when a new operating system release becomes available, and removes the oldest generation once its operating system reaches the end of security support.
 
-## Available Generations
+## Available generations
 
 | Generation | Operating System | Status | Details |
 |------------|------------------|--------|---------|
@@ -25,7 +25,7 @@ Pantheon introduces a new generation when a new operating system release becomes
 | **Generation 2** | Debian 12 | Default until the Generation 3 rollout | [PHP Runtime Generation 2](/php-runtime-generation-2) |
 | **Generation 1** | CentOS 8 | Removed April 2026 | — |
 
-## Choose a Generation
+## Choose a generation
 
 Set the `php_runtime_generation` property in your site's `pantheon.yml` file:
 
@@ -40,7 +40,7 @@ The setting is deployed with your code, so you can test it before it reaches Liv
 
 To go back, remove the line to use the platform default.
 
-## Check an Environment's Generation
+## Check an environment's generation
 
 The PHP runtime generation is set per environment. Use any of the following:
 
@@ -48,6 +48,6 @@ The PHP runtime generation is set per environment. Use any of the following:
 * The Terminus command `terminus env:list <site> --fields=id,php_runtime_generation,php_version`. This requires Terminus 4.1.0+.
 * The environment's Status page in the Pantheon Dashboard, in the Software Versions block.
 
-## Reporting Issues
+## Reporting issues
 
 [Contact support](/guides/support/contact-support) if you encounter any issues with a PHP runtime generation. Include the generation number (for example, "PHP Runtime Generation 3") and the affected site and environment in your message.

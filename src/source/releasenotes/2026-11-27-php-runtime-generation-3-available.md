@@ -7,13 +7,13 @@ description: "PHP Runtime Generation 3 runs PHP on Debian 13 and is available to
 
 [PHP Runtime Generation 3](/php-runtime-generation-3) runs your site's PHP on Debian 13. Debian 12, which Generation 2 runs on, stopped receiving regular security updates on July 11, 2026 and now has only limited Long Term Support (LTS) until June 30, 2028. Generation 3 is available to opt into now. New sites will use it from January 2027, and existing sites will be upgraded in March 2027.
 
-## What's New
+## What's new
 
 - Debian 13, which receives regular security updates until August 2028 and LTS until June 30, 2030
-- OpenSSL 3.5, curl 8.14 and ICU 76
+- OpenSSL 3.5, curl 8.14, and ICU 76
 - The same PHP versions (5.6 to 8.5) and PHP extension versions as Generation 2
 
-### What's Changing?
+### What's changing?
 
 - The oauth extension is not available for PHP 5.6 and 7.0
 - Sorting text with PHP's `Collator` may return a different order (ICU 76)
@@ -21,7 +21,7 @@ description: "PHP Runtime Generation 3 runs PHP on Debian 13 and is available to
 
 Review the [full list of changes](/php-runtime-generation-3#known-changes-and-requirements).
 
-## Action Recommended
+## Action recommended
 
 Test your site on Generation 3 before the rollout reaches it. Add the following to `pantheon.yml` on Dev or a Multidev environment:
 
@@ -31,7 +31,7 @@ php_runtime_generation: 3
 
 Once your site works, deploy to Test and Live. Sites cannot opt out of the March 2027 rollout, so test before then and [contact support](/guides/support/contact-support) if you find an issue.
 
-## Rollout Timeline
+## Rollout timeline
 
 | Phase | Date | Details |
 |-------|------|---------|

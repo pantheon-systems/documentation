@@ -17,7 +17,7 @@ PHP Runtime Generation 3 runs your site's PHP on Debian 13, the current Debian r
 
 PHP versions and PHP extension versions are the same as Generation 2. The changes are in the operating system and its system libraries.
 
-## Why We Are Upgrading
+## Why we are upgrading
 
 Debian 12 reached the end of its regular support on July 11, 2026. It no longer receives point releases or updates from the Debian Security Team, only limited [Long Term Support (LTS)](https://wiki.debian.org/LTS) until June 30, 2028. Debian 13 is the current Debian release.
 
@@ -28,10 +28,10 @@ Debian 12 reached the end of its regular support on July 11, 2026. It no longer 
 
 Generation 3 also brings:
 
-- Newer system libraries, including OpenSSL 3.5, curl 8.14 and ICU 76.
+- Newer system libraries, including OpenSSL 3.5, curl 8.14, and ICU 76.
 - The same PHP versions (5.6 to 8.5) with Long Term Support (LTS) coverage for end-of-life versions.
 
-## Rollout Timeline
+## Rollout timeline
 
 | Phase | Date | Details |
 |-------|------|---------|
@@ -41,7 +41,7 @@ Generation 3 also brings:
 
 After the rollout, Generation 3 is the default for all sites.
 
-## Try Generation 3
+## Try generation 3
 
 Add the following to your site's `pantheon.yml`, commit it to Dev or a Multidev environment and test your site:
 
@@ -53,16 +53,16 @@ Once you have confirmed your site works, deploy to Test and Live. Generation 3 i
 
 Until the March 2027 rollout, you can return to Generation 2 by removing the line. See [PHP Runtime Generations](/php-runtime-generation) for how the setting works.
 
-## Known Changes and Requirements
+## Known changes and requirements
 
-### Not Available on Generation 3
+### Not available on generation 3
 
 | Item | Generation 2 | Generation 3 |
 |------|--------------|--------------|
 | **oauth extension** | Available for all PHP versions | Not available for PHP 5.6 and 7.0 |
 | **Solr 3 with Drupal 8+** | Not supported | Not supported. Upgrade to [Solr 8](/guides/pantheon-search/solr-drupal/solr-drupal) before opting in; `pantheon.yml` is rejected otherwise. |
 
-### OS Packages and Libraries
+### OS packages and libraries
 
 | Package | Generation 2 | Generation 3 | Who may notice |
 |---------|--------------|--------------|----------------|
@@ -77,11 +77,11 @@ Until the March 2027 rollout, you can return to Generation 2 by removing the lin
 
 File paths are unchanged. Paths such as `/opt/pantheon/imagemagick/bin` and `/usr/local/bin/gs` continue to work.
 
-## Frequently Asked Questions
+## Frequently asked questions
 
 ### Q: How can I determine which PHP runtime a site environment is using?
 
-See [Check an Environment's Generation](/php-runtime-generation#check-an-environments-generation).
+See [Check an environment's generation](/php-runtime-generation#check-an-environments-generation).
 
 ### Q: Will I need to make changes to my website?
 
@@ -91,6 +91,6 @@ Most sites need no changes. Review the [Known Changes](#known-changes-and-requir
 
 No. All sites are upgraded to Generation 3 by March 31, 2027, and the rollout has no exclusions. Test your site on Generation 3 before March 2027 and [contact support](/guides/support/contact-support) if you find an issue.
 
-## Reporting Issues
+## Reporting issues
 
 [Contact support](/guides/support/contact-support) if you encounter any issues with PHP Runtime Generation 3. Provide a detailed report and include "PHP Runtime Generation 3" in your message.

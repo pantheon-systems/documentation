@@ -83,8 +83,8 @@ The previous generation (Generation 1) was removed in April 2026.
 
 ### Q: How can I determine which PHP runtime a site environment is using?
 
-See [Check an Environment's Generation](/php-runtime-generation#check-an-environments-generation).
+See [Check an environment's generation](/php-runtime-generation#check-an-environments-generation).
 
-### Q: Can I stay on Generation 2 after the Generation 3 rollout?
+### Q: Can I stay on generation 2 after the generation 3 rollout?
 
 No. All sites are upgraded to Generation 3 by March 31, 2027. See [Can my site be excluded from the rollout?](/php-runtime-generation-3#q-can-my-site-be-excluded-from-the-rollout)
