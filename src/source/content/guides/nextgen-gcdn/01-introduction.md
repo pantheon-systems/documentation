@@ -21,7 +21,9 @@ Pantheon's next-generation GCDN provides the same caching and content delivery y
 
 <Alert title="Special instructions for Advanced Global CDN (AGCDN) sites" type="info">
 
-If your site uses [Advanced Global CDN (AGCDN)](/guides/agcdn), Pantheon coordinates the upgrade with you. Don't start it yourself from the dashboard or with Terminus, because Pantheon needs to upload your AGCDN configuration first. Pantheon Support will open a support ticket and email you by December 15, 2026. You can also [contact Pantheon Support](/guides/support/contact-support/) or your Account Team to get started sooner.
+If your site uses [Advanced Global CDN (AGCDN)](/guides/agcdn) and you're already working with Pantheon on your migration, keep going. This guidance is for AGCDN sites that haven't started.
+
+If you haven't started, Pantheon coordinates the upgrade with you. Don't start a self-service upgrade from the dashboard or with Terminus, because Pantheon needs to upload your AGCDN configuration first. Pantheon Support will open a support ticket and email you by December 15, 2026. You can also [contact Pantheon Support](/guides/support/contact-support/) or your Account Team to get started sooner.
 
 </Alert>
 
@@ -173,7 +175,7 @@ Caching behavior is the same as the legacy GCDN. Your existing caching configura
 
 ### Eligibility
 
-Next-gen GCDN is available to all sites on the platform. Sites that use [Advanced Global CDN (AGCDN)](/guides/agcdn) have special instructions: Pantheon coordinates the upgrade with you, so don't start it from the dashboard or with Terminus on your own. Pantheon Support will open a support ticket and email you by December 15, 2026 to schedule the upgrade.
+Next-gen GCDN is available to all sites on the platform. Sites that use [Advanced Global CDN (AGCDN)](/guides/agcdn) have special instructions. If you're already working with Pantheon on your AGCDN migration, keep going. If you haven't started, Pantheon coordinates the upgrade with you, so don't start a self-service upgrade from the dashboard or with Terminus. Pantheon Support will open a support ticket and email you by December 15, 2026 to schedule the upgrade.
 
 ## Known Limitations
 

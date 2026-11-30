@@ -39,17 +39,19 @@ Yes. Sites using [customer-provided TLS certificates](/custom-certificates) are 
 
 ### I use AGCDN. What should I do?
 
-Pantheon coordinates the upgrade for AGCDN sites. You can't start it on your own. The upgrade button doesn't appear on the site dashboard until you've spoken with Pantheon, and you shouldn't run `terminus gcdn:upgrade` either, because Pantheon needs to upload your AGCDN configuration first.
+If you're already working with Pantheon on your AGCDN migration, keep going. The rest of this answer is for AGCDN sites that haven't started.
+
+Pantheon coordinates the upgrade for AGCDN sites, so don't start a self-service upgrade on your own. The upgrade button doesn't appear on the site dashboard until you've spoken with Pantheon, and you shouldn't run `terminus gcdn:upgrade` either, because Pantheon needs to upload your AGCDN configuration first.
 
 Pantheon Support will open a support ticket and email you by December 15, 2026 to schedule the upgrade. You can also [contact Pantheon Support](/guides/support/contact-support/) or your Account Team at any time to get started sooner.
 
 Your current AGCDN configuration continues to work in the meantime.
 
-If you started a self-service upgrade on an AGCDN site, do not change your DNS records. [Contact Pantheon Support](/guides/support/contact-support/) for next steps. If you already started your AGCDN migration with Pantheon, continue with that process.
+If you already ran the upgrade yourself on an AGCDN site, from the dashboard or with Terminus, do not change your DNS records. [Contact Pantheon Support](/guides/support/contact-support/) for next steps.
 
 ### What is the timeline for AGCDN to be supported?
 
-Pantheon Support will contact AGCDN customers by December 15, 2026 with a support ticket and an email to coordinate the upgrade. You don't need to wait for that message to ask about your site. [Contact Pantheon Support](/guides/support/contact-support/) or your Account Team.
+Pantheon Support will contact AGCDN customers by December 15, 2026 with a support ticket and an email to coordinate the upgrade. If you're already working with Pantheon on your migration, you don't need to wait for that message. If you haven't started, you don't need to wait to ask about your site either. [Contact Pantheon Support](/guides/support/contact-support/) or your Account Team.
 
 ### What changes when I migrate?
 
