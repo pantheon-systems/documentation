@@ -1,6 +1,7 @@
 ---
 title: "PHP Runtime Generation 3 (Debian 13) available; new sites from January 2027, existing sites in March 2027"
 published_date: "2026-11-27"
+published_at: ""
 categories: [infrastructure, action-required]
 description: "PHP Runtime Generation 3 runs PHP on Debian 13 and is available to opt into now. New sites use it from January 2027, and existing sites will be upgraded in March 2027."
 ---
