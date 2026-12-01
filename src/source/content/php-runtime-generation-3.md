@@ -62,7 +62,7 @@ Until the March 2027 rollout, you can return to Generation 2 by removing the lin
 | **oauth extension** | Available for all PHP versions | Not available for PHP 5.6 and 7.0 |
 | **Solr 3 with Drupal 8+** | Not supported | Not supported. Upgrade to [Solr 8](/guides/pantheon-search/solr-drupal/solr-drupal) before opting in; `pantheon.yml` is rejected otherwise. |
 
-### OS packages and libraries
+### Operating system packages and libraries
 
 | Package | Generation 2 | Generation 3 | Who may notice |
 |---------|--------------|--------------|----------------|
