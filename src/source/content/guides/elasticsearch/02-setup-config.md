@@ -122,7 +122,7 @@ If the sync fails with `pipeline with id [...] does not exist`, see [Document sy
 
 <Alert type="warning" title="Do Not Define ElasticPress Connection Constants">
 
-When Elasticsearch is active (you activate it as **Elasticsearch** on the **Add Ons** page of your Pantheon Dashboard; see [Activate Elasticsearch on Pantheon](#step-1-activate-elasticsearch-on-pantheon)), Pantheon defines `EP_HOST`, `EP_INDEX_PREFIX`, and `EP_CREDENTIALS` for you before `wp-config.php` loads. Do not define them again in `wp-config.php`. PHP ignores the second definition and logs an "already defined" warning, and frameworks such as Bedrock can turn that warning into an exception. While Elasticsearch is active, the Pantheon values stay in effect.
+When Elasticsearch is active on the **Add Ons** page of your Pantheon Dashboard (see [Activate Elasticsearch on Pantheon](#step-1-activate-elasticsearch-on-pantheon)), Pantheon defines `EP_HOST`, `EP_INDEX_PREFIX`, and `EP_CREDENTIALS` for you before `wp-config.php` loads. Do not define them again in `wp-config.php`. PHP ignores the second definition and logs an "already defined" warning, and frameworks such as Bedrock can turn that warning into an exception. While Elasticsearch is active, the Pantheon values stay in effect.
 
 </Alert>
 
