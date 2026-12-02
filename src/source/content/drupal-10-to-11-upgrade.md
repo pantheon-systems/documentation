@@ -65,7 +65,7 @@ Test the upgrade on a [Multidev](/guides/multidev) environment before it reaches
    terminus drush <site>.<multidev> -- updb -y
    ```
 
-1. Set the PHP and MariaDB versions in `pantheon.yml`:
+1. Set the PHP and MariaDB versions in `pantheon.yml`. PHP 8.3 is the minimum for Drupal 11. If the site already runs a later PHP version, keep it:
 
    ```yaml:title=pantheon.yml
    api_version: 1
