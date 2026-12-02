@@ -22,12 +22,6 @@ Drupal 10 reaches end of life on December 9, 2026. After that date, the Drupal s
 
 </Alert>
 
-<Alert title="Note" type="info">
-
-A guide for upgrading from Drupal 11 to Drupal 12 will be added soon.
-
-</Alert>
-
 ## Before you begin
 
 Be sure that you have:
