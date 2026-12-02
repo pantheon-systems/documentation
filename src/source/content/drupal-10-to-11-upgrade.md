@@ -205,4 +205,3 @@ The code was removed before the module was uninstalled. Restore the code, uninst
 - [Integrated Composer](/guides/integrated-composer)
 - [Multidev](/guides/multidev)
 - [PHP Versions](/guides/php/php-versions)
-- [Drupal 11.0.0 release notes](https://www.drupal.org/project/drupal/releases/11.0.0) on Drupal.org
