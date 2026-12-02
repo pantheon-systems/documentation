@@ -125,7 +125,6 @@ Test the upgrade on a [Multidev](/guides/multidev) environment before it reaches
    - `pantheon-systems/drupal-integrations`: `^11`
    - `drush/drush`: `^13`
    - `symfony/runtime`: Drupal 11.4 and later need `"symfony/runtime": true` in `config.allow-plugins`.
-   - `config.platform.php`: must match `pantheon.yml`.
 
    ```bash{promptUser: user}
    composer config allow-plugins.symfony/runtime true
