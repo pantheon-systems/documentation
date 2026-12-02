@@ -146,13 +146,14 @@ Test the upgrade on a [Multidev](/guides/multidev) environment before it reaches
    terminus drush <site>.<multidev> -- cr
    ```
 
-1. Export the configuration. This writes files to the code directory, so switch the Multidev to SFTP mode first. Then commit the files and switch back to Git mode:
+1. Export the configuration. This writes files to the code directory, so switch the Multidev to SFTP mode first. Then commit the files, switch back to Git mode, and pull the commit into your local clone:
 
    ```bash{promptUser: user}
    terminus connection:set <site>.<multidev> sftp
    terminus drush <site>.<multidev> -- cex -y
    terminus env:commit <site>.<multidev> --message="Export configuration"
    terminus connection:set <site>.<multidev> git
+   git pull origin <multidev>
    ```
 
 ## Test and deploy
