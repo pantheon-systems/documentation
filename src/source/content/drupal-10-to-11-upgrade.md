@@ -95,9 +95,12 @@ Test the upgrade on a [Multidev](/guides/multidev) environment before it reaches
 
    Then open **Reports** > **Upgrade Status** on the Multidev. It scans your contrib and custom code and lists what blocks the upgrade. Fix the deprecations it finds in custom code with Drupal Rector or by hand. See [Deprecation checking and correction tools](https://www.drupal.org/docs/upgrading-drupal/prepare-major-upgrade/deprecation-checking-and-correction-tools-to-prepare-for-a-new-drupal-major-version) on Drupal.org.
 
-1. Uninstall and remove the modules and themes that Drupal 11 removed from core, and any incompatible ones that are already uninstalled. Upgrade Status lists them.
+1. Handle the modules and themes that Drupal 11 removed from core. Upgrade Status lists them.
 
-   Drupal 11 removed these core modules: Actions UI, Activity Tracker, Book, Forum, Statistics, and Tour. If the site uses one, install its contrib replacement on Drupal 10 first. For the full list, see [Deprecated and obsolete extensions](https://www.drupal.org/docs/core-modules-and-themes/deprecated-and-obsolete-modules-and-themes) on Drupal.org.
+   Drupal 11 removed these core modules: Actions UI, Activity Tracker, Book, Forum, Statistics, and Tour. For the full list, see [Deprecated and obsolete extensions](https://www.drupal.org/docs/core-modules-and-themes/deprecated-and-obsolete-modules-and-themes) on Drupal.org.
+
+   - If the site uses one of these modules, keep it enabled and add its contrib replacement on Drupal 10, for example `composer require drupal/book`. Uninstalling the module deletes its data.
+   - If the site doesn't use one, uninstall it. Also remove any incompatible contrib modules and themes that you already uninstalled.
 
    Uninstall in the Drupal UI (**Extend** > **Uninstall**, and themes under **Appearance**) or with Terminus, then remove the code from your local clone:
 
