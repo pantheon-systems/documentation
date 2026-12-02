@@ -155,6 +155,8 @@ Test the upgrade on a [Multidev](/guides/multidev) environment before it reaches
 
 Before you deploy to an environment, [create a backup](/guides/backups/create-backups) of it if you want to keep its data. Always back up Live.
 
+You can merge and deploy from the Site Dashboard or with Terminus. The steps below use Terminus. For the Dashboard, see [Pantheon Workflow](/pantheon-workflow).
+
 1. Test the site on the Multidev environment against everything it does in production. Check that the status report and logs show no new errors, that all features work as before, and that add-ons and integrations behave as before.
 
 1. Merge the Multidev environment into Dev, run the database updates, import the configuration, and retest:
