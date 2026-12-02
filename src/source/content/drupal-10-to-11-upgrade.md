@@ -26,7 +26,8 @@ Drupal 10 reaches end of life on December 9, 2026. After that date, the Drupal s
 
 Be sure that you have:
 
-- A Composer-managed Drupal 10 site on Pantheon, updated to the latest 10.6 release. Drupal 11 needs 10.3.0 or newer, but 10.6 is the only Drupal 10 version that still receives security fixes, and that ends on December 9, 2026.
+- A Composer-managed Drupal 10.3 or later site on Pantheon that uses the [Pantheon Drupal Composer Managed](https://github.com/pantheon-upstreams/drupal-composer-managed) upstream. To check, run `terminus site:info <site>` and confirm that **Upstream** includes `drupal-composer-managed`.
+- All available [upstream updates](/core-updates#apply-upstream-updates-via-terminus) applied to the site.
 - [Terminus](/terminus) installed on your local computer.
 - A [local clone](/guides/git/git-config#clone-your-site-codebase) of your code repository.
 - A recent [backup](/guides/backups) of Live.
