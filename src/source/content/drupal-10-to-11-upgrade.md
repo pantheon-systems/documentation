@@ -73,7 +73,7 @@ Test the upgrade on a [Multidev](/guides/multidev) environment before it reaches
      version: 10.6
    ```
 
-   - Drupal 11 needs PHP 8.3 and MariaDB 10.6 or later. If the site runs older versions, set them as shown, then commit and push the change to the Multidev.
+   - Drupal 11 needs PHP 8.3 or later and MariaDB 10.6 or later. Set the database to MariaDB `10.6` in `pantheon.yml`, or to [MySQL 8.4](/guides/mariadb-mysql/mysql-84) after you reach 10.6. If the site runs earlier versions, update them, then commit and push the change to the Multidev.
    - Confirm the site runs on these versions in the status report (**Reports** > **Status report**, or `/admin/reports/status`).
 
    <Alert title="Note" type="info">
