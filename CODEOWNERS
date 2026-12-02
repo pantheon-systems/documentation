@@ -42,3 +42,5 @@ src/source/releasenotes/ @pantheon-systems/release-note-authors @pantheon-system
 # Edge Routing handles GCDN and AGCDN
 src/source/content/guides/global-cdn/ @pantheon-systems/platform-edge-routing @pantheon-systems/devrel
 src/source/content/guides/agcdn/ @pantheon-systems/platform-edge-routing @pantheon-systems/devrel
+# Security Engineering approves the wording of vulnerability tracker entries
+src/source/vulnerabilities/ @pantheon-systems/security-engineering @pantheon-systems/devrel
