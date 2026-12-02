@@ -142,8 +142,8 @@ Test the upgrade on a [Multidev](/guides/multidev) environment before it reaches
 1. Clear the cache and run the database updates:
 
    ```bash{promptUser: user}
-   terminus drush <site>.<multidev> -- cr
    terminus drush <site>.<multidev> -- updb -y
+   terminus drush <site>.<multidev> -- cr
    ```
 
 1. Export the configuration. This writes files to the code directory, so switch the Multidev to SFTP mode first. Then commit the files and switch back to Git mode:
