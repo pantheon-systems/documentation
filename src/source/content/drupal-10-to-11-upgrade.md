@@ -139,7 +139,7 @@ Test the upgrade on a [Multidev](/guides/multidev) environment before it reaches
 
 1. Commit `composer.json` and `composer.lock`, and push to the Multidev environment. Pantheon runs `composer install`, which reads only the lock file.
 
-1. Clear the cache and run the database updates:
+1. Run the database updates, then clear the cache:
 
    ```bash{promptUser: user}
    terminus drush <site>.<multidev> -- updb -y
