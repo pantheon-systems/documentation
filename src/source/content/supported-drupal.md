@@ -87,7 +87,7 @@ Then run `drush updb` and follow [Apache Solr for Drupal](/guides/pantheon-searc
 ## Drupal 10 and 11 on Pantheon
 Refer to [Create a New CMS Site](/guides/getstarted/addsite/#create-a-new-cms-site) for how to create a new Drupal 10 or 11 site from the Pantheon dashboard.
 
-If you already have a Drupal 10 site on Pantheon, you can upgrade your existing site to [Drupal 11 via Composer](https://www.drupal.org/docs/upgrading-drupal/upgrading-from-drupal-8-or-later/how-to-upgrade-from-drupal-10-to-drupal-11).
+If you already have a Drupal 10 site on Pantheon, follow [Upgrade Drupal 10 to Drupal 11](/drupal-10-to-11-upgrade) to upgrade your existing site to Drupal 11 via Composer. For the general process, see [How to upgrade from Drupal 10 to Drupal 11](https://www.drupal.org/docs/upgrading-drupal/upgrading-from-drupal-8-or-later/how-to-upgrade-from-drupal-10-to-drupal-11) on Drupal.org.
 
 Drupal 10 will reach its end of life on [December 9, 2026](https://www.drupal.org/about/core/policies/core-release-cycles/schedule). Plan your upgrade to Drupal 11 before then. For more information, see the [related article](https://pantheon.io/learning-center/drupal/10-end-of-life).
 
