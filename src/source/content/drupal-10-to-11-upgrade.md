@@ -18,7 +18,7 @@ This doc walks you through upgrading a Drupal 10 site to the latest Drupal 11 re
 
 <Alert title="Note" type="info">
 
-Drupal 10 reaches end of life on December 9, 2026. After that date, the Drupal security team no longer issues security advisories or patches for it. Existing Drupal 10 sites keep running on Pantheon, but Pantheon does not extend support past that date. We recommend upgrading to Drupal 11 before then.
+Drupal 10 reaches end of life on December 9, 2026. After that date, the Drupal security team no longer issues security advisories or patches for it. Existing Drupal 10 sites keep running on Pantheon, but Pantheon does not extend support past that date. We recommend upgrading to Drupal 11 before then. For more information, see [Drupal 10 End of Life Date, Risks and Next Steps](https://pantheon.io/learning-center/drupal/10-end-of-life).
 
 </Alert>
 
