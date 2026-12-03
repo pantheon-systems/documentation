@@ -13,9 +13,6 @@ Pantheon already has plans in place to modernize the cryptography that protects 
 
 Protecting customer sites and data is core to what we do. We'll share updates as this work progresses, and customers with questions are welcome to contact their account team or Pantheon Support.
 
-
-
-
 ## References
 
 - [NSA Press Release](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/)
