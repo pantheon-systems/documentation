@@ -38,7 +38,7 @@ See the [`site:create` command docs](/terminus/commands/site-create) for all ava
 Drupal CMS will be an option during site creation in the Pantheon dashboard soon.
 
 ## Drupal 12 on Pantheon
-Drupal 12 is available for testing. New sites created from the Pantheon Drupal 12 upstream start on the latest Drupal 12 release, with PHP 8.5 and MySQL 8.4. They currently use a development version of Drush 14 (`14.x-dev`), the first Drush version to support Drupal 12. We're working on supporting Drush 15. For background, see [Moshe Weitzman's post on Drush 15](https://weitzman.github.io/blog/drush-15).
+Drupal 12 is available for testing. New sites created from the Pantheon Drupal 12 upstream start on the latest Drupal 12 release, with PHP 8.5 and MySQL 8.4. They currently use a development version of Drush 14 (`14.x-dev`), the first Drush version to support Drupal 12. We're working on supporting Drush 15. To read more, see [Moshe Weitzman's post on Drush 15](https://weitzman.github.io/blog/drush-15).
 
 Drupal 12 is currently a release candidate (12.0.0-rc1). The stable release is scheduled for the week of December 7, 2026.
 
