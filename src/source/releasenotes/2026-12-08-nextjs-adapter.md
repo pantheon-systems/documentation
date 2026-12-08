@@ -1,7 +1,7 @@
 ---
 title: Turn the Pantheon Next.js adapter on or off for each environment
-published_date: "2026-12-07"
-published_at: "2026-12-07T15:00:00Z"
+published_date: "2026-12-08"
+published_at: "2026-12-08T19:00:00Z"
 categories: [nextjs, new-feature, user-interface]
 description: The Pantheon Next.js adapter configures Next.js 16.2 and later builds for Pantheon, with no package to install. Turn it on or off for each environment from the Site Dashboard.
 ---
