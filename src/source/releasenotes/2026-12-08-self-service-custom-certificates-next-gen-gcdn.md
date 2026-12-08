@@ -1,7 +1,7 @@
 ---
 title: "Manage custom certificates yourself on the next-generation GCDN"
 published_date: "2026-12-08"
-published_at: "2026-12-08T18:00:00Z"
+published_at: "2026-12-08T15:05:31Z"
 categories: [new-feature, tools-apis]
 description: "Generate a CSR, upload the certificate your certificate authority signs, and manage custom TLS certificates on the next-generation GCDN with Terminus, without a support ticket."
 ---
