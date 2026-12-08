@@ -44,6 +44,11 @@ terminus secret:site:set <site_name>.live  MY_VARIABLE my-variable-value-for-liv
 
 ## Reading environment variables in Next.js
 
-Newly set or updated environment variables take effect starting with your next build. Once that build runs, they are available during the build phase, and at runtime after the build completes successfully. In your Next.js application code, read them using `process.env.VARIABLE_NAME`.
+In your Next.js application code, read environment variables using `process.env.VARIABLE_NAME`. Only secrets set with `--type=env` are available this way: a secret of another type, such as `runtime`, never reaches `process.env`, during the build or at runtime.
+
+Newly set or updated variables take effect:
+
+- **At build time:** starting with your next build. Next.js inlines `NEXT_PUBLIC_` variables into the JavaScript bundle during the build, so a change to one of them needs a new build.
+- **At runtime:** in each new container instance that starts after the change, for code that reads `process.env` while handling a request. Instances already running keep the previous value until they are replaced, and pages prerendered during the build keep the build-time value. To apply a change everywhere right away, run a new build.
 
 To learn more about using Secrets Manager to set environment variables, see [Managing Environment Variables with Secrets Manager](/guides/secrets).

@@ -76,10 +76,18 @@ Drupal 12 compatibility for Pantheon's modules is in progress. These modules sup
 * Pantheon Secrets [version 1.1.1](https://www.drupal.org/project/pantheon_secrets/releases/1.1.1)
 * Pantheon Domain Masking [version 2.3.0](https://github.com/pantheon-systems/pantheon_domain_masking/releases/tag/2.3.0)
 
+Search API Pantheon supports Drupal 12 on its development branch until a stable release ships. Install it with the development branch of Search API Solr:
+
+```bash{promptUser: user}
+composer require drupal/search_api_solr:4.4.x-dev drupal/search_api_pantheon:8.x-dev -W
+```
+
+Then run `drush updb` and follow [Apache Solr for Drupal](/guides/pantheon-search/solr-drupal/solr-drupal) to configure search. If you upgrade from Search API Pantheon 8.3.x or earlier, uninstall `search_api_pantheon_admin` first. On Drush 14, index content from the Drupal admin or with cron: `drush search-api:index` fails until [Search API issue #3636570](https://www.drupal.org/i/3636570) ships.
+
 ## Drupal 10 and 11 on Pantheon
 Refer to [Create a New CMS Site](/guides/getstarted/addsite/#create-a-new-cms-site) for how to create a new Drupal 10 or 11 site from the Pantheon dashboard.
 
-If you already have a Drupal 10 site on Pantheon, you can upgrade your existing site to [Drupal 11 via Composer](https://www.drupal.org/docs/upgrading-drupal/upgrading-from-drupal-8-or-later/how-to-upgrade-from-drupal-10-to-drupal-11).
+If you already have a Drupal 10 site on Pantheon, follow [Upgrade Drupal 10 to Drupal 11](/drupal-10-to-11-upgrade) to upgrade your existing site to Drupal 11 via Composer. For the general process, see [How to upgrade from Drupal 10 to Drupal 11](https://www.drupal.org/docs/upgrading-drupal/upgrading-from-drupal-8-or-later/how-to-upgrade-from-drupal-10-to-drupal-11) on Drupal.org.
 
 Drupal 10 will reach its end of life on [December 9, 2026](https://www.drupal.org/about/core/policies/core-release-cycles/schedule). Plan your upgrade to Drupal 11 before then. For more information, see the [related article](https://pantheon.io/learning-center/drupal/10-end-of-life).
 

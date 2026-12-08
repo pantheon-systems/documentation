@@ -146,6 +146,9 @@ const webInfrastructure = () => {
         simpleLink("/drupal-cms", "Drupal CMS"),
         simpleLink("/develop-drupal", "Overview"),
         simpleLink("/supported-drupal", "Supported Drupal Versions"),
+        simpleLink("/drupal-10-to-11-upgrade", "Drupal Upgrade Guides", [
+          simpleLink("/drupal-10-to-11-upgrade", "Drupal 10 to Drupal 11"),
+        ]),
         simpleLink("/modules", "Pantheon Modules"),
         simpleLink("/drupal-launch-check", "Status Report"),
         // This is another page that felt necessary in the early days of D8.
@@ -189,6 +192,7 @@ const webInfrastructure = () => {
         simpleLink("/nextjs/architecture", "Architecture and Git Workflow", [
           simpleLink("/nextjs/architecture", "Architecture"),
           simpleLink("/nextjs/standalone-output", "Standalone Output"),
+          simpleLink("/nextjs/nextjs-adapter", "Next.js Adapter"),
           simpleLink("/nextjs/multidev", "Multidev environments"),
           simpleLink("/nextjs/test-and-live-env", "Test and Live Environments"),
           simpleLink("/nextjs/cli-tools", "CLI Tools"),

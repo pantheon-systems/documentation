@@ -19,9 +19,11 @@ integration: [--]
 
 Pantheon's next-generation GCDN provides the same caching and content delivery you rely on today, plus new security features built into the CDN layer.
 
-<Alert title="Advanced Global CDN (AGCDN) Sites: Do Not Upgrade Yet" type="danger">
+<Alert title="Special instructions for Advanced Global CDN (AGCDN) sites" type="info">
 
-If your site uses [Advanced Global CDN (AGCDN)](/guides/agcdn), do not upgrade to the next-generation GCDN yet. AGCDN compatibility with the next-generation GCDN is rolling out in waves. Don't start any upgrade work until you hear from Pantheon Support or your Account Team confirming your site is compatible. We'll reach out directly once your site is ready.
+If your site uses [Advanced Global CDN (AGCDN)](/guides/agcdn) and you're already working with Pantheon on your migration, keep going. This guidance is for AGCDN sites that haven't started.
+
+If you haven't started, Pantheon coordinates the upgrade with you. Don't start a self-service upgrade from the dashboard or with Terminus, because Pantheon needs to upload your AGCDN configuration first. Pantheon Support will open a support ticket and email you by December 15, 2026. You can also [contact Pantheon Support](/guides/support/contact-support/) or your Account Team to get started sooner.
 
 </Alert>
 
@@ -139,6 +141,8 @@ If a tool is still challenged a few minutes after you add its entry, compare the
 
 Sites using [customer-provided TLS certificates](/custom-certificates) are now supported on GCDN. Migration for these sites is owned by our Professional Services team and coordinated through support — [open a support ticket](/guides/support/contact-support/) to get started.
 
+Organizations with the custom certificate add-on can generate CSRs and upload signed certificates themselves with Terminus. See [Custom certificates](/guides/nextgen-gcdn/custom-certificates).
+
 ### Platform vanity domains
 
 Organization-owned [vanity hostnames](/guides/domains/vanity-domains) (e.g., `live-mysite.example-agency.com`) are fully supported. Migration for these sites is owned by our Professional Services team and coordinated through support — [open a support ticket](/guides/support/contact-support/) to get started.
@@ -173,7 +177,7 @@ Caching behavior is the same as the legacy GCDN. Your existing caching configura
 
 ### Eligibility
 
-Next-gen GCDN is available to all sites on the platform except those currently using [Advanced Global CDN (AGCDN)](/guides/agcdn). AGCDN sites are being made compatible in waves. Until Pantheon confirms your site is ready, do not start the upgrade on an AGCDN site from the dashboard or with Terminus. We'll contact you as soon as your site is ready to upgrade.
+Next-gen GCDN is available to all sites on the platform. Sites that use [Advanced Global CDN (AGCDN)](/guides/agcdn) have special instructions. If you're already working with Pantheon on your AGCDN migration, keep going. If you haven't started, Pantheon coordinates the upgrade with you, so don't start a self-service upgrade from the dashboard or with Terminus. Pantheon Support will open a support ticket and email you by December 15, 2026 to schedule the upgrade.
 
 ## Known Limitations
 

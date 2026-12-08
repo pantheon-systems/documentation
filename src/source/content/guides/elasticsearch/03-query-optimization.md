@@ -114,7 +114,7 @@ Pantheon does not provide direct access to the Elasticsearch cluster or a dashbo
 - **List your index names:** `terminus wp <site>.<env> -- elasticpress get-indices`
 - **View field mappings:** `terminus wp <site>.<env> -- elasticpress get-mapping --pretty`
 - **View one indexed document:** `terminus wp <site>.<env> -- elasticpress get post <post-id> --pretty`
-- **Browse documents in WordPress admin:** Install the [ElasticPress Debugging Add-On](https://www.elasticpress.io/resources/articles/using-the-elasticpress-debugging-add-on-plugin/). Open a post, open the **EP Panel**, and click **Reload and retrieve raw ES document**. The document appears under **Query Result**.
+- **Browse documents in WordPress admin:** Install the [ElasticPress Debugging Add-On](https://www.elasticpress.io/resources/articles/using-the-elasticpress-debugging-add-on-plugin/). Open a post, open the **ElasticPress** panel, and click **Reload and retrieve raw ES document**. The document appears under **Query Result**.
 
 ### Large Sites and Index Size
 
