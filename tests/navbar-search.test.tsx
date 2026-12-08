@@ -23,6 +23,10 @@ window.matchMedia =
       dispatchEvent: () => false,
     }) as MediaQueryList);
 
+// jsdom has no CSS.escape, which the PDS "/" search shortcut calls.
+globalThis.CSS ??= {} as typeof CSS;
+CSS.escape ??= (value: string) => value.replace(/([^\w-])/g, "\\$1");
+
 beforeEach(() => push.mockClear());
 
 describe("NavbarSearch", () => {
