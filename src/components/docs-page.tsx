@@ -44,6 +44,7 @@ export const DocsPage = async ({
   sidebarLabel = "Section navigation",
   hasBreadcrumb = true,
   isArticle = false,
+  isSecondary = false,
   pager,
   children,
 }: {
@@ -60,6 +61,8 @@ export const DocsPage = async ({
   hasBreadcrumb?: boolean;
   /** An article: header and body are capped at the reading width and centered. */
   isArticle?: boolean;
+  /** Gray main area with a white sidebar, so the page's panels stand out. */
+  isSecondary?: boolean;
   /** Previous and next links after the content. Outside #docs-content, so the table of contents skips its heading. */
   pager?: React.ReactNode;
   children: React.ReactNode;
@@ -74,6 +77,12 @@ export const DocsPage = async ({
     <Layout activePage={activePage}>
       <DocsLayout
         hasCollapsibleSidebar
+        mainBackground={
+          isSecondary ? "var(--pds-color-surface-default-secondary)" : undefined
+        }
+        sidebarBackground={
+          isSecondary ? "var(--pds-color-surface-default)" : undefined
+        }
         sidebarLabel={sidebarLabel}
         sidebarWidthMax={14.5}
         sidebarWidthMin={12.5}

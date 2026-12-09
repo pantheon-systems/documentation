@@ -247,15 +247,6 @@
 .pan-docs-group {
   h3 {
     margin: 0;
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    a:hover {
-      text-decoration: underline;
-    }
   }
 }
 

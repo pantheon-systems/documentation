@@ -111,6 +111,7 @@ export const LandingTemplate = async ({ topic }: { topic: Landing }) => {
 
   return (
     <DocsPage
+      isSecondary
       activePage={topic.path}
       title={title}
       header={
