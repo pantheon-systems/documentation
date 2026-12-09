@@ -23,10 +23,10 @@ All plans except for a Basic plan can use New Relic&reg;. New Relic&reg; is avai
 
 | Plans         | New Relic&reg; Performance Monitoring Support <Popover content="Available across all environments, including Multidevs." /> |
 | ------------- | ------- |
-| Sandbox       | <span style="color:green">✔</span>      |
-| Basic         |  <span style="color:red">❌ </span>      |
-| Performance   | <span style="color:green">✔</span>      |
-| Elite         | <span style="color:green">✔</span>      |
+| Sandbox       | <Check/>      |
+| Basic         |  <Xmark/>      |
+| Performance   | <Check/>      |
+| Elite         | <Check/>      |
 
 ## Available Features
 ### Features enabled by default
