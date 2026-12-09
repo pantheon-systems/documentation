@@ -98,8 +98,20 @@ a.pds-skiplink:focus {
   width: auto;
 }
 
+.pantheon-mark {
+  margin-inline-end: var(--pds-spacing-4xs);
+}
+
 .pantheon-icon-success {
   color: var(--pds-color-status-success-foreground);
+}
+
+.pantheon-icon-critical {
+  color: var(--pds-color-status-critical-foreground);
+}
+
+.pantheon-icon-warning {
+  color: var(--pds-color-status-warning-foreground);
 }
 
 .platform-integration__container .pds-panel__content {
