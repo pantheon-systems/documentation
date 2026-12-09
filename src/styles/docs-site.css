@@ -762,6 +762,10 @@
   padding-block-start: var(--pds-spacing-s);
 }
 
+.pds-vertical-empty-state.pan-docs-error {
+  padding-block: var(--pds-spacing-5xl);
+}
+
 .pds-vertical-empty-state.pan-docs-not-found {
   padding-block: var(--pds-spacing-5xl);
 
