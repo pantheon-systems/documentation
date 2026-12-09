@@ -57,7 +57,7 @@ const SectionGroupCard = ({ group }: { group: SectionGroup }) => {
           aria-expanded={isExpanded}
           className="pan-docs-group__all"
           displayType="icon-end"
-          iconName={isExpanded ? "angleUp" : "arrowRight"}
+          iconName={isExpanded ? "angleUp" : "angleDown"}
           label={isExpanded ? "Show fewer" : `View all ${total}`}
           onClick={() => setIsExpanded((expanded) => !expanded)}
           size="s"
