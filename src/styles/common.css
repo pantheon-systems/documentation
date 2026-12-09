@@ -52,14 +52,6 @@
   position: relative;
 }
 
-/* Beta 23 draws buttons and tags as full pills (3.5rem). The brand design uses a
-   small corner radius (4px for buttons, about 2.5px for tags in the brand
-   prototype). Buttons and tags share this one token, so override it here
-   instead of restyling each component; the brand release replaces the value. */
-:root {
-  --pds-border-radius-button: var(--pds-border-radius-default);
-}
-
 /* On a phone the table of contents is a dropdown whose button already reads
    "On this page" (then the current section), so the heading above it repeats
    the label. Hide it visually but keep it for screen readers. */

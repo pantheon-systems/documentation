@@ -155,11 +155,10 @@ export const getOmniTitle = (page: string, items: OmniItem[]) => {
 };
 
 /**
- * The breadcrumb for a page, after "Docs home", following the PDS docs site
- * prototype: a section's own page ends with the section, and any other page
- * ends with its parent (the page's title is the heading right below). A page
- * that isn't in the omni list gets its section, when it has one, and then its
- * own title.
+ * The breadcrumb for a page, after "Docs home": a section's own page ends with
+ * the section, and any other page ends with its parent (the page's title is
+ * the heading right below). A page that isn't in the omni list gets its
+ * section, when it has one, and then its own title.
  */
 export const getOmniBreadcrumbs = (
   activePage: string,

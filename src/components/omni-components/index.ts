@@ -19,8 +19,7 @@ const withHeader = (item: OmniItem, header: OmniHeader): OmniItem => ({
   header,
 });
 
-// Menu labels are sentence case to match the PDS docs site prototype; the
-// sidebar keeps the longer titles. The order here is the order in the menu.
+// Menu labels are sentence case; the sidebar keeps the longer titles. The order here is the order in the menu.
 export const getOmniItems = async (): Promise<OmniItem[]> => {
   const OmniItems: OmniItem[] = [
     // The logo links home, so Docs Home stays out of the menu.

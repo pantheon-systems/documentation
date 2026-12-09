@@ -98,9 +98,8 @@ export const LandingTemplate = async ({ topic }: { topic: Landing }) => {
     return null;
   }
 
-  // The section's own index page is named like its menu item (the PDS
-  // prototype's "Development workflows"), so the title, breadcrumb and header
-  // menu agree. A page inside a section keeps its own title and gets the
+  // The section's own index page is named like its menu item (such as
+  // "Development workflows"), so the title, breadcrumb and header menu agree. A page inside a section keeps its own title and gets the
   // section as an extra breadcrumb.
   const section = getOmniSidebarActiveSection(topic.path, await getOmniItems());
   const isSectionIndex = !!section && section.link === `/${topic.path}`;
