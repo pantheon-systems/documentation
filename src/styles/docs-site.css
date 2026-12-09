@@ -65,6 +65,22 @@
   }
 }
 
+/* Mobile menu: full-bleed theme row, label start, toggle end. */
+.pan-docs-theme-row {
+  align-items: center;
+  border-block-end: var(--pds-border-width-default) solid
+    var(--pds-color-border-default);
+  display: flex;
+  justify-content: space-between;
+  left: 50%;
+  margin-inline-start: -50vw;
+  min-height: var(--pds-spacing-4xl);
+  padding-block: var(--pds-spacing-4xs);
+  padding-inline: var(--navbar-mobile-inset, var(--pds-spacing-m));
+  position: relative;
+  width: 100vw;
+}
+
 [data-pds-nav-mobile] .pan-docs .pds-navbar__mobile .pds-button-group {
   margin-block-start: var(--pds-spacing-m);
 }
