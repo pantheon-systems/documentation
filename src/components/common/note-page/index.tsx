@@ -8,8 +8,8 @@ import { Container, Panel } from "@/components/ui/pds-re-export";
 export type NoteDetail = { label: string; value: ReactNode };
 
 /**
- * A single release note or tracker entry, from the PDS docs site Release Note
- * recipe: the body in a reading column with a panel of details beside it. Below
+ * A single release note or tracker entry: the body in a reading column with a
+ * panel of details beside it. Below
  * 64rem the panel drops and `narrowMeta` leads the body. The RSS button closes
  * the body at every width.
  */

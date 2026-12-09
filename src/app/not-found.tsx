@@ -2,8 +2,8 @@ import Layout from "@/components/layout";
 import { NotFoundSearch } from "@/components/search/not-found-search";
 import { VerticalEmptyState } from "@/components/ui/pds-re-export";
 
-// The PDS docs site Not Found recipe: a centered empty state that fills the
-// page, with an illustration, a line of copy and a search field.
+// A centered empty state that fills the page, with an illustration, a line of
+// copy and a search field.
 export default function NotFound() {
   return (
     <Layout>

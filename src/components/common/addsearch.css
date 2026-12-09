@@ -1,5 +1,5 @@
-/* AddSearch widget panel under the header search box, from the PDS docs site
-   recipe. The results page has its own UI (components/search). */
+/* AddSearch widget panel under the header search box. The results page has its
+   own UI (components/search). */
 
 /* AddSearch theme: styles the panel AddSearch's search widget injects.
    The ID (widget id "search") outranks AddSearch's own selectors; !important

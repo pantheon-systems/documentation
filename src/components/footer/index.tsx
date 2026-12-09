@@ -92,9 +92,9 @@ const socialLinks: { href: string; label: string; icon: PDSIcon }[] = [
   },
 ];
 
-// The footer from the PDS docs site Global recipe: a brand column with the
-// license, three link groups and a connect column, in a grid that follows its
-// own width (five columns, three, then two on phones; see docs-site.css).
+// A brand column with the license, three link groups and a connect column, in a
+// grid that follows its own width (five columns, three, then two on phones; see
+// docs-site.css).
 export const Footer = ({
   className,
   withBorder = true,

@@ -36,9 +36,8 @@ const issueUrl = (title: string, slug: string) => {
 };
 
 /**
- * The title, lede and meta row of a docs page: the page header block of the PDS
- * docs site recipes. `DocsPage` puts it inside `pan-docs-page-header`, after the
- * breadcrumb.
+ * The title, lede and meta row of a docs page. `DocsPage` puts it inside
+ * `pan-docs-page-header`, after the breadcrumb.
  */
 const HeaderBody = ({
   title,
