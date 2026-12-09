@@ -53,7 +53,7 @@ export default async function Home() {
         }}
         popular={homeYaml.hero_popular_links}
       />
-      <Container width="wide">
+      <Container className="pan-docs-home__container" width="wide">
         <div className="pan-docs-home__body">
           <section aria-labelledby="docs-topics-heading">
             <h2 className="pan-docs-section-title" id="docs-topics-heading">

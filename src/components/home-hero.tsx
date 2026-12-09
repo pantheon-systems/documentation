@@ -25,7 +25,7 @@ export const HomeHero = ({
   popular: HeroLink[];
 }) => (
   <section className="pan-docs-hero pan-docs-hero--split pan-docs-hero--reversed">
-    <div className="pds-container pds-container--wide pan-docs-hero__inner">
+    <div className="pds-container pds-container--wide pan-docs-home__container pan-docs-hero__inner">
       <div className="pan-docs-hero__text">
         <h1 className="pan-docs-hero__title">{title}</h1>
         <p className="pan-docs-hero__lede">

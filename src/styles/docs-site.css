@@ -646,6 +646,13 @@
   overflow-wrap: anywhere;
 }
 
+/* Home: a wider side gutter that eases to 0 from 1728px to 1984px. */
+@media (width >= 1344px) {
+  .pan-docs-home__container {
+    padding-inline: clamp(0px, (1984px - 100vw) / 4, var(--pds-spacing-5xl));
+  }
+}
+
 /* Hero. */
 .pan-docs-hero__inner {
   align-items: center;
