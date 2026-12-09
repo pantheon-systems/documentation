@@ -37,6 +37,71 @@ export const NavbarSearch = (_props: { slot?: string }) => {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
+  // AddSearch marks the item under the mouse the same way as the arrow-key
+  // choice, so the page records which one is in use for the panel's styles.
+  useEffect(() => {
+    const root = document.documentElement;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        root.dataset.searchNav = "keyboard";
+      }
+    };
+    const onPointerMove = () => delete root.dataset.searchNav;
+    window.addEventListener("keydown", onKeyDown, true);
+    window.addEventListener("pointermove", onPointerMove);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown, true);
+      window.removeEventListener("pointermove", onPointerMove);
+      delete root.dataset.searchNav;
+    };
+  }, []);
+
+  // AddSearch lines the panel up with the inner <input>. Re-align it to the
+  // field's border, right edge to right edge; the gap is in addsearch.css.
+  useEffect(() => {
+    let panel: HTMLElement | null = null;
+    let panelObserver: MutationObserver | undefined;
+
+    const align = () => {
+      const field = container.current?.querySelector<HTMLElement>(
+        ".pds-text-input__input-wrapper",
+      );
+      // AddSearch pins the panel to the viewport edge on phones; keep that.
+      if (!panel || !field || window.innerWidth <= 480) return;
+      const rect = field.getBoundingClientRect();
+      const left = `${Math.max(rect.right - panel.offsetWidth, 15)}px`;
+      const top = `${window.scrollY + rect.bottom}px`;
+      if (panel.style.left !== left) panel.style.left = left;
+      if (panel.style.top !== top) panel.style.top = top;
+    };
+
+    const attach = () => {
+      panel = document.getElementById("addsWg-results-search");
+      if (!panel) return false;
+      panelObserver = new MutationObserver(align);
+      panelObserver.observe(panel, {
+        attributes: true,
+        attributeFilter: ["style", "class"],
+      });
+      align();
+      return true;
+    };
+
+    // The widget script adds the panel to <body> after it loads.
+    const bodyObserver = new MutationObserver(() => {
+      if (attach()) bodyObserver.disconnect();
+    });
+    if (!attach()) {
+      bodyObserver.observe(document.body, { childList: true });
+    }
+    window.addEventListener("resize", align);
+    return () => {
+      bodyObserver.disconnect();
+      panelObserver?.disconnect();
+      window.removeEventListener("resize", align);
+    };
+  }, []);
+
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const term = (
@@ -68,12 +133,14 @@ export const NavbarSearch = (_props: { slot?: string }) => {
               "search": {
                 "placeholder": "Search docs",
                 "show_search_suggestions": true,
-                "search_suggestion_position": "left",
+                "widget_size": "M",
+                "results_box_opening_direction_v2": "left",
+                "layout_theme_name": "light",
                 "default_sortby": "relevance",
                 "display_date": false,
                 "display_meta_description": false,
                 "display_result_image": false,
-                "link_target": "_blank",
+                "link_target": "_self",
                 "hide_logo": true,
                 "direction": "ltr",
                 "api_throttle_time": 2000,
