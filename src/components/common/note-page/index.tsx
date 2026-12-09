@@ -2,7 +2,7 @@ import { Fragment, type ReactNode } from "react";
 import Layout from "@/components/layout";
 import NavButtons, { type PagerLink } from "@/components/common/nav-buttons";
 import { PageBreadcrumbs } from "@/components/common/page-breadcrumbs";
-import { RssLink } from "@/components/common/rss-link";
+import { RssButton } from "@/components/common/rss-link";
 import { Container, Panel } from "@/components/ui/pds-re-export";
 
 export type NoteDetail = { label: string; value: ReactNode };
@@ -10,8 +10,8 @@ export type NoteDetail = { label: string; value: ReactNode };
 /**
  * A single release note or tracker entry, from the PDS docs site Release Note
  * recipe: the body in a reading column with a panel of details beside it. Below
- * 64rem the panel drops and `narrowMeta` leads the body, with the RSS link after
- * it (the recipe's narrow layout).
+ * 64rem the panel drops and `narrowMeta` leads the body. The RSS button closes
+ * the body at every width.
  */
 export const NotePage = ({
   activePage,
@@ -52,7 +52,7 @@ export const NotePage = ({
               {children}
             </article>
             <div className="pan-docs-note__footer">
-              <RssLink href={rssHref} />
+              <RssButton href={rssHref} />
             </div>
             {(prev || next) && <NavButtons prev={prev} next={next} />}
           </div>
@@ -66,9 +66,6 @@ export const NotePage = ({
                   </Fragment>
                 ))}
               </dl>
-              <div className="pan-docs-note__subscribe">
-                <RssLink href={rssHref} />
-              </div>
             </Panel>
           </aside>
         </div>

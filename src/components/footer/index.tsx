@@ -110,9 +110,11 @@ export const Footer = ({
         "cookiePolicy",
         <button
           key="cookie-settings"
-          id="ot-sdk-btn"
           className="ot-sdk-show-settings"
-        />,
+          type="button"
+        >
+          Cookie Settings
+        </button>,
         "termsOfUse",
         "acceptableUse",
         "accessibilityStatement",
@@ -156,9 +158,13 @@ export const Footer = ({
                 {group.links.map((link) => (
                   <li key={link.href}>
                     {link.href.startsWith("/") ? (
-                      <Link href={link.href}>{link.label}</Link>
+                      <Link className="pds-link-content" href={link.href}>
+                        {link.label}
+                      </Link>
                     ) : (
-                      <a href={link.href}>{link.label}</a>
+                      <a className="pds-link-content" href={link.href}>
+                        {link.label}
+                      </a>
                     )}
                   </li>
                 ))}
@@ -171,7 +177,7 @@ export const Footer = ({
             className="pan-docs-footer__connect"
           >
             <h2 id="docs-footer-connect">Connect</h2>
-            <p className="pds-ts-s">
+            <p className="pds-ts-s" id="docs-footer-newsletter">
               Awesome development news, tutorials, and tips. Plus get three free
               downloads, just for signing up. If you don&apos;t love it,
               unsubscribe with just a click.

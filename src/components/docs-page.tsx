@@ -73,6 +73,8 @@ export const DocsPage = async ({
       <DocsLayout
         hasCollapsibleSidebar
         sidebarLabel={sidebarLabel}
+        sidebarWidthMax={14.5}
+        sidebarWidthMin={12.5}
         sidebarToggleLabel={
           sidebar
             ? sidebarLabel

@@ -152,35 +152,9 @@ a.docs-header-anchor:hover svg {
   width: 12rem;
 }
 
-/* Buttons */
-.mktoButtonRow .mktoButtonWrap button.mktoButton {
-  background-color: var(
-    --pds-color-button-primary-background-default
-  ) !important;
-  border: 1px solid var(--pds-color-button-primary-background-default) !important;
-  border-radius: var(--pds-border-radius-default);
-  box-shadow: none !important;
-  color: var(--pds-color-button-primary-foreground) !important;
-  font-family: var(--pds-typography-ff-default) !important;
-  font-size: 1rem !important;
-  font-weight: var(--pds-typography-fw-semibold) !important;
-  height: 2.25rem;
-  letter-spacing: var(--pds-typography-ls-m);
-  transition: var(--pds-animation-transition-button);
-}
-
-.mktoButtonRow .mktoButtonWrap button.mktoButton:hover {
-  background-color: var(--pds-color-button-primary-background-hover) !important;
-  border-color: var(--pds-color-button-primary-background-hover) !important;
-  transition: var(--pds-animation-transition-button);
-}
-
-.mktoButtonRow .mktoButtonWrap button.mktoButton:focus {
-  outline: 2px solid var(--pds-color-interactive-focus) !important;
-  outline-offset: 1px;
-}
-
-/* Inputs */
+/* Marketo builds its form markup at runtime, so these rules restyle it to
+   match the PDS TextInput and secondary Button. !important beats Marketo's own
+   theme and inline styles. */
 .mktoForm input[type="text"],
 .mktoForm input[type="url"],
 .mktoForm input[type="email"],
@@ -190,24 +164,62 @@ a.docs-header-anchor:hover svg {
 .mktoForm select.mktoField,
 .mktoForm textarea.mktoField {
   background-color: var(--pds-color-surface-default);
-  border: 1px solid var(--pds-color-border-control);
-  border-radius: var(--pds-border-radius-default);
+  border: var(--pds-border-width-default) solid var(--pds-color-border-control);
+  border-radius: var(--pds-border-radius-input);
   box-shadow: none !important;
   color: var(--pds-color-foreground-default);
-  height: 2.25rem;
-  line-height: 1.5em;
-  padding: var(--pds-spacing-2xs);
+  font-family: var(--pds-typography-ff-default) !important;
+  font-size: var(--pds-typography-size-s) !important;
+  height: var(--pds-spacing-input-height-s);
+  line-height: 1 !important;
+  padding: 0 var(--pds-spacing-2xs) !important;
+  transition: var(--pds-animation-transition-input);
+
+  &::placeholder {
+    color: var(--pds-color-input-placeholder);
+    opacity: 1;
+  }
+
+  &:focus {
+    outline: var(--pds-border-width-outline) solid
+      var(--pds-color-interactive-focus) !important;
+    outline-offset: calc(-1 * var(--pds-border-width-outline));
+  }
 }
-.mktoForm input[type="text"]:focus,
-.mktoForm input[type="url"]:focus,
-.mktoForm input[type="email"]:focus,
-.mktoForm input[type="tel"]:focus,
-.mktoForm input[type="number"]:focus,
-.mktoForm input[type="date"]:focus,
-.mktoForm select.mktoField:focus,
-.mktoForm textarea.mktoField:focus {
-  outline: 1px solid var(--pds-color-interactive-focus) !important;
-  outline-offset: 1px;
+
+.mktoForm button.mktoButton {
+  align-items: center;
+  background: transparent !important;
+  border: var(--pds-border-width-default) solid var(--pds-color-border-control) !important;
+  border-radius: var(--pds-border-radius-button) !important;
+  box-shadow: none !important;
+  color: var(--pds-color-button-secondary-foreground-default) !important;
+  cursor: pointer;
+  display: inline-flex;
+  font-family: var(--pds-typography-ff-default) !important;
+  font-size: var(--pds-typography-size-s) !important;
+  font-weight: var(--pds-typography-fw-medium) !important;
+  height: var(--pds-spacing-button-height-s);
+  line-height: 1 !important;
+  padding: 0 var(--pds-spacing-button-padding-inline-s) !important;
+  text-shadow: none !important;
+  transition: var(--pds-animation-transition-button);
+  white-space: nowrap;
+
+  &:hover {
+    background: var(--pds-color-button-secondary-background-hover) !important;
+  }
+
+  &:active {
+    background: var(--pds-color-button-secondary-background-active) !important;
+    box-shadow: var(--pds-elevation-button-secondary-active) !important;
+  }
+
+  &:focus-visible {
+    outline: var(--pds-border-width-outline) solid
+      var(--pds-color-interactive-focus);
+    outline-offset: 2px;
+  }
 }
 
 .mktoForm .mktoAsterix {
@@ -266,14 +278,26 @@ a.docs-header-anchor:hover svg {
 }
 
 #mktoForm_2014 input {
-  border: 1px solid var(--pds-color-border-control);
-  height: 36px;
   min-width: 0;
   width: 100% !important;
 }
 
+/* Join the field and the button like the PDS InputGroup. */
+#mktoForm_2014 input[type="email"] {
+  border-bottom-right-radius: 0;
+  border-top-right-radius: 0;
+}
+
 #mktoForm_2014 .mktoButtonWrap.mktoInset {
-  margin-left: var(--pds-spacing-m) !important;
+  margin-left: 0 !important;
+}
+
+#mktoForm_2014 button.mktoButton {
+  border-bottom-left-radius: 0 !important;
+  border-left-width: 0 !important;
+  border-top-left-radius: 0 !important;
+  border-bottom-right-radius: var(--pds-border-radius-input) !important;
+  border-top-right-radius: var(--pds-border-radius-input) !important;
 }
 
 .pds-site-footer .mktoForm .mktoOffset,

@@ -289,14 +289,14 @@ export const ListingSearchInput = ({
         <TextInput
           type="search"
           searchIcon="filter"
-          aria-label={label}
           placeholder={label}
           value={query}
           hasClearButton
           onClear={handleClear}
           id={id}
           onChange={handleChange}
-          label=""
+          label={label}
+          showLabel={false}
         />
       </form>
 

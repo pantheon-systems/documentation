@@ -58,7 +58,7 @@
 
 .pan-docs-footer {
   display: grid;
-  gap: var(--pds-spacing-2xl) var(--pds-spacing-3xl);
+  gap: var(--pds-spacing-2xl) var(--pds-spacing-4xl);
   grid-template-columns: 1.25fr repeat(3, 1fr) 1.75fr;
   /* No bottom padding: Site Footer's content wrapper already adds it. */
   padding-block: var(--pds-spacing-2xl) 0;
@@ -81,8 +81,13 @@
 }
 
 .pan-docs-footer__brand p {
-  margin-block: var(--pds-spacing-l) 0;
+  margin-block: var(--pds-spacing-m) 0;
   max-width: 22rem;
+
+  /* Fine print: links take the muted text color at rest. */
+  a {
+    --link-color: var(--pds-color-foreground-default-secondary);
+  }
 }
 
 .pan-docs-footer__cc {
@@ -170,10 +175,9 @@
   margin-block-end: var(--pds-spacing-2xl);
 }
 
-/* The eyebrow above an article title is the section name. The recipe has none,
-   so it is a size down from the overline default with space before the title. */
-.pan-docs-page-header__eyebrow {
-  margin-block: 0 var(--pds-spacing-s);
+.pan-docs-page-header__kicker {
+  color: var(--pds-color-foreground-default-secondary);
+  margin-block: 0 var(--pds-spacing-xs);
 }
 
 .pan-docs-page-header__lede {
@@ -367,6 +371,8 @@
   display: flex;
   flex-direction: column;
   gap: var(--pds-spacing-2xl);
+  /* Lines the heading's text up with the page title's. */
+  padding-block-start: var(--pds-spacing-5xs);
 
   .pds-input-label--heading {
     font-size: var(--pds-typography-size-l);
@@ -379,8 +385,19 @@
   margin-block-start: var(--pds-spacing-m);
 }
 
-.pan-docs-page-header__rss {
-  margin-block: var(--pds-spacing-xl) 0;
+/* Title with an action at the end of its row, such as an RSS button. Wraps
+   under the title when there isn't room. */
+.pan-docs-page-header__title-row {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pds-spacing-s) var(--pds-spacing-l);
+  justify-content: space-between;
+  max-width: var(--pan-docs-content-width);
+
+  + .pan-docs-page-header__lede {
+    margin-block-start: var(--pds-spacing-m);
+  }
 }
 
 /* The recipe leaves this line unstyled; space it from the search field. */
@@ -390,7 +407,7 @@
 
 .pan-docs-page-search {
   margin-block-start: var(--pds-spacing-l);
-  max-width: 38rem;
+  max-width: var(--pan-docs-content-width);
 }
 
 /* Less space under a header that ends with a search field. */
@@ -398,10 +415,19 @@
   padding-block-end: 0;
 }
 
-.pan-docs-icon-link {
-  align-items: center;
-  display: inline-flex;
-  gap: var(--pds-spacing-2xs);
+/* Listing pages: the lede ends with the title row and search field. */
+.pan-docs-page-header:has(.pan-docs-page-search) .pan-docs-page-header__lede {
+  max-width: var(--pan-docs-content-width);
+}
+
+/* Vulnerability tracker: the intro, status key, and table share the content
+   width until the tracker has its own design. */
+.pan-docs-tracker {
+  max-width: var(--pan-docs-content-width);
+
+  table {
+    margin-block-end: var(--pds-spacing-xl);
+  }
 }
 
 /* Content column shared by release notes and search results. */
@@ -434,12 +460,7 @@
     padding-block: var(--pds-spacing-xl);
   }
 
-  /* Not pds-heading-2xl: its !important line height is too tight above the link underline. */
   h2 {
-    font-family: var(--pds-typography-ff-compact);
-    font-size: var(--pds-typography-size-2xl);
-    font-weight: var(--pds-typography-fw-semibold);
-    line-height: var(--pds-typography-lh-m);
     margin-block: var(--pds-spacing-xs) var(--pds-spacing-m);
   }
 
@@ -460,8 +481,8 @@
   }
 }
 
-/* Single release note: the body with a side panel for the date, categories,
-   and RSS link. Narrower, the panel drops and its parts fold into the column. */
+/* Single release note: the body with a side panel for the date and
+   categories. Narrower, the panel drops and its parts fold into the column. */
 .pan-docs-note {
   --note-width: calc(
     var(--pan-docs-content-width) + 16rem + var(--pds-spacing-3xl)
@@ -516,17 +537,15 @@
   }
 }
 
-/* Divider runs edge to edge: offsets the Panel's content padding. */
-.pan-docs-note__subscribe {
+/* RSS button at the end of the note. */
+.pan-docs-note__footer {
   border-block-start: var(--pds-border-width-default) solid
     var(--pds-color-border-default);
-  margin-block-start: var(--pds-spacing-l);
-  margin-inline: calc(var(--content-padding) * -1);
-  padding: var(--pds-spacing-l) var(--content-padding) 0;
+  margin-block-start: var(--pds-spacing-2xl);
+  padding-block-start: var(--pds-spacing-l);
 }
 
-.pan-docs-note__meta,
-.pan-docs-note__footer {
+.pan-docs-note__meta {
   display: none;
 }
 
@@ -557,14 +576,6 @@
 
   .pan-docs-note__body {
     margin-block-start: var(--pds-spacing-2xl);
-  }
-
-  .pan-docs-note__footer {
-    border-block-start: var(--pds-border-width-default) solid
-      var(--pds-color-border-default);
-    display: block;
-    margin-block-start: var(--pds-spacing-2xl);
-    padding-block-start: var(--pds-spacing-l);
   }
 }
 

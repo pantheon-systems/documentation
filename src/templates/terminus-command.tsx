@@ -23,9 +23,7 @@ export const TerminusCommandTemplate = ({
       activePage={"/terminus/commands"}
       header={
         <>
-          <p className="pds-overline-s pan-docs-page-header__eyebrow">
-            Command
-          </p>
+          <p className="pan-docs-page-header__kicker pds-overline-s">Command</p>
           <HeaderBody
             title="Terminus Command Reference"
             subtitle={`terminus ${command.name}`}

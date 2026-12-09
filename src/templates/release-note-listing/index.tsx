@@ -1,5 +1,5 @@
 "use server";
-import { RssLink } from "@/components/common/rss-link";
+import { RssButton } from "@/components/common/rss-link";
 import { DocsPage } from "@/components/docs-page";
 import { releaseNoteSummary } from "@/lib/release-note-summary";
 import { ProcessedFile } from "@/server/processor/mdx";
@@ -51,19 +51,19 @@ export const ReleaseNoteListingTemplate = async ({
       <DocsPage
         activePage="/release-notes"
         sidebar={<ReleaseNoteFilters categories={categories} />}
-        sidebarLabel="Filter by category"
+        sidebarLabel="Filter release notes"
         hasBreadcrumb={false}
         header={
           <>
-            <h1 className="pan-docs-page-header__title">
-              Pantheon release notes
-            </h1>
+            <div className="pan-docs-page-header__title-row">
+              <h1 className="pan-docs-page-header__title">
+                Pantheon release notes
+              </h1>
+              <RssButton href="/release-notes/rss.xml" />
+            </div>
             <p className="pan-docs-page-header__lede">
               {landing?.introText ?? INTRO}
             </p>
-            <div className="pan-docs-page-header__rss">
-              <RssLink href="/release-notes/rss.xml" />
-            </div>
             <ReleaseNoteSearchInput />
           </>
         }

@@ -93,7 +93,7 @@ const HeaderBody = ({
   return (
     <>
       {subtitle && (
-        <p className="pds-overline-s pan-docs-page-header__eyebrow">{title}</p>
+        <p className="pan-docs-page-header__kicker pds-overline-s">{title}</p>
       )}
       <h1 className="pan-docs-page-header__title">{subtitle || title}</h1>
       {description && (

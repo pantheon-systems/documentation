@@ -30,7 +30,7 @@ export const ReleaseNoteList = ({
             {formatLongDate(entry.publishedDate)}
           </p>
         )}
-        <h2>
+        <h2 className="pds-heading-2xl">
           <Link href={`/${sanitizeSlug(entry.slug)}`}>{entry.title}</Link>
         </h2>
         {entry.summary && <p>{entry.summary}</p>}

@@ -102,6 +102,7 @@ export default function SiteHeader({
         <PantheonLogo
           slot="logo"
           linkContent={<Link href="/">Pantheon Docs</Link>}
+          subBrand="Docs"
         />
         <SiteMenu
           slot="items-left"
