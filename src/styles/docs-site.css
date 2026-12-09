@@ -874,3 +874,9 @@
     width: 100%;
   }
 }
+
+/* A sample logo readers download, so its transparency stays; give it a light backing in dark mode. */
+[data-theme="dark"] img[src*="logo-wp-git-demo"] {
+  background-color: oklch(0.92 0 0);
+  padding: var(--pds-spacing-xs);
+}
