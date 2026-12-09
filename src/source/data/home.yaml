@@ -5,7 +5,7 @@
     url: "/guides/getstarted/"
     linkText: Getting started guide
   topics:
-    title: "Documentation Topics"
+    title: "Documentation topics"
     tiles:
       - headingText: "Get Started"
         summary: "Migrate existing sites or spin up a new site, then learn how to manage your projects on Pantheon."
