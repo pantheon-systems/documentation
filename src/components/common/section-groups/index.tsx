@@ -12,11 +12,10 @@ export type SectionGroup = {
   links: SectionGroupLink[];
 };
 
-// A card shows a few links and the rest behind "View all", as in the PDS docs
-// site Section prototype.
+// A card shows a few links and the rest behind "View all".
 const VISIBLE_LINKS = 4;
 
-// Only videos are marked, with a play triangle; the data's other icons (the old
+// Only videos are marked, with a video camera; the data's other icons (the old
 // "book" for a guide) aren't part of the design.
 const isVideo = (link: SectionGroupLink) => link.icon === "video";
 
@@ -37,7 +36,7 @@ const SectionGroupCard = ({ group }: { group: SectionGroup }) => {
           <li key={`${link.url}-${index}`}>
             <ButtonLink
               displayType={isVideo(link) ? "icon-start" : undefined}
-              iconName={isVideo(link) ? "play" : undefined}
+              iconName={isVideo(link) ? "video" : undefined}
               linkContent={
                 <Link href={link.url ?? "#"}>
                   {link.text}
