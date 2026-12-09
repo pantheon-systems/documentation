@@ -110,7 +110,8 @@ export default function SiteHeader({
           data-mobile-order={2}
           menuItems={menuItems}
         />
-        <NavbarSearch slot="search" />
+        {/* The search page has its own field. */}
+        {pathname !== "/search" && <NavbarSearch slot="search" />}
         {/* The account buttons stay together, last in the mobile menu. */}
         <div
           className="pds-button-group"

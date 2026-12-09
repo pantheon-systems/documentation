@@ -3,16 +3,16 @@
 import Link from "next/link";
 import { ReactNode, useEffect, useRef, useState } from "react";
 import {
-  Button,
-  CheckboxGroup,
+  Badge,
   Pagination,
   TextInput,
+  VerticalEmptyState,
 } from "@/components/ui/pds-re-export";
 import { RESULTS_PER_PAGE, useSearch } from "./search-provider";
 
 /**
  * AddSearch marks the matches with <em>. Parse its HTML into an inert document
- * and rebuild it as React text and <mark>, so no tag or entity is handled with
+ * and rebuild it as React text and <em>, so no tag or entity is handled with
  * a regular expression and none of its markup is injected into the page.
  */
 export const renderHighlight = (highlight: string): ReactNode => {
@@ -26,9 +26,7 @@ export const renderHighlight = (highlight: string): ReactNode => {
         if (!text) return;
         nodes.push(
           inMatch ? (
-            <mark key={nodes.length} className="release-note-search-highlight">
-              {text}
-            </mark>
+            <em key={nodes.length}>{text}</em>
           ) : (
             <span key={nodes.length}>{text}</span>
           ),
@@ -46,9 +44,9 @@ export const renderHighlight = (highlight: string): ReactNode => {
   return nodes;
 };
 
-/** The page heading, the search box and the result count. */
+/** The page heading, the result count and the search box. */
 export const SearchHeader = () => {
-  const { query, status, filtered, hits, totalHits, setQuery } = useSearch();
+  const { query, status, hits, totalHits, setQuery } = useSearch();
   const [value, setValue] = useState(query);
   const [shownQuery, setShownQuery] = useState(query);
   const [sentQuery, setSentQuery] = useState(query);
@@ -82,15 +80,15 @@ export const SearchHeader = () => {
     timer.current = setTimeout(() => send(next), 500);
   };
 
-  let message = "Enter a search term to find pages in the documentation.";
+  let message = "Enter a search term to find pages in the documentation";
   if (status === "loading") message = "Searching…";
   if (status === "error")
     message = "Something went wrong with the search. Please try again.";
   if (status === "done") {
     message =
-      filtered.length === 0
-        ? `No results for “${query}”. Try a different keyword or fewer filters.`
-        : `${filtered.length} result${filtered.length === 1 ? "" : "s"} for “${query}”${
+      hits.length === 0
+        ? `No results for “${query}”`
+        : `${hits.length} result${hits.length === 1 ? "" : "s"} for “${query}”${
             hits.length < totalHits
               ? ` (the ${hits.length} best of ${totalHits} matches)`
               : ""
@@ -100,6 +98,9 @@ export const SearchHeader = () => {
   return (
     <>
       <h1 className="pan-docs-page-header__title">Search results</h1>
+      <p className="pan-docs-page-header__lede" role="status" aria-live="polite">
+        {message}
+      </p>
       <form
         className="pan-docs-page-search"
         role="search"
@@ -112,128 +113,63 @@ export const SearchHeader = () => {
         <TextInput
           id="search-results-query"
           type="search"
-          label="Search the documentation"
+          label="Search Pantheon documentation"
           showLabel={false}
-          placeholder="Search the documentation"
           value={value}
           hasClearButton
           onClear={() => change("")}
           onChange={(event) => change(event.target.value)}
         />
       </form>
-      <p
-        className="pan-docs-muted pds-ts-s pan-docs-page-header__meta"
-        role="status"
-        aria-live="polite"
-      >
-        {message}
-      </p>
     </>
   );
 };
 
-/** The Content and Section filters, each with how many results it would keep. */
-export const SearchFilters = () => {
-  const {
-    status,
-    hits,
-    filters,
-    contentCounts,
-    sectionCounts,
-    setFilter,
-    clearFilters,
-  } = useSearch();
-
-  // Nothing to filter when there are no matches.
-  if (status !== "done" || hits.length === 0) return null;
-  const hasFilters = filters.content.length + filters.section.length > 0;
-
-  return (
-    <div className="pan-docs-filters">
-      <div>
-        {/* Keyed on the selection so the checkboxes follow the URL. */}
-        <CheckboxGroup
-          key={`content-${filters.content.join("|")}`}
-          id="search-content"
-          label="Content"
-          labelVariant="heading"
-          options={[
-            {
-              id: "search-content-guides",
-              label: `Guides and references (${contentCounts.guides})`,
-              value: "guides",
-              checked: filters.content.includes("guides"),
-            },
-            {
-              id: "search-content-release-notes",
-              label: `Release notes (${contentCounts["release-notes"]})`,
-              value: "release-notes",
-              checked: filters.content.includes("release-notes"),
-            },
-          ]}
-          onValueChange={(values) => setFilter("content", values)}
-        />
-        {sectionCounts.length > 0 && (
-          <CheckboxGroup
-            key={`section-${filters.section.join("|")}`}
-            id="search-section"
-            label="Section"
-            labelVariant="heading"
-            options={sectionCounts.map((section) => ({
-              id: `search-section-${section.slug}`,
-              label: `${section.label} (${section.count})`,
-              value: section.slug,
-              checked: filters.section.includes(section.slug),
-            }))}
-            onValueChange={(values) => setFilter("section", values)}
-          />
-        )}
-        <Button
-          className="pan-docs-filters__clear"
-          label="Clear all"
-          variant="subtle"
-          size="s"
-          onClick={clearFilters}
-          disabled={!hasFilters}
-        />
-      </div>
-    </div>
-  );
-};
-
-/** The matches on this page, and the pagination. */
+/** The matches on this page and the pagination, or the no results state. */
 export const SearchResultsList = () => {
-  const { status, pageHits, filtered, page, setPage } = useSearch();
+  const { status, hits, pageHits, page, setPage } = useSearch();
 
-  if (status !== "done" || filtered.length === 0) return null;
+  if (status !== "done") return null;
 
   return (
-    <div className="pan-docs-list-page">
-      <ol className="pan-docs-results">
-        {pageHits.map((hit) => (
-          <li key={hit.id}>
-            <span className="pan-docs-muted pds-ts-s">
-              {hit.isReleaseNote ? "Release notes" : hit.trail.join(" › ")}
-            </span>
-            <h2 className="pds-heading-l">
-              {hit.isInternal ? (
-                <Link href={hit.href}>{hit.title}</Link>
-              ) : (
-                <a href={hit.href}>{hit.title}</a>
-              )}
-            </h2>
-            {hit.highlight && <p>{renderHighlight(hit.highlight)}</p>}
-          </li>
-        ))}
-      </ol>
-      {filtered.length > RESULTS_PER_PAGE && (
-        <Pagination
-          currentPage={page}
-          totalItemCount={filtered.length}
-          itemsPerPage={RESULTS_PER_PAGE}
-          headingText="Search results pages"
-          onPageChange={setPage}
+    <div className="pan-docs-list-page pan-docs-search-page">
+      {hits.length === 0 ? (
+        <VerticalEmptyState
+          className="pan-docs-no-results"
+          heading="Try a different search"
+          headingLevel="h2"
+          illustration="noResults"
+          message="Check the spelling, or try fewer or more general words."
         />
+      ) : (
+        <div className="pan-docs-search-results">
+          <ol className="pan-docs-results">
+            {pageHits.map((hit) => (
+              <li key={hit.id}>
+                <div className="pan-docs-result__heading">
+                  <h2 className="pan-docs-result__title">
+                    {hit.isInternal ? (
+                      <Link href={hit.href}>{hit.title}</Link>
+                    ) : (
+                      <a href={hit.href}>{hit.title}</a>
+                    )}
+                  </h2>
+                  <Badge color="silver-muted" label={hit.contentType} size="s" />
+                </div>
+                {hit.highlight && <p>{renderHighlight(hit.highlight)}</p>}
+              </li>
+            ))}
+          </ol>
+          {hits.length > RESULTS_PER_PAGE && (
+            <Pagination
+              currentPage={page}
+              totalItemCount={hits.length}
+              itemsPerPage={RESULTS_PER_PAGE}
+              headingText="Search results pages"
+              onPageChange={setPage}
+            />
+          )}
+        </div>
       )}
     </div>
   );

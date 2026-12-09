@@ -2,7 +2,6 @@ import { Suspense } from "react";
 import { DocsPage } from "@/components/docs-page";
 import { SearchProvider } from "@/components/search/search-provider";
 import {
-  SearchFilters,
   SearchHeader,
   SearchResultsList,
 } from "@/components/search/search-ui";
@@ -14,10 +13,9 @@ export default function SearchPage() {
       <SearchProvider>
         <DocsPage
           activePage="/search"
-          sidebar={<SearchFilters />}
-          sidebarLabel="Filter results"
           hasBreadcrumb={false}
           header={<SearchHeader />}
+          headerClassName="pan-docs-search-header"
         >
           <SearchResultsList />
         </DocsPage>

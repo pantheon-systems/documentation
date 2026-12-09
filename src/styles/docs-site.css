@@ -579,26 +579,75 @@
   }
 }
 
-/* Result list; the rest of this page's CSS is on the Release notes page. */
-.pan-docs-results {
+/* Search results. Left-aligned like the other list pages, not centered as in
+   the recipe. */
+.pan-docs-search-header,
+.pan-docs-search-page {
+  max-width: var(--pan-docs-content-width);
+}
+
+.pan-docs-search-page > .pan-docs-search-results {
+  padding-block-start: var(--pds-spacing-s);
+}
+
+.pan-docs-search-results {
   display: flex;
   flex-direction: column;
   gap: var(--pds-spacing-2xl);
+}
+
+.pan-docs-results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pds-spacing-3xl);
   list-style: none;
-  margin: 0;
+  margin: 0 0 var(--pds-spacing-m);
   padding: 0;
 
   li {
     margin: 0;
   }
 
-  h2 {
-    margin-block: var(--pds-spacing-3xs) var(--pds-spacing-2xs);
-  }
-
   p {
+    color: var(--pds-color-foreground-default-secondary);
+    font-size: var(--pds-typography-size-m);
+    line-height: var(--pds-typography-lh-m);
     margin: 0;
   }
+
+  /* AddSearch wraps matches in em. */
+  em {
+    background-color: var(--pds-color-highlight-background);
+    color: var(--pds-color-highlight-foreground);
+    font-style: normal;
+    font-weight: inherit;
+    padding-inline: 0.125rem;
+  }
+}
+
+.pan-docs-no-results {
+  padding-block: var(--pds-spacing-3xl) var(--pds-spacing-5xl);
+}
+
+.pds-docs-layout--compact .pan-docs-no-results .pds-illustration {
+  max-width: 14rem;
+}
+
+.pan-docs-result__heading {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pds-spacing-2xs) var(--pds-spacing-xs);
+  margin-block-end: var(--pds-spacing-2xs);
+}
+
+.pan-docs-result__title {
+  font-family: var(--pds-typography-ff-default);
+  font-size: var(--pds-typography-size-xl);
+  font-weight: var(--pds-typography-fw-semibold);
+  line-height: var(--pds-typography-lh-s);
+  margin: 0;
+  overflow-wrap: anywhere;
 }
 
 /* Hero. */

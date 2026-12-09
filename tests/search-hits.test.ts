@@ -1,27 +1,5 @@
 import { describe, it, expect } from "vitest";
-import {
-  cleanHighlight,
-  slugify,
-  toHit,
-} from "@/components/search/search-provider";
-
-const sections = {
-  "/object-cache/cli": {
-    section: "Web infrastructure",
-    trail: ["Web infrastructure", "Caching and CDN"],
-  },
-};
-
-describe("slugify", () => {
-  it("makes a section label safe for a URL", () => {
-    expect(slugify("Support and troubleshooting")).toBe(
-      "support-and-troubleshooting"
-    );
-    expect(slugify("Command line interface (CLI)")).toBe(
-      "command-line-interface-cli"
-    );
-  });
-});
+import { cleanHighlight, toHit } from "@/components/search/search-provider";
 
 describe("cleanHighlight", () => {
   it("drops the title, site name and search box label AddSearch puts first", () => {
@@ -40,39 +18,40 @@ describe("toHit", () => {
     title: "Use the Redis CLI",
     highlight: "x <em>y</em>",
   };
+  const typeOf = (url: string) => toHit({ ...base, url }).contentType;
 
-  it("turns a docs URL into an internal link with its section and path", () => {
-    const hit = toHit(
-      { ...base, url: "https://docs.pantheon.io/object-cache/cli" },
-      sections
-    );
-    expect(hit).toMatchObject({
+  it("turns a docs URL into an internal link", () => {
+    expect(
+      toHit({ ...base, url: "https://docs.pantheon.io/object-cache/cli" })
+    ).toMatchObject({
       href: "/object-cache/cli",
       isInternal: true,
-      isReleaseNote: false,
-      section: "Web infrastructure",
-      trail: ["Web infrastructure", "Caching and CDN"],
+      contentType: "Guide",
     });
   });
 
-  it("treats release notes as their own content with no section", () => {
-    const hit = toHit(
-      { ...base, url: "https://docs.pantheon.io/release-notes/2019/05/x" },
-      sections
+  it("names the content type from the path", () => {
+    expect(typeOf("https://docs.pantheon.io/release-notes/2019/05/x")).toBe(
+      "Release note"
     );
-    expect(hit.isReleaseNote).toBe(true);
-    expect(hit.section).toBeNull();
+    expect(typeOf("https://docs.pantheon.io/vulnerability-tracker/cve-1")).toBe(
+      "Vulnerability"
+    );
+    expect(typeOf("https://docs.pantheon.io/terminus/commands/env-wake")).toBe(
+      "Terminus reference"
+    );
+    expect(typeOf("https://docs.pantheon.io/release-notes-guide")).toBe(
+      "Guide"
+    );
   });
 
-  it("keeps the P1 docs as an external link in the P1 section", () => {
-    const hit = toHit(
-      { ...base, url: "https://docs.p1.pantheon.io/guide" },
-      sections
-    );
-    expect(hit).toMatchObject({
+  it("keeps the P1 docs as an external link", () => {
+    expect(
+      toHit({ ...base, url: "https://docs.p1.pantheon.io/guide" })
+    ).toMatchObject({
       isInternal: false,
       href: "https://docs.p1.pantheon.io/guide",
-      section: "P1",
+      contentType: "P1 docs",
     });
   });
 });

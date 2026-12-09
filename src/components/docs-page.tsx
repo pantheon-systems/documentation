@@ -38,6 +38,7 @@ export const DocsPage = async ({
   activePage,
   title,
   header,
+  headerClassName,
   hasTOC = false,
   sidebar,
   sidebarLabel = "Section navigation",
@@ -50,6 +51,7 @@ export const DocsPage = async ({
   /** The page's own title, for the breadcrumb of a page that isn't in the menu. */
   title?: string;
   header?: React.ReactNode;
+  headerClassName?: string;
   hasTOC?: boolean;
   /** Replaces the section navigation, for a page with its own sidebar (filters). */
   sidebar?: React.ReactNode;
@@ -93,9 +95,13 @@ export const DocsPage = async ({
         )}
         <div slot="header">
           <div
-            className={`pan-docs-page-header${
-              isArticle ? " pan-docs-article-header" : ""
-            }`}
+            className={[
+              "pan-docs-page-header",
+              isArticle && "pan-docs-article-header",
+              headerClassName,
+            ]
+              .filter(Boolean)
+              .join(" ")}
           >
             {hasBreadcrumb && <PageBreadcrumbs crumbs={crumbs} />}
             {header}

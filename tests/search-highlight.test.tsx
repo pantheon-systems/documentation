@@ -10,9 +10,9 @@ const html = (node: React.ReactNode) => {
 };
 
 describe("renderHighlight", () => {
-  it("marks what AddSearch wraps in <em> and keeps the rest as text", () => {
+  it("keeps what AddSearch wraps in <em> and the rest as text", () => {
     const c = html(renderHighlight("use the <em>Redis</em> CLI"));
-    expect(c.querySelector("mark")?.textContent).toBe("Redis");
+    expect(c.querySelector("em")?.textContent).toBe("Redis");
     expect(c.textContent).toBe("use the Redis CLI");
   });
 
@@ -58,10 +58,10 @@ describe("toHit links", () => {
 
   it("links out only over http(s)", () => {
     expect(
-      toHit({ ...raw, url: "https://docs.p1.pantheon.io/x" }, {}).href
+      toHit({ ...raw, url: "https://docs.p1.pantheon.io/x" }).href
     ).toBe("https://docs.p1.pantheon.io/x");
-    expect(toHit({ ...raw, url: "javascript:alert(1)" }, {}).href).toBe("#");
-    expect(toHit({ ...raw, url: "data:text/html,<b>x</b>" }, {}).href).toBe(
+    expect(toHit({ ...raw, url: "javascript:alert(1)" }).href).toBe("#");
+    expect(toHit({ ...raw, url: "data:text/html,<b>x</b>" }).href).toBe(
       "#"
     );
   });

@@ -10,11 +10,9 @@ import {
   useMemo,
   useState,
 } from "react";
-import type { SearchSection } from "@/lib/search-sections";
 
-// The site search results page. AddSearch finds the matches; the Content and
-// Section filters, the counts and the paging are done here, over the first few
-// hundred matches, so the filters can show how many results each would keep.
+// The site search results page. AddSearch finds the matches; the paging is done
+// here, over the first few hundred matches.
 
 const ADDSEARCH_KEY = "a7b957b7a8f57f4cc544c54f289611c6";
 const FETCH_SIZE = 100;
@@ -37,12 +35,8 @@ export type SearchHit = {
   title: string;
   /** Text with the matches wrapped in <em>, as AddSearch returns it. */
   highlight: string;
-  isReleaseNote: boolean;
-  section: string | null;
-  trail: string[];
+  contentType: string;
 };
-
-export type SearchFilters = { content: string[]; section: string[] };
 
 type Status = "idle" | "loading" | "done" | "error";
 
@@ -52,15 +46,9 @@ type SearchContextValue = {
   /** Matches AddSearch reports, which can be more than were fetched. */
   totalHits: number;
   hits: SearchHit[];
-  filtered: SearchHit[];
   pageHits: SearchHit[];
   page: number;
-  filters: SearchFilters;
-  contentCounts: Record<string, number>;
-  sectionCounts: { slug: string; label: string; count: number }[];
   setQuery: (query: string) => void;
-  setFilter: (kind: keyof SearchFilters, values: string[]) => void;
-  clearFilters: () => void;
   setPage: (page: number) => void;
 };
 
@@ -72,28 +60,27 @@ export const useSearch = () => {
   return context;
 };
 
-export const slugify = (label: string) =>
-  label
-    .toLowerCase()
-    .replace(/&/g, "and")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/(^-|-$)/g, "");
-
 const normalizePath = (path: string) =>
   path.length > 1 ? path.replace(/\/$/, "") : path;
 
-export const toHit = (
-  raw: RawHit,
-  sections: Record<string, SearchSection>
-): SearchHit => {
+const CONTENT_TYPES: [prefix: string, label: string][] = [
+  ["/release-notes", "Release note"],
+  ["/vulnerability-tracker", "Vulnerability"],
+  ["/terminus/commands", "Terminus reference"],
+];
+
+const contentTypeFor = (url: URL) => {
+  if (url.host === "docs.p1.pantheon.io") return "P1 docs";
+  const path = normalizePath(url.pathname);
+  const match = CONTENT_TYPES.find(
+    ([prefix]) => path === prefix || path.startsWith(`${prefix}/`)
+  );
+  return match ? match[1] : "Guide";
+};
+
+export const toHit = (raw: RawHit): SearchHit => {
   const url = new URL(raw.url);
   const isInternal = url.host === "docs.pantheon.io";
-  const path = normalizePath(url.pathname);
-  const isReleaseNote = isInternal && path.startsWith("/release-notes");
-  const info = isInternal ? sections[path] : undefined;
-  // The P1 docs are their own site, listed as the P1 section.
-  const section =
-    info?.section ?? (url.host === "docs.p1.pantheon.io" ? "P1" : null);
 
   return {
     id: raw.id,
@@ -110,9 +97,7 @@ export const toHit = (
       cleanHighlight(raw.highlight ?? "", raw.title) ||
       raw.meta_description ||
       "",
-    isReleaseNote,
-    section: isReleaseNote ? null : section,
-    trail: info?.trail ?? (section ? [section] : []),
+    contentType: contentTypeFor(url),
   };
 };
 
@@ -145,13 +130,6 @@ export const SearchProvider = ({ children }: { children: ReactNode }) => {
 
   const query = searchParams?.get("search")?.trim() ?? "";
   const page = Math.max(1, parseInt(searchParams?.get("page") ?? "1", 10) || 1);
-  const filters: SearchFilters = useMemo(
-    () => ({
-      content: searchParams?.getAll("content") ?? [],
-      section: searchParams?.getAll("section") ?? [],
-    }),
-    [searchParams]
-  );
 
   // What was fetched, and for which term. The status follows from comparing it
   // with the current term, so the effect below only sets state once a request
@@ -174,17 +152,7 @@ export const SearchProvider = ({ children }: { children: ReactNode }) => {
     [result, query]
   );
   const totalHits = result?.query === query ? result.total : 0;
-  const [sections, setSections] = useState<Record<string, SearchSection>>({});
-
-  // Where each page sits in the menu: loaded once.
-  useEffect(() => {
-    fetch("/search/sections.json")
-      .then((response) => response.json())
-      .then(setSections)
-      .catch(() => setSections({}));
-  }, []);
-
-  // Fetch the matches whenever the term changes (not for filters or paging).
+  // Fetch the matches whenever the term changes (not for paging).
   useEffect(() => {
     if (!query) return;
 
@@ -218,51 +186,11 @@ export const SearchProvider = ({ children }: { children: ReactNode }) => {
     };
   }, [query]);
 
-  const hits = useMemo(
-    () => raw.map((hit) => toHit(hit, sections)),
-    [raw, sections]
-  );
-
-  const filtered = useMemo(
-    () =>
-      hits.filter((hit) => {
-        const contentOk =
-          filters.content.length === 0 ||
-          filters.content.includes(
-            hit.isReleaseNote ? "release-notes" : "guides"
-          );
-        const sectionOk =
-          filters.section.length === 0 ||
-          (hit.section !== null &&
-            filters.section.includes(slugify(hit.section)));
-        return contentOk && sectionOk;
-      }),
-    [hits, filters]
-  );
-
-  const contentCounts = useMemo(() => {
-    const releaseNotes = hits.filter((hit) => hit.isReleaseNote).length;
-    return {
-      guides: hits.length - releaseNotes,
-      "release-notes": releaseNotes,
-    };
-  }, [hits]);
-
-  const sectionCounts = useMemo(() => {
-    const counts = new Map<string, number>();
-    hits.forEach((hit) => {
-      if (hit.section)
-        counts.set(hit.section, (counts.get(hit.section) ?? 0) + 1);
-    });
-    return Array.from(counts.entries())
-      .map(([label, count]) => ({ slug: slugify(label), label, count }))
-      .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
-  }, [hits]);
+  const hits = useMemo(() => raw.map(toHit), [raw]);
 
   const pageHits = useMemo(
-    () =>
-      filtered.slice((page - 1) * RESULTS_PER_PAGE, page * RESULTS_PER_PAGE),
-    [filtered, page]
+    () => hits.slice((page - 1) * RESULTS_PER_PAGE, page * RESULTS_PER_PAGE),
+    [hits, page]
   );
 
   const update = useCallback(
@@ -285,29 +213,13 @@ export const SearchProvider = ({ children }: { children: ReactNode }) => {
     status,
     totalHits,
     hits,
-    filtered,
     pageHits,
     page,
-    filters,
-    contentCounts,
-    sectionCounts,
     setQuery: (next) =>
       update((params) => {
         params.delete("page");
         if (next.trim()) params.set("search", next.trim());
         else params.delete("search");
-      }),
-    setFilter: (kind, values) =>
-      update((params) => {
-        params.delete("page");
-        params.delete(kind);
-        values.forEach((value) => params.append(kind, value));
-      }),
-    clearFilters: () =>
-      update((params) => {
-        params.delete("page");
-        params.delete("content");
-        params.delete("section");
       }),
     setPage: (next) =>
       update(
