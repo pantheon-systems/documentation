@@ -28,7 +28,13 @@ export function TopicsGrid(props: {
             icon={topic.icon}
             headingText={topic.headingText}
             summary={topic.summary}
-            linkContent={<Link href={topic.url} />}
+            linkContent={
+              /^https?:\/\//.test(topic.url) ? (
+                <a href={topic.url} target="_blank" rel="noopener noreferrer" />
+              ) : (
+                <Link href={topic.url} />
+              )
+            }
           />
         ))}
     </div>
