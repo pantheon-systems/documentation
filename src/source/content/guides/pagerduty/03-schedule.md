@@ -75,7 +75,7 @@ When an incident is created, PagerDuty uses an escalation policy to determine wh
 
 1. Login to your PagerDuty account and go to **Configuration** > **Escalation**.
 
-2. Click the **<Icon icon="gear" />** icon next to the existing **Default** policy and select **Edit**.
+2. Click the **<Icon icon="settings" />** icon next to the existing **Default** policy and select **Edit**.
 
 3. Rename the default policy so it's project specific (e.g., `example.com`) and add your new **example.com** schedule:
 

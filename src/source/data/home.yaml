@@ -77,11 +77,11 @@
         url: "/guides/disaster-recovery/site-goes-down/"
       - headingText: "Accessibility Guide"
         summary: "Extend your site's reach with accessibility planning, fixes and testing."
-        icon: "eye"
+        icon: "universalAccess"
         url: "/guides/accessibility"
       - headingText: "Platform Status"
         summary: "Check for platform incident reports."
-        icon: "clock"
+        icon: "wavePulse"
         url: "https://status.Pantheon.io/"
   fourohfourlinks:
     title: "Popular Documentation"
