@@ -14,6 +14,7 @@ import {
   Navbar,
   PantheonLogo,
   SiteMenu,
+  Skiplink,
   ThemeSwitcher,
   useIsNavMobile,
   useTheme,
@@ -102,9 +103,11 @@ export default function SiteHeader({
 
   return (
     <>
-      <a id="skip-to-main" className="pds-skiplink" href="#docs-main">
-        Skip to main content
-      </a>
+      <Skiplink
+        id="skip-to-main"
+        destination="docs-main"
+        text="Skip to main content"
+      />
 
       <Navbar containerWidth="x-wide">
         <PantheonLogo
