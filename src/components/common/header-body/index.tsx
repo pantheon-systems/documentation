@@ -81,7 +81,7 @@ const HeaderBody = ({
             external: true,
           },
           {
-            icon: "circleExclamation" as const,
+            icon: "flag" as const,
             label: "Report an issue with this doc",
             href: issueUrl(title, slug),
             external: true,

@@ -33,7 +33,7 @@
     {
       "slug": "drupal",
       "displayName": "Drupal",
-      "color": "mint",
+      "color": "blue",
       "description": "Tailored for updates specific to the Drupal content management system, helping Drupal users stay informed about platform changes that directly impact their workflows"
     },
     {
@@ -93,7 +93,7 @@
     {
       "slug": "security",
       "displayName": "Security",
-      "color": "critical-solid",
+      "color": "rose-solid",
       "description": "Addresses security-related updates, emphasizing the importance of staying informed about changes aimed at maintaining a secure and protected environment for users"
     },
     {
@@ -123,7 +123,7 @@
     {
       "slug": "modules",
       "displayName": "Modules",
-      "color": "mint",
+      "color": "blue",
       "description": "Keeps users informed about updates to Drupal modules that we maintain."
     },
     {
