@@ -142,7 +142,7 @@ a.docs-header-anchor svg {
   height: var(--pds-spacing-l);
 }
 a.docs-header-anchor:hover svg {
-  fill: var(--pds-color-interactive-link-hover);
+  fill: var(--pds-color-interactive-link);
 }
 
 /* Changelog styles */
@@ -190,7 +190,7 @@ a.docs-header-anchor:hover svg {
 .mktoForm select.mktoField,
 .mktoForm textarea.mktoField {
   background-color: var(--pds-color-surface-default);
-  border: 1px solid var(--pds-color-border-input);
+  border: 1px solid var(--pds-color-border-control);
   border-radius: var(--pds-border-radius-default);
   box-shadow: none !important;
   color: var(--pds-color-foreground-default);
@@ -266,7 +266,7 @@ a.docs-header-anchor:hover svg {
 }
 
 #mktoForm_2014 input {
-  border: 1px solid var(--pds-color-border-input);
+  border: 1px solid var(--pds-color-border-control);
   height: 36px;
   min-width: 0;
   width: 100% !important;
@@ -569,7 +569,6 @@ span.span-block-hidden {
 
 code {
   background-color: var(--pds-color-code-inline-background);
-  border: 1px solid var(--pds-color-code-inline-border);
   border-radius: var(--pds-border-radius-default);
   color: var(--pds-color-code-inline-text);
   font-weight: var(--pds-typography-fw-semibold);

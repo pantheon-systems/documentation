@@ -56,7 +56,7 @@
 }
 
 .docs-contributor-link a:hover {
-  color: var(--pds-color-interactive-link-hover);
+  color: var(--pds-color-interactive-link);
 }
 
 .docs-alert {
@@ -70,7 +70,7 @@ header + .docs-alert {
 /* PDS Nav Menu */
 a.pds-skiplink {
   background-color: var(--pds-color-button-primary-background-default);
-  border-bottom-right-radius: var(--pds-border-radius-container);
+  border-bottom-right-radius: var(--pds-border-radius-default);
   color: var(--pds-color-button-primary-foreground);
   display: inline-block;
   left: 0;
@@ -195,7 +195,7 @@ a.glossary__term-link {
 
 a.glossary__letter-link:hover,
 a.glossary__term-link:hover {
-  color: var(--pds-color-interactive-link-hover);
+  color: var(--pds-color-interactive-link);
 }
 
 a.glossary__letter-link {

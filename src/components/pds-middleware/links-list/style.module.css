@@ -9,7 +9,7 @@
 }
 
 .linksListAnchor {
-  color: var(--pds-color-interactive-link-default) !important;
+  color: var(--pds-color-interactive-link) !important;
   text-decoration: none !important;
   transition: all 0.2s ease-in-out 0s !important;
 }

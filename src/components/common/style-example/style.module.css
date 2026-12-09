@@ -1,6 +1,6 @@
 .styleExample {
   border: solid 2px var(--pds-color-border-default);
-  border-radius: var(--pds-border-radius-container);
+  border-radius: var(--pds-border-radius-card);
   margin-bottom: var(--pds-spacing-3xl);
   padding: var(--pds-spacing-3xl) var(--pds-spacing-l) 0;
   position: relative;

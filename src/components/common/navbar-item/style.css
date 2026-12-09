@@ -19,5 +19,5 @@
 .toc__menu-item a:hover,
 .toc__menu-item a.active-trail {
   background-color: var(--pds-color-button-secondary-background-hover);
-  color: var(--pds-color-interactive-link-active);
+  color: var(--pds-color-interactive-link);
 }

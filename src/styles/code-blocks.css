@@ -8,7 +8,7 @@
 
 pre.code-highlight {
   background-color: var(--pds-color-code-block-background);
-  border-radius: var(--pds-border-radius-container);
+  border-radius: var(--pds-border-radius-panel);
   color: var(--pds-color-code-block-foreground);
   font-family: var(--pds-typography-ff-code);
   font-size: var(--pds-typography-size-s);
