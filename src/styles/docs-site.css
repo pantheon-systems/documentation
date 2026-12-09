@@ -283,10 +283,10 @@
   margin-block-start: auto;
 }
 
-/* Article. Starts at the same left edge as every other page, so the title
-   doesn't shift when moving between pages. */
+/* Article */
 .pan-docs-article,
 .pan-docs-article-header {
+  margin-inline: auto;
   max-width: var(--pan-docs-content-width);
 }
 
@@ -489,6 +489,7 @@
   padding-block: var(--pds-spacing-2xl) var(--pds-spacing-5xl);
 
   .pan-docs-page-header {
+    margin-inline: auto;
     max-width: var(--note-width);
     padding-block-end: 0;
   }
@@ -499,6 +500,7 @@
   display: grid;
   gap: var(--pds-spacing-3xl);
   grid-template-columns: minmax(0, var(--pan-docs-content-width)) 16rem;
+  justify-content: center;
 }
 
 .pan-docs-note__body {
@@ -576,9 +578,11 @@
   }
 }
 
-/* Search results. Left-aligned like the other list pages. */
+/* Search results */
 .pan-docs-search-header,
 .pan-docs-search-page {
+  inline-size: 100%;
+  margin-inline: auto;
   max-width: var(--pan-docs-content-width);
 }
 
