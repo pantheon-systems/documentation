@@ -41,9 +41,29 @@
   background-color: var(--pds-color-surface-default);
 }
 
-/* Header search, fixed width on the desktop Navbar. */
+/* Header search on the desktop Navbar: 20rem, shrinking where the header is
+   tight. */
 :root:not([data-pds-nav-mobile]) .pan-docs-header-search {
+  min-width: 14rem;
   width: 20rem;
+}
+
+/* Lets the right-hand group give up width so the search can shrink. */
+:root:not([data-pds-nav-mobile]) .pan-docs .pds-navbar__items-right {
+  min-width: 0;
+}
+
+/* Account links: a menu button until the header has room for both buttons. */
+@media (width < 100rem) {
+  :root:not([data-pds-nav-mobile]) .pan-docs-account-buttons {
+    display: none;
+  }
+}
+
+@media (width >= 100rem) {
+  .pan-docs-account-menu {
+    display: none;
+  }
 }
 
 [data-pds-nav-mobile] .pan-docs .pds-navbar__mobile .pds-button-group {

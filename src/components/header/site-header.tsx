@@ -10,9 +10,11 @@ import React from "react";
 import type { NavMenuItem } from "@pantheon-systems/pds-toolkit-react";
 import {
   ButtonLink,
+  MenuButton,
   Navbar,
   PantheonLogo,
   SiteMenu,
+  useIsNavMobile,
 } from "@/components/ui/pds-re-export";
 import type {
   HeaderMenuEntry,
@@ -87,6 +89,7 @@ export default function SiteHeader({
   activeHref?: string;
 }) {
   const pathname = usePathname() ?? "";
+  const isNavMobile = useIsNavMobile();
   const menuItems = [
     ...menu.map((entry) => toNavItem(entry, pathname, activeHref)),
     supportItem,
@@ -112,9 +115,26 @@ export default function SiteHeader({
         />
         {/* The search page has its own field. */}
         {pathname !== "/search" && <NavbarSearch slot="search" />}
+        {/* The account links fold into a menu where the buttons don't fit. */}
+        {!isNavMobile && (
+          <MenuButton
+            iconOnly
+            className="pan-docs-account-menu"
+            iconName="user"
+            id="docs-account-menu"
+            label="Account"
+            menuItems={navButtons.map((button) => ({
+              isLink: true,
+              linkContent: <a href={button.href}>{button.label}</a>,
+            }))}
+            placement="bottom-end"
+            size="s"
+            slot="items-right"
+          />
+        )}
         {/* The account buttons stay together, last in the mobile menu. */}
         <div
-          className="pds-button-group"
+          className="pds-button-group pan-docs-account-buttons"
           data-mobile-order={4}
           slot="items-right"
         >

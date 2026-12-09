@@ -716,13 +716,3 @@ mark.release-note-search-highlight {
   font-size: var(--pds-typography-size-s);
   margin-block-start: var(--pds-spacing-2xs);
 }
-
-/* The recipe fixes the header search at 20rem, which needs about 1260px of header.
-   Ours has one more menu link (Vulnerability tracker), so below 1440px the field
-   is narrower, which keeps the account buttons on screen until the nav collapses
-   to the mobile menu. */
-@media (max-width: 1439px) {
-  :root:not([data-pds-nav-mobile]) .pan-docs .pan-docs-header-search {
-    width: 10rem;
-  }
-}
