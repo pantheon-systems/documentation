@@ -20,7 +20,7 @@ export const NotFoundSearch = () => {
       <TextInput
         id="not-found-search"
         type="search"
-        label="Search the documentation"
+        label="Search Pantheon documentation"
         showLabel={false}
         placeholder="Search Pantheon documentation"
         value={value}
