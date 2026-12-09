@@ -61,7 +61,9 @@ const toNavItem = (
   return {
     label: entry.label,
     isActive: links.some(active),
-    links: entry.groups.flatMap((group) => [
+    // A separator above each group after the first.
+    links: entry.groups.flatMap((group, index) => [
+      ...(index > 0 ? [{ isSeparator: true } as NavMenuItem] : []),
       ...(group.heading
         ? [{ isHeading: true, label: group.heading } as NavMenuItem]
         : []),
