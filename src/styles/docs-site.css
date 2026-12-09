@@ -290,6 +290,10 @@
   max-width: var(--pan-docs-content-width);
 }
 
+.pan-docs-page-header.pan-docs-article-header {
+  padding-block-end: var(--pds-spacing-2xs);
+}
+
 .pan-docs-article-meta {
   align-items: center;
   border-block-end: var(--pds-border-width-default) solid
@@ -298,7 +302,7 @@
   flex-wrap: wrap;
   gap: var(--pds-spacing-xs) var(--pds-spacing-l);
   margin-block-start: var(--pds-spacing-2xl);
-  padding-block-end: var(--pds-spacing-m);
+  padding-block-end: var(--pds-spacing-s);
 }
 
 .pan-docs-article-meta__links,
