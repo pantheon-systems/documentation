@@ -75,9 +75,9 @@ The [Pantheon Filesystem](/guides/filesystem) and file serving infrastructure ar
 
 | File Size       | Platform Compatibility               | Notes                               |
 |:----------------|--------------------------------------|-------------------------------------|
-| ≤ 100MiB        | <span  style="color:green">✔</span>  | Can be uploaded via any means       |
-| 100MiB - 256MiB | <span  style="color:orange">✔</span> | Must be uploaded over SFTP or rsync |
-| > 256MiB        | <span  style="color:red">❌</span>    | Must be offloaded to an external filesystem
+| ≤ 100MiB        | <Check/>  | Can be uploaded via any means       |
+| 100MiB - 256MiB | <Check/> | Must be uploaded over SFTP or rsync |
+| > 256MiB        | <Xmark/>    | Must be offloaded to an external filesystem
 
 ### CDNs
 

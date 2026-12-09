@@ -35,10 +35,10 @@ Add a `rate_limit` section to `pantheon-edge.yml`. Your workspace's plan must in
 
 | Setting | Required | Values | What it does |
 | --- | --- | --- | --- |
-| `criteria` | ✓ | `ip`, `ja4` | How clients are counted. `ip` counts each client IP address separately. `ja4` counts each JA4 fingerprint separately. See [Choosing between IP and JA4](#choosing-between-ip-and-ja4). |
-| `tier` | ✓ | `relaxed`, `standard`, `strict`, `extreme`, `noop` | Which limit applies. `noop` means no limit. |
-| `penalty_seconds` | ❌ | Whole seconds | How long a client stays blocked after going over the limit. If you leave it out, the default is 120 seconds (60 seconds for `extreme`). Set it to `0` for no lockout: the client is only refused while it is over the limit. |
-| `fingerprint_missing_policy` | ❌ | `skip`, `fallback_ip`, `block` | Only for `criteria: ja4`. What to do with a request that has no JA4 fingerprint. `skip` (default) doesn't rate limit it, `fallback_ip` counts it by IP address instead, and `block` refuses it. |
+| `criteria` | <Check/> | `ip`, `ja4` | How clients are counted. `ip` counts each client IP address separately. `ja4` counts each JA4 fingerprint separately. See [Choosing between IP and JA4](#choosing-between-ip-and-ja4). |
+| `tier` | <Check/> | `relaxed`, `standard`, `strict`, `extreme`, `noop` | Which limit applies. `noop` means no limit. |
+| `penalty_seconds` | <Xmark/> | Whole seconds | How long a client stays blocked after going over the limit. If you leave it out, the default is 120 seconds (60 seconds for `extreme`). Set it to `0` for no lockout: the client is only refused while it is over the limit. |
+| `fingerprint_missing_policy` | <Xmark/> | `skip`, `fallback_ip`, `block` | Only for `criteria: ja4`. What to do with a request that has no JA4 fingerprint. `skip` (default) doesn't rate limit it, `fallback_ip` counts it by IP address instead, and `block` refuses it. |
 
 ## Tiers
 
