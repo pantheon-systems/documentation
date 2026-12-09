@@ -10,6 +10,7 @@ import { PageBreadcrumbs } from "@/components/common/page-breadcrumbs";
 import {
   ButtonLink,
   DocsLayout,
+  Panel,
   TableOfContents,
 } from "@/components/ui/pds-re-export";
 
@@ -40,6 +41,7 @@ export const DocsPage = async ({
   header,
   headerClassName,
   hasTOC = false,
+  hasHelp = hasTOC,
   sidebar,
   sidebarLabel = "Section navigation",
   hasBreadcrumb = true,
@@ -54,6 +56,8 @@ export const DocsPage = async ({
   header?: React.ReactNode;
   headerClassName?: string;
   hasTOC?: boolean;
+  /** The help links in the right rail. Shown with the table of contents unless set. */
+  hasHelp?: boolean;
   /** Replaces the section navigation, for a page with its own sidebar (filters). */
   sidebar?: React.ReactNode;
   /** Names the sidebar, and the collapsible band it becomes on mobile. */
@@ -130,22 +134,24 @@ export const DocsPage = async ({
             />
           </div>
         )}
-        {hasTOC && (
+        {hasHelp && (
           <div className="pan-docs-rail__help" slot="toc-footer">
-            <h2 className="pds-ts-l">Questions about this page?</h2>
-            <ul className="pan-docs-rail__links">
-              {helpLinks.map((link) => (
-                <li key={link.href}>
-                  <ButtonLink
-                    displayType="icon-start"
-                    iconName={link.icon}
-                    linkContent={<a href={link.href}>{link.label}</a>}
-                    size="s"
-                    variant="link"
-                  />
-                </li>
-              ))}
-            </ul>
+            <Panel padding="condensed">
+              <h2 className="pds-ts-l">Questions about this page?</h2>
+              <ul className="pan-docs-rail__links">
+                {helpLinks.map((link) => (
+                  <li key={link.href}>
+                    <ButtonLink
+                      displayType="icon-start"
+                      iconName={link.icon}
+                      linkContent={<a href={link.href}>{link.label}</a>}
+                      size="s"
+                      variant="link"
+                    />
+                  </li>
+                ))}
+              </ul>
+            </Panel>
           </div>
         )}
       </DocsLayout>

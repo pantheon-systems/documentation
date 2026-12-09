@@ -324,12 +324,8 @@
   margin-block-start: var(--pds-spacing-4xl);
 }
 
-/* Help block: a divider under the table of contents on desktop. */
+/* Help block: a panel under the table of contents, or alone in the rail. */
 .pan-docs-rail__help {
-  border-block-start: var(--pds-border-width-default) solid
-    var(--pds-color-border-default);
-  padding-block-start: var(--pds-spacing-l);
-
   h2 {
     font-weight: var(--pds-typography-fw-semibold);
     margin-block: 0 var(--pds-spacing-m);
@@ -338,8 +334,7 @@
 
 /* Below the desktop breakpoint Docs Layout adds `pds-docs-layout--compact`.
    The meta row sits closer to the lede, the layout's row gap separates the
-   header from the table of contents, the dropdown gets a divider, and the help
-   block closes the page as a panel. */
+   header from the table of contents, and the dropdown gets a divider. */
 .pds-docs-layout--compact {
   .pan-docs-page-header:has(.pan-docs-article-meta) {
     padding-block-end: 0;
@@ -353,14 +348,6 @@
     border-block-end: var(--pds-border-width-default) solid
       var(--pds-color-border-default);
     padding-block-end: var(--pds-spacing-xl);
-  }
-
-  .pan-docs-rail__help {
-    background-color: var(--pds-color-surface-default);
-    border: var(--pds-border-width-default) solid
-      var(--pds-color-border-default);
-    border-radius: var(--pds-border-radius-panel);
-    padding: var(--pds-spacing-l);
   }
 }
 

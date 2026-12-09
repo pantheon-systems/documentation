@@ -40,15 +40,19 @@ export const DocTemplate = async ({
   );
   const nextLink = toPagerLink(next, doc.frontmatter.nexturl, "Next page");
 
-  // Use frontmatter if set, otherwise use the default for this content type
-  const hasTOC = doc.frontmatter.showtoc ?? tocDefault;
+  // Use frontmatter if set, otherwise use the default for this content type.
+  // The rail stays for its help links, but the table of contents needs
+  // headings to list. A partial may bring its own, so keep it then.
+  const hasRail = doc.frontmatter.showtoc ?? tocDefault;
+  const hasHeadings = /^#{2,3} |<h[23][\s>]|<Partial/m.test(doc.content);
 
   return (
     <DocsPage
       isArticle
       activePage={doc.fields.slug}
       title={doc.frontmatter.title}
-      hasTOC={hasTOC}
+      hasTOC={hasRail && hasHeadings}
+      hasHelp={hasRail}
       pager={
         (prevLink || nextLink) && <NavButtons prev={prevLink} next={nextLink} />
       }
