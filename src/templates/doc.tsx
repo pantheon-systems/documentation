@@ -69,7 +69,7 @@ export const DocTemplate = async ({
         />
       }
     >
-      <article className="doc guide-doc-body pds-pad-block-end-2xl">
+      <article className="pds-pad-block-end-2xl">
         <div className="pds-prose">
           <MdxWrapper article={{ content: doc.content }} componentMap={{}} />
         </div>

@@ -104,7 +104,6 @@ const HeaderBody = ({
       <div className="pan-docs-article-meta">
         {lastReviewed && (
           <StatusBadge
-            hasStatusIndicator={false}
             label={lastReviewed}
             color="neutral"
           />

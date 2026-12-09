@@ -31,7 +31,7 @@ export default async function GlossaryPage() {
         />
       }
     >
-      <div className="doc article glossary pds-pad-block-end-4xl">
+      <div className="glossary pds-pad-block-end-4xl">
       <div className="pds-mar-block-start-m pds-mar-block-end-4xl">
         <p>
           This page dynamically displays all defined terms in the Pantheon

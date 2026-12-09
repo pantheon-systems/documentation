@@ -37,7 +37,7 @@ export const TerminusCommandTemplate = ({
         </>
       }
     >
-      <article className="doc guide-doc-body pds-pad-block-end-2xl">
+      <article className="pds-pad-block-end-2xl">
         <div className="pds-prose">
           <h2>Description</h2>
           <p>{command.description}</p>
