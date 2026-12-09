@@ -18,11 +18,12 @@ export function TopicsGrid(props: {
   const { topics } = props;
 
   return (
-    <div className="pan-docs-cards">
+    <div className="pds-grid pds-grid--gap-l">
       {topics &&
         topics.map((topic, index) => (
           <Tile
             key={index}
+            className="pds-grid-item pds-grid-item--md-6 pds-grid-item--lg-4 pds-grid-item--xl-3"
             headingLevel="h3"
             icon={topic.icon}
             headingText={topic.headingText}

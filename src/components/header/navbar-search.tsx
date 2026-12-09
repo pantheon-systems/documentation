@@ -6,12 +6,19 @@ import { FormEvent, useEffect, useRef } from "react";
 import { TextInput } from "@/components/ui/pds-re-export";
 import AddSearchWidget from "@/components/common/addsearch";
 
-// The search field in the Navbar's `search` slot (the PDS docs site prototype).
-// The AddSearch widget attaches its suggestions dropdown to the input through
-// data-addsearch-id; submitting goes to the search results page.
-// `slot` is read by the Navbar, which places this component in its search slot.
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-export const NavbarSearch = (_props: { slot?: string }) => {
+// The site search field, in the Navbar's `search` slot or in the home hero. The
+// AddSearch widget attaches its suggestions dropdown to the input through
+// data-addsearch-id, so only one can be on a page; submitting goes to the search
+// results page. `slot` is read by the Navbar, which places this component in
+// its search slot.
+export const NavbarSearch = ({
+  placement = "header",
+}: {
+  slot?: string;
+  placement?: "header" | "hero";
+}) => {
+  const isHero = placement === "hero";
+  const label = isHero ? "Search Pantheon documentation" : "Search docs";
   const router = useRouter();
   const container = useRef<HTMLFormElement>(null);
 
@@ -57,7 +64,8 @@ export const NavbarSearch = (_props: { slot?: string }) => {
   }, []);
 
   // AddSearch lines the panel up with the inner <input>. Re-align it to the
-  // field's border, right edge to right edge; the gap is in addsearch.css.
+  // field's border: right edge to right edge in the header, the field's full
+  // width in the hero. The gap is in addsearch.css.
   useEffect(() => {
     let panel: HTMLElement | null = null;
     let panelObserver: MutationObserver | undefined;
@@ -69,10 +77,16 @@ export const NavbarSearch = (_props: { slot?: string }) => {
       // AddSearch pins the panel to the viewport edge on phones; keep that.
       if (!panel || !field || window.innerWidth <= 480) return;
       const rect = field.getBoundingClientRect();
-      const left = `${Math.max(rect.right - panel.offsetWidth, 15)}px`;
+      const left = isHero
+        ? `${window.scrollX + rect.left}px`
+        : `${Math.max(rect.right - panel.offsetWidth, 15)}px`;
       const top = `${window.scrollY + rect.bottom}px`;
       if (panel.style.left !== left) panel.style.left = left;
       if (panel.style.top !== top) panel.style.top = top;
+      if (isHero) {
+        const width = `${rect.width}px`;
+        if (panel.style.width !== width) panel.style.width = width;
+      }
     };
 
     const attach = () => {
@@ -100,7 +114,7 @@ export const NavbarSearch = (_props: { slot?: string }) => {
       panelObserver?.disconnect();
       window.removeEventListener("resize", align);
     };
-  }, []);
+  }, [isHero]);
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -115,26 +129,26 @@ export const NavbarSearch = (_props: { slot?: string }) => {
       ref={container}
       role="search"
       onSubmit={submit}
-      className="pan-docs-header-search"
+      className={isHero ? "pan-docs-hero__search" : "pan-docs-header-search"}
     >
       <TextInput
         id="search"
         type="search"
-        label="Search docs"
+        label={label}
         showLabel={false}
-        placeholder="Search docs"
+        placeholder={label}
         hasSearchShortcut
-        size="s"
+        size={isHero ? "m" : "s"}
         data-addsearch-id="search"
       />
       <Script id="addsearch-settings">
         {`
             window.addsearch_settings = {
               "search": {
-                "placeholder": "Search docs",
+                "placeholder": "${label}",
                 "show_search_suggestions": true,
                 "widget_size": "M",
-                "results_box_opening_direction_v2": "left",
+                "results_box_opening_direction_v2": "${isHero ? "center" : "left"}",
                 "layout_theme_name": "light",
                 "default_sortby": "relevance",
                 "display_date": false,

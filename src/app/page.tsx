@@ -1,9 +1,8 @@
 import Layout from "@/components/layout";
 import { processDirectoryForYaml } from "@/server/processor/yaml";
-import { HeroCTA } from "@/components/hero-cta";
+import { HomeHero } from "@/components/home-hero";
 import { Container } from "@/components/ui/pds-re-export";
 import { TopicsGrid } from "@/components/pds-middleware/topic-grid";
-import { LinksList } from "@/components/pds-middleware/links-list";
 import {
   LatestReleaseNotes,
   type LatestReleaseNote,
@@ -44,28 +43,23 @@ export default async function Home() {
     }));
 
   return (
-    <Layout activePage="/">
+    <Layout activePage="/" surface="secondary">
+      <HomeHero
+        title={homeYaml?.title || ""}
+        lede={homeYaml?.call_to_action?.subtitle || ""}
+        guide={{
+          text: homeYaml?.call_to_action?.linkText || "",
+          url: homeYaml?.call_to_action?.url || "",
+        }}
+        popular={homeYaml.hero_popular_links}
+      />
       <Container width="wide">
-        <HeroCTA
-          title={homeYaml?.title || ""}
-          subTitle={homeYaml?.call_to_action?.subtitle || ""}
-          url={homeYaml?.call_to_action?.url || ""}
-          linkText={homeYaml?.call_to_action?.linkText || ""}
-        />
-
         <div className="pan-docs-home__body">
           <section aria-labelledby="docs-topics-heading">
             <h2 className="pan-docs-section-title" id="docs-topics-heading">
               {homeYaml.topics.title}
             </h2>
             <TopicsGrid topics={homeYaml.topics.tiles} />
-          </section>
-
-          <section aria-labelledby="docs-popular-heading">
-            <h2 className="pan-docs-section-title" id="docs-popular-heading">
-              {homeYaml.three_column_links.title}
-            </h2>
-            <LinksList title="" links={homeYaml.three_column_links.links} />
           </section>
 
           <LatestReleaseNotes

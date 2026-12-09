@@ -17,6 +17,10 @@
   min-height: 100vh;
 }
 
+.pan-docs--secondary {
+  background-color: var(--pds-color-surface-default-secondary);
+}
+
 .pan-docs__main {
   display: flex;
   flex: 1;
@@ -713,6 +717,77 @@
   gap: var(--pds-spacing-2xs) var(--pds-spacing-l);
   justify-content: center;
   margin: var(--pds-spacing-2xl) 0 0;
+}
+
+/* Split hero: left-aligned text beside the illustration, which comes first.
+   Narrower, the illustration drops so the search stays near the top. */
+.pan-docs-hero--split {
+  /* Inset from the cards below so the hero reads as a centered unit. */
+  --hero-inset: var(--pds-spacing-3xl);
+
+  container-type: inline-size;
+
+  .pan-docs-hero__inner {
+    display: grid;
+    gap: var(--pds-spacing-4xl);
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+    text-align: start;
+  }
+
+  .pan-docs-hero__text {
+    align-items: flex-start;
+    display: flex;
+    flex-direction: column;
+    margin-inline: 0 var(--hero-inset);
+  }
+
+  .pan-docs-hero__actions,
+  .pan-docs-hero__popular {
+    justify-content: flex-start;
+  }
+
+  /* The search field takes the width of the popular links row. */
+  .pan-docs-hero__find {
+    display: grid;
+    max-width: 100%;
+    width: fit-content;
+
+    /* Matches the space the lede's line height leaves above the buttons. */
+    .pan-docs-hero__search {
+      margin-block-start: var(--pds-spacing-3xl);
+      max-width: none;
+    }
+
+    .pan-docs-hero__popular {
+      margin-block-start: var(--pds-spacing-l);
+    }
+  }
+
+  .pan-docs-hero__art {
+    box-sizing: border-box;
+    justify-self: center;
+    max-width: calc(34rem + var(--hero-inset));
+    order: -1;
+    padding-inline-start: var(--hero-inset);
+    width: 100%;
+
+    svg {
+      display: block;
+      height: auto;
+    }
+  }
+}
+
+@container (width < 64rem) {
+  .pan-docs-hero--split .pan-docs-hero__inner {
+    --hero-inset: 0;
+
+    display: block;
+  }
+
+  .pan-docs-hero--split .pan-docs-hero__art {
+    display: none;
+  }
 }
 
 /* Body: sections stack, and the container drives the card columns. */

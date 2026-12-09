@@ -113,8 +113,10 @@ export default function SiteHeader({
           data-mobile-order={2}
           menuItems={menuItems}
         />
-        {/* The search page has its own field. */}
-        {pathname !== "/search" && <NavbarSearch slot="search" />}
+        {/* The home and search pages have their own field. */}
+        {pathname !== "/" && pathname !== "/search" && (
+          <NavbarSearch slot="search" />
+        )}
         {/* The account links fold into a menu where the buttons don't fit. */}
         {!isNavMobile && (
           <MenuButton
