@@ -125,14 +125,13 @@ export const DocsPage = async ({
           {pager}
         </div>
         {hasTOC && (
-          <div slot="toc">
-            <TableOfContents
-              sourceID="docs-content"
-              ignoreClass="toc-ignore"
-              headingText="On this page"
-              showHeading
-            />
-          </div>
+          <TableOfContents
+            slot="toc"
+            sourceID="docs-content"
+            ignoreClass="toc-ignore"
+            headingText="On this page"
+            showHeading
+          />
         )}
         {hasHelp && (
           <div className="pan-docs-rail__help" slot="toc-footer">
