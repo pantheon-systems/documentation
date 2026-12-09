@@ -35,7 +35,7 @@
   color: var(--pds-color-foreground-default-secondary);
 }
 
-/* Site Footer has no background of its own; keep it white. */
+/* Site Footer has no background of its own; keep it on the default surface. */
 .pan-docs .pds-site-footer {
   background-color: var(--pds-color-surface-default);
 }

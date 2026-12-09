@@ -155,11 +155,11 @@ a.docs-header-anchor:hover svg {
 .mktoForm input[type="date"],
 .mktoForm select.mktoField,
 .mktoForm textarea.mktoField {
-  background-color: var(--pds-color-surface-default);
-  border: var(--pds-border-width-default) solid var(--pds-color-border-control);
+  background-color: var(--pds-color-surface-default) !important;
+  border: var(--pds-border-width-default) solid var(--pds-color-border-control) !important;
   border-radius: var(--pds-border-radius-input);
   box-shadow: none !important;
-  color: var(--pds-color-foreground-default);
+  color: var(--pds-color-foreground-default) !important;
   font-family: var(--pds-typography-ff-default) !important;
   font-size: var(--pds-typography-size-s) !important;
   height: var(--pds-spacing-input-height-s);
@@ -240,7 +240,7 @@ a.docs-header-anchor:hover svg {
 .mktoForm textarea.mktoField.mktoInvalid,
 .mktoForm select.mktoField.mktoInvalid,
 .mktoForm .mktoLogicalField.mktoInvalid {
-  border: 1px solid var(--pds-color-status-critical-border);
+  border: 1px solid var(--pds-color-status-critical-border) !important;
 }
 
 /* The newsletter form in the footer. Marketo gives the form and its input fixed
