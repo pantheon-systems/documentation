@@ -14,7 +14,9 @@ import {
   Navbar,
   PantheonLogo,
   SiteMenu,
+  ThemeSwitcher,
   useIsNavMobile,
+  useTheme,
 } from "@/components/ui/pds-re-export";
 import type {
   HeaderMenuEntry,
@@ -92,6 +94,7 @@ export default function SiteHeader({
 }) {
   const pathname = usePathname() ?? "";
   const isNavMobile = useIsNavMobile();
+  const { theme, setTheme } = useTheme();
   const menuItems = [
     ...menu.map((entry) => toNavItem(entry, pathname, activeHref)),
     supportItem,
@@ -118,6 +121,31 @@ export default function SiteHeader({
         {/* The home and search pages have their own field. */}
         {pathname !== "/" && pathname !== "/search" && (
           <NavbarSearch slot="search" />
+        )}
+        {isNavMobile ? (
+          <div
+            className="pan-docs-theme-row"
+            data-mobile-order={3}
+            slot="items-right"
+          >
+            <span>Theme</span>
+            <ThemeSwitcher
+              id="docs-theme-switcher"
+              size="m"
+              theme={theme}
+              variant="toggle"
+              onChange={setTheme}
+            />
+          </div>
+        ) : (
+          <ThemeSwitcher
+            id="docs-theme-switcher"
+            size="s"
+            slot="items-right"
+            theme={theme}
+            variant="dropdown"
+            onChange={setTheme}
+          />
         )}
         {/* The account links fold into a menu where the buttons don't fit. */}
         {!isNavMobile && (
