@@ -372,6 +372,12 @@
   padding-block-start: 0;
 }
 
+/* TODO: remove once the toolkit includes DS-2790. overflow-x: hidden also
+   clips the bottom edge, cutting off the last active item's underline. */
+.pds-docs-layout__sidebar-inner {
+  overflow-x: clip;
+}
+
 /* Filters in the sidebar slot. */
 .pan-docs-filters {
   display: flex;
