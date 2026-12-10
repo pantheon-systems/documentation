@@ -898,4 +898,9 @@
   margin-block: var(--pds-spacing-2xl);
   margin-inline: auto;
   max-width: 100%;
+
+  text {
+    font-family: var(--pds-typography-ff-default);
+    font-weight: var(--pds-typography-fw-semibold);
+  }
 }
