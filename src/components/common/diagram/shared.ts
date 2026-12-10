@@ -11,7 +11,7 @@ export const colors = {
 
 // The PDS illustration line style.
 export const line = {
-  strokeWidth: 1.5,
+  strokeWidth: 1,
   strokeLinecap: "round",
   strokeLinejoin: "round",
 } as const;
