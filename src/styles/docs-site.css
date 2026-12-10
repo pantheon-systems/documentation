@@ -191,6 +191,11 @@
 
 /* Space between the breadcrumb and the title. */
 .pan-docs-page-header > .pds-breadcrumb {
+  margin-block-end: var(--pds-spacing-xl);
+}
+
+/* A kicker sits tight to the title, so it needs more room above it. */
+.pan-docs-page-header > .pds-breadcrumb:has(+ .pan-docs-page-header__kicker) {
   margin-block-end: var(--pds-spacing-2xl);
 }
 
