@@ -7,6 +7,8 @@ export const colors = {
   shade: "var(--pds-color-illustration-shade)",
   surface: "var(--pds-color-illustration-surface)",
   brand: "var(--pds-color-brand-default)",
+  // Halfway between shade and surface, for large background areas.
+  tint: "color-mix(in oklch, var(--pds-color-illustration-shade), var(--pds-color-illustration-surface))",
 };
 
 // The PDS illustration line style.
@@ -17,7 +19,11 @@ export const line = {
 } as const;
 
 export interface DiagramData {
+  // Rendered width when it differs from the drawing's own width.
+  displayWidth?: number;
   height: number;
   render: () => ReactNode;
+  // Adds a step of space above and below.
+  spacious?: boolean;
   width: number;
 }

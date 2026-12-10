@@ -890,3 +890,7 @@
   margin-inline: auto;
   max-width: 100%;
 }
+
+.pan-docs-diagram--spacious {
+  margin-block: var(--pds-spacing-4xl);
+}
