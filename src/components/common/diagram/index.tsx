@@ -2,9 +2,11 @@
 import React, { useId } from "react";
 
 import type { DiagramData } from "./shared";
+import { multisiteRisk } from "./multisite-risk";
 import { upstreamUpdates } from "./upstream-updates";
 
 const diagrams: Record<string, DiagramData> = {
+  "multisite-risk": multisiteRisk,
   "upstream-updates": upstreamUpdates,
 };
 
