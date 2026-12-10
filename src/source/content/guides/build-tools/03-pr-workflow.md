@@ -29,7 +29,7 @@ Branches with an associated pull request are built and deployed to a [Pantheon M
 
 The `master` branch is automatically built and deployed to the Pantheon `dev` environment. This happens both when you commit code directly to the `master` branch and when a pull request is merged into the `master` branch.
 
-![Continuous delivery diagram shows the Master branch going to Dev, and the PR going to a Multidev](../../../images/pr-workflow/github-circle-pantheon.png)
+<Diagram name="build-tools-pr-workflow" alt="Continuous delivery diagram shows the Master branch going to Dev, and the PR going to a Multidev" />
 
 Deployments to the `test` and `live` environments on Pantheon must still be done manually, either through the Dashboard or via Terminus. For this reason, Continuous Delivery (CD) <Popover title="Continuous Delivery" content="Continuous Delivery is the practice of automatically deploying code all the way to production, without human intervention. This requires a consistently clear deployment pipeline from development to production. That is to say, an application must be able to deploy code to production at any given time regardless of current work in progress." /> is not enabled.
 
