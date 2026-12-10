@@ -1,17 +1,15 @@
+/* The logo fills the tile, so its own background is the tile's surface. */
 .platformIntegrationContainer {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  max-width: 18rem;
-  min-height: 6rem;
-  padding: 0 1rem;
+  height: 6rem;
+  max-width: 100%;
+  width: 18rem;
+  overflow: hidden;
+  padding: 0;
 }
 
 .platformIntegrationImage {
+  display: block;
+  height: 100%;
+  object-fit: cover;
   width: 100%;
-  /*  */
-}
-
-.platformIntegrationLink {
-  padding: 0;
 }

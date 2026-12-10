@@ -10,8 +10,9 @@ import { cn } from "@/lib/utils";
 export async function IntegrationGuideItem(props: {
   url: string;
   image: string;
+  name: string;
 }) {
-  const { url, image } = props;
+  const { url, image, name } = props;
 
   const imagePath = (await import(`@/source/images/assets/${image}`)).default;
 
@@ -24,27 +25,15 @@ export async function IntegrationGuideItem(props: {
       // )}
     >
       <Panel
-        style={{
-          maxWidth: "18rem",
-          height: "6rem",
-          display: "flex",
-          padding: "0",
-        }}
         className={cn(
           "platform-integration__container",
           styles.platformIntegrationContainer
         )}
       >
         <img
-          alt={image}
+          alt={name}
+          className={styles.platformIntegrationImage}
           src={imagePath.src}
-          style={{
-            width: "90%",
-          }}
-          // className={cn(
-          //   "platform-integration__image",
-          //   styles.platformIntegrationImage
-          // )}
         />
       </Panel>
     </Link>
