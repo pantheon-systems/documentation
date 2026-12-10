@@ -7,6 +7,8 @@ export const colors = {
   shade: "var(--pds-color-illustration-shade)",
   surface: "var(--pds-color-illustration-surface)",
   brand: "var(--pds-color-brand-default)",
+  // Text on the brand yellow; stays dark in both themes.
+  onBrand: "var(--pds-color-button-brand-foreground)",
   // Halfway between shade and surface, for large background areas.
   tint: "color-mix(in oklch, var(--pds-color-illustration-shade), var(--pds-color-illustration-surface))",
 };

@@ -6,6 +6,7 @@ import { buildToolsPrWorkflow } from "./build-tools-pr-workflow";
 import { buildToolsToGithub } from "./build-tools-to-github";
 import { buildToolsToMultidev } from "./build-tools-to-multidev";
 import { multisiteRisk } from "./multisite-risk";
+import { webopsLayers } from "./webops-layers";
 import { upstreamUpdates } from "./upstream-updates";
 
 const diagrams: Record<string, DiagramData> = {
@@ -14,6 +15,7 @@ const diagrams: Record<string, DiagramData> = {
   "build-tools-to-multidev": buildToolsToMultidev,
   "multisite-risk": multisiteRisk,
   "upstream-updates": upstreamUpdates,
+  "webops-layers": webopsLayers,
 };
 
 // Drawn inline, not as an <img>, so the illustration tokens follow the theme.
