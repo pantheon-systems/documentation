@@ -135,6 +135,65 @@ export const rehypeScrollableTables: Plugin<[], Root> = () => {
   };
 };
 
+const textOf = (node: ElementContent): string =>
+  node.type === "text"
+    ? node.value
+    : node.type === "element" && node.tagName !== "popover"
+      ? node.children.map(textOf).join("")
+      : "";
+
+/**
+ * Table header and cell wording. In a table of six columns or fewer, a header
+ * of two words or fewer stays on one line, so short role names don't break;
+ * wider tables need those breaks to fit the page. A Popover icon stays on the
+ * line with the word before it.
+ */
+export const rehypeTableCellWrapping: Plugin<[], Root> = () => {
+  return (tree: Root) => {
+    visit(tree, "element", (node: Element, _index, parent) => {
+      if (node.tagName !== "th" && node.tagName !== "td") return;
+
+      const columns =
+        parent?.type === "element"
+          ? parent.children.filter(
+              (c) => c.type === "element" && /^t[hd]$/.test(c.tagName)
+            ).length
+          : 0;
+
+      if (node.tagName === "th" && columns <= 6) {
+        const words = node.children.map(textOf).join("").trim().split(/\s+/);
+        if (words.length <= 2) {
+          const classes = (node.properties.className as string[]) ?? [];
+          node.properties.className = [...classes, "docs-table-nowrap"];
+        }
+      }
+
+      const children = node.children;
+      for (let i = children.length - 1; i > 0; i--) {
+        const icon = children[i];
+        const before = children[i - 1];
+        if (icon.type !== "element" || icon.tagName !== "popover") continue;
+        if (before.type !== "text") continue;
+
+        const match = before.value.match(/^([\s\S]*?)(\S+\s*)$/);
+        if (!match) continue;
+
+        const keep: Element = {
+          type: "element",
+          tagName: "span",
+          properties: { className: ["docs-table-nowrap"] },
+          children: [{ type: "text", value: match[2] }, icon],
+        };
+        const replacement: ElementContent[] = match[1]
+          ? [{ type: "text", value: match[1] }, keep]
+          : [keep];
+        children.splice(i - 1, 2, ...replacement);
+        i--;
+      }
+    });
+  };
+};
+
 const removalFrom = [
   "partial",
   "download",
@@ -228,6 +287,7 @@ export const rehypePlugins: NonNullable<PluggableList> = [
   rehypeRaw,
   rehypeSpanSectionRows,
   rehypeScrollableTables,
+  rehypeTableCellWrapping,
   rehypeSlug,
   [
     rehypeAutolinkHeadings,

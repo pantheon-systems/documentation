@@ -540,6 +540,10 @@ strong {
   box-shadow: var(--pds-elevation-raised);
 }
 
+.docs-table-nowrap {
+  white-space: nowrap;
+}
+
 .gatsby-highlight {
   margin-block-end: var(--pds-spacing-2xl);
 
