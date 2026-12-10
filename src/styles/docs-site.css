@@ -646,7 +646,7 @@
 }
 
 .pan-docs-result__title {
-  font-family: var(--pds-typography-ff-default);
+  font-family: var(--pds-typography-ff-compact);
   font-size: var(--pds-typography-size-xl);
   font-weight: var(--pds-typography-fw-semibold);
   line-height: var(--pds-typography-lh-s);
