@@ -880,3 +880,11 @@
   background-color: oklch(0.92 0 0);
   padding: var(--pds-spacing-xs);
 }
+
+.pan-docs-diagram {
+  display: block;
+  height: auto;
+  margin-block: var(--pds-spacing-2xl);
+  margin-inline: auto;
+  max-width: 100%;
+}
