@@ -571,16 +571,18 @@ span.span-block-hidden {
 
 .gatsby-remark-code-title {
   background-color: var(--pds-color-surface-default-tertiary);
-
-  border-top-left-radius: 0.3em;
-  border-top-right-radius: 0.3em;
+  border-start-end-radius: var(--pds-border-radius-panel);
+  border-start-start-radius: var(--pds-border-radius-panel);
   color: var(--pds-color-foreground-default);
-  display: inline-block;
   font-family: var(--pds-typography-ff-code);
   font-weight: bolder !important;
-  margin-block: var(--pds-spacing-m) -7px;
+  margin-block-start: var(--pds-spacing-m);
   padding: 0.5em 1em;
-  z-index: 0;
+  width: fit-content;
+}
+
+.gatsby-remark-code-title + pre.code-highlight {
+  border-start-start-radius: 0;
 }
 
 code {
