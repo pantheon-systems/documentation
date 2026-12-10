@@ -135,6 +135,30 @@ export const rehypeScrollableTables: Plugin<[], Root> = () => {
   };
 };
 
+/**
+ * rehype-prism-plus marks the <pre> with code-highlight only when the fence
+ * names a language. Copy it from the <code> so unlabeled blocks get the code
+ * block styles too.
+ */
+const rehypeCodeHighlightPre: Plugin<[], Root> = () => {
+  return (tree: Root) => {
+    visit(tree, "element", (node: Element) => {
+      if (node.tagName !== "pre") return;
+
+      const code = node.children.find(
+        (c): c is Element => c.type === "element" && c.tagName === "code"
+      );
+      const codeClasses = (code?.properties.className as string[]) ?? [];
+      if (!codeClasses.includes("code-highlight")) return;
+
+      const classes = (node.properties.className as string[]) ?? [];
+      if (!classes.includes("code-highlight")) {
+        node.properties.className = [...classes, "code-highlight"];
+      }
+    });
+  };
+};
+
 const textOf = (node: ElementContent): string =>
   node.type === "text"
     ? node.value
@@ -322,4 +346,5 @@ export const rehypePlugins: NonNullable<PluggableList> = [
   rehypeNormalizeCodeClass,
   rehypeRemovePWithPartialComponent,
   [rehypePrism, { defaultLanguage: "text" }],
+  rehypeCodeHighlightPre,
 ];
