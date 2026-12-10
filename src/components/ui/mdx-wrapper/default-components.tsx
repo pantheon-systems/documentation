@@ -14,6 +14,7 @@ import { ReviewDate } from "@/components/common/review-date";
 import { Check } from "@/components/common/check";
 import { Xmark } from "@/components/common/xmark";
 import { Warning } from "@/components/common/warning";
+import { Diagram } from "@/components/common/diagram";
 import { convertJsxPropsToHtml, normalizeCustomTags } from "./helper";
 import { Product } from "@/components/common/product";
 import { ProductGroup } from "@/components/common/product-group";
@@ -102,6 +103,7 @@ export const defaultComponentMap: MdxWrapperProps["componentMap"] = {
   check: Check,
   xmark: Xmark,
   warning: Warning,
+  diagram: Diagram,
   product: Product,
   productgroup: ProductGroup,
   youtube: Youtube,
@@ -121,6 +123,7 @@ export const normalizeAllCustomTags = (input: string) => {
   input = normalizeCustomTags(input, "Check");
   input = normalizeCustomTags(input, "Xmark");
   input = normalizeCustomTags(input, "Warning");
+  input = normalizeCustomTags(input, "Diagram");
   input = normalizeCustomTags(input, "Callout");
   input = normalizeCustomTags(input, "Alert");
   input = normalizeCustomTags(input, "Accordion");
