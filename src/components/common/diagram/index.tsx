@@ -3,11 +3,15 @@ import React, { useId } from "react";
 
 import type { DiagramData } from "./shared";
 import { buildToolsPrWorkflow } from "./build-tools-pr-workflow";
+import { buildToolsToGithub } from "./build-tools-to-github";
+import { buildToolsToMultidev } from "./build-tools-to-multidev";
 import { multisiteRisk } from "./multisite-risk";
 import { upstreamUpdates } from "./upstream-updates";
 
 const diagrams: Record<string, DiagramData> = {
   "build-tools-pr-workflow": buildToolsPrWorkflow,
+  "build-tools-to-github": buildToolsToGithub,
+  "build-tools-to-multidev": buildToolsToMultidev,
   "multisite-risk": multisiteRisk,
   "upstream-updates": upstreamUpdates,
 };
