@@ -540,6 +540,12 @@ strong {
   box-shadow: var(--pds-elevation-raised);
 }
 
+/* pds-prose spacing only reaches its direct children; give blocks inside a
+   list item the same gap. Nested lists keep their own spacing. */
+.pds-prose li > * + :is(p, div, pre, blockquote, figure, table, dl, h2, h3, h4, h5, h6) {
+  margin-block-start: var(--pds-spacing-m);
+}
+
 .docs-table-nowrap {
   white-space: nowrap;
 }
