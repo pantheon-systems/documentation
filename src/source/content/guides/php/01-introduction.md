@@ -30,7 +30,7 @@ Click the links below to display complete PHP information for each version, incl
 | [8.5](https://v85-php-info.pantheonsite.io/) | <Check/> | <Check/> | TBD | TBD | TBD |
 | [8.4](https://v84-php-info.pantheonsite.io/) | <Check/> | <Check/> | TBD | TBD | TBD |
 | [8.3](https://v83-php-info.pantheonsite.io/) | <Check/> | <Check/> | TBD | TBD | TBD |
-| [8.2](https://v82-php-info.pantheonsite.io/) | <Check/> | <Xmark/> | March 14, 2027 | March 14, 2027 | TBD |
+| [8.2](https://v82-php-info.pantheonsite.io/) | <Check/> | <Xmark/> | March 14, 2027 | TBD | TBD |
 | [7.4](https://v74-php-info.pantheonsite.io/) | <Check/> | <Xmark/> | December 31, 2026 | TBD | TBD |
 | <span style="font-weight: bold">End of Sale</span> |           |             |             |                |              |
 | [8.1](https://v81-php-info.pantheonsite.io/) | Existing sites only | <Xmark/> | September 30, 2026 | TBD | TBD |

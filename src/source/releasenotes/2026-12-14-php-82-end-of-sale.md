@@ -1,13 +1,11 @@
 ---
-title: "PHP 8.2 entering End of Sale and End of Support March 14, 2027"
+title: "PHP 8.2 entering End of Sale March 14, 2027"
 published_date: "2026-12-14"
 published_at: ""
 categories: [infrastructure, deprecated, action-required]
-description: "PHP 8.2 reaches End of Sale and End of Support on March 14, 2027. After that date, new sites can't be created with PHP 8.2, and existing sites keep running."
+description: "PHP 8.2 reaches End of Sale on March 14, 2027. After that date, new sites can't be created with PHP 8.2, and existing sites keep running."
 ---
 Pantheon is announcing that, as of March 14, 2027, PHP 8.2 will enter **End of Sale**. After that date, sites created on the platform can no longer set their PHP version to 8.2.
-
-PHP 8.2 also reaches **End of Support** on March 14, 2027. Versions at End of Support are no longer supported upstream, and customers who stay on them assume additional security risk.
 
 ## What happens to existing sites when a PHP version reaches End of Sale?
 
