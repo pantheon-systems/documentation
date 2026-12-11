@@ -51,7 +51,7 @@ function MyApp({ children }: PropsWithChildren) {
         <GlobalWrapper
           enableThemeSwitching
           navMobileMaxWidth={NAV_MOBILE_MAX_WIDTH}
-          themeProps={{ defaultTheme: "system" }}
+          themeProps={{ defaultTheme: "light" }}
         >
           {children}
         </GlobalWrapper>
