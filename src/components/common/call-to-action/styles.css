@@ -1,11 +1,11 @@
 .call-to-action {
   border: 1px solid var(--pds-color-border-default);
-  border-radius: var(--pds-border-radius-container);
+  border-radius: var(--pds-border-radius-card);
   display: flex;
   flex-direction: column;
   padding: var(--pds-spacing-l);
   row-gap: var(--pds-spacing-2xs);
-  background-color: var(--pds-color-background-default);
+  background-color: var(--pds-color-surface-default);
 }
 
 @media (min-width: 641px) {

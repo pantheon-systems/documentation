@@ -2,13 +2,14 @@
 import React from "react";
 import Link from "next/link";
 
-import { Tile } from "@pantheon-systems/pds-toolkit-react";
+import { Tile, type PDSIcon } from "@pantheon-systems/pds-toolkit-react";
 
 // This component translates the yaml data into something useful for PDS implementation of tiles.
+// V2 tiles show an icon instead of an illustration, so each topic names a PDS icon.
 
 export function TopicsGrid(props: {
   topics: {
-    imageSrc: string;
+    icon: PDSIcon;
     headingText: string;
     summary: string;
     url: string;
@@ -17,22 +18,22 @@ export function TopicsGrid(props: {
   const { topics } = props;
 
   return (
-    <div className="pds-tile-grid">
+    <div className="pds-grid pds-grid--gap-l">
       {topics &&
         topics.map((topic, index) => (
           <Tile
             key={index}
-            imageSrc={topic.imageSrc}
+            className="pds-grid-item pds-grid-item--md-6 pds-grid-item--lg-4 pds-grid-item--xl-3"
             headingLevel="h3"
+            icon={topic.icon}
             headingText={topic.headingText}
             summary={topic.summary}
             linkContent={
-              <Link href={topic.url}>
-                Learn more
-                <span className="visually-hidden">
-                  about {topic.headingText}
-                </span>
-              </Link>
+              /^https?:\/\//.test(topic.url) ? (
+                <a href={topic.url} target="_blank" rel="noopener noreferrer" />
+              ) : (
+                <Link href={topic.url} />
+              )
             }
           />
         ))}

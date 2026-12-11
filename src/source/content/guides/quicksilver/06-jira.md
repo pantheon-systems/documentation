@@ -52,7 +52,7 @@ Create a new machine user in your Atlassian Cloud instance. This user is referre
 
 1. [Sign up for an Atlassian Cloud account](https://www.atlassian.com/software/jira/try) if you do not have one already.
 
-1. Login to your Atlassian Cloud instance, click <Icon icon="gear" /> in the upper panel, and then select **User management**.
+1. Login to your Atlassian Cloud instance, click <Icon icon="settings" /> in the upper panel, and then select **User management**.
 
 1. Enter a name and email address for the machine user, which acts as the intermediary between Jira and the Pantheon Site Dashboard. Then click **Create users**.
 

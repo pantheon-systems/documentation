@@ -189,18 +189,18 @@ Use cards to visually display a list of items, with links to more information.
 
 </Example>
 
-### Check
+### Check, Xmark, and Warning
 
-Simple green checkmark.  Replaces `<span style="color:green">✔</span>`
+Use the Check and Xmark components to mark yes and no, for example in comparison tables. Use the Warning component to flag something that needs attention, such as limited access or an action the reader must take. All three follow the light and dark themes, and screen readers announce them as "Yes", "No", and "Warning". Don't use colored spans, such as `<span style="color:green">✔</span>`, or emoji such as ❌ and ⚠️.
 
 <Example>
 
-<Check/>
+<Check/> <Xmark/> <Warning/>
 
 <hr className="source-code" /> <br/>
 
 ```markdown
-<Check/>
+<Check/> <Xmark/> <Warning/>
 ```
 
 </Example>
@@ -792,30 +792,25 @@ Pantheon
 
 ## Redirects
 
-Redirects are required whenever you change an existing URL or when a doc or guide is deprecated and removed from the Docs site. Deprecated pages should always be redirected to related content so users to do not receive a 404. Always add the Redirect label to the PR that includes a redirect.  This allows us to find these changes later if we need to reference why a page was moved or deleted.
+Redirects are required whenever you change an existing URL or when a doc or guide is deprecated and removed from the Docs site. Deprecated pages should always be redirected to related content so users do not receive a 404. Always add the Redirect label to the PR that includes a redirect. This allows us to find these changes later if we need to reference why a page was moved or deleted.
 
-When you're moving a doc or heading to a new location, include a formatted table with your redirect request in the Pull Request comments.
+Redirects are defined in the `RedirectMap` object in `src/middleware.ts`. Add them in the same pull request that moves or removes the page, and list them in the pull request description so reviewers can check them. Each entry maps the old path to the new path and is served as a permanent (301) redirect.
 
-<Example>
+Follow these rules for each entry:
 
-| Redirect from | to |
-|---|---|
-| docs.pantheon.io/drush                     | sc=301\|t=https://docs.pantheon.io/guides/drush                    |
-| docs.pantheon.io/drush-versions            | sc=301\|t=https://docs.pantheon.io/guides/drush/drush-versions     |
-| docs.pantheon.io/drush-import              | sc=301\|t=https://docs.pantheon.io/guides/drush/drush-import       |
-| docs.pantheon.io/drupal-commandline        | sc=301\|t=https://docs.pantheon.io/drupal-commandline |
+- Use the path only, starting with `/`. Don't include the domain.
+- Don't add a trailing slash to the old path.
+- Point to the final destination. If an existing entry already redirects to the page you're moving, update it to the new location so users never follow a chain of redirects.
+- To send users to a heading, add the anchor to the new path, such as `/pantheon-workflow#your-site-code-on-pantheon`. Query strings (`?`) aren't supported.
+- Add an entry for every page that moves, including each page of a renamed guide.
 
-<hr className="source-code" /> <br/>
-
-```markdown
-| Redirect from | to |
-|---|---|
-| docs.pantheon.io/drush                     | sc=301\|t=https://docs.pantheon.io/guides/drush                    |
-| docs.pantheon.io/drush-versions            | sc=301\|t=https://docs.pantheon.io/guides/drush/drush-versions     |
-| docs.pantheon.io/drush-import              | sc=301\|t=https://docs.pantheon.io/guides/drush/drush-import       |
-| docs.pantheon.io/drupal-commandline        | sc=301\|t=https://docs.pantheon.io/drupal-commandline |
+```ts
+const RedirectMap: Record<string, string> = {
+  "/guides/custom-upstream": "/guides/upstream",
+  "/guides/custom-upstream/create-custom-upstream": "/guides/upstream/create-upstream",
+  "/code": "/pantheon-workflow#your-site-code-on-pantheon",
+};
 ```
-</Example>
 
 ## Reusable Content/Partials
 
@@ -908,10 +903,10 @@ All plans except for a Basic plan can use Redis. Redis is available to Sandbox s
 
 | Plans         | Redis Support <Popover content="Available across all environments, including Multidevs." /> |
 | ------------- | -------------------------------------- |
-| Sandbox       | <span style="color:green">✔</span> |
-| Basic         | ❌  |
-| Performance   | <span style="color:green">✔</span> |
-| Elite         | <span style="color:green">✔</span> |
+| Sandbox       | <Check/> |
+| Basic         | <Xmark/>  |
+| Performance   | <Check/> |
+| Elite         | <Check/> |
 
 <hr className="source-code" /> <br/>
 
@@ -922,70 +917,72 @@ All plans except for a Basic plan can use Redis. Redis is available to Sandbox s
 
 | Plans         | Redis Support <Popover content="Available across all environments, including Multidevs." /> |
 | ------------- | -------------------------------------- |
-| Sandbox       | <span style="color:green">✔</span> |
-| Basic         | ❌  |
-| Performance   | <span style="color:green">✔</span> |
-| Elite         | <span style="color:green">✔</span> |
+| Sandbox       | <Check/> |
+| Basic         | <Xmark/>  |
+| Performance   | <Check/> |
+| Elite         | <Check/> |
 ```
 
 </Example>
 
-Use ✓ to indicate yes and `❌` to indicate no.
+Use the Check and Xmark components to indicate yes and no, as in the example above.
 
 Visit the [Markdown Tables Generator](https://www.tablesgenerator.com/markdown_tables) for help with creating nice-looking and well-formatted tables.
 
 ### Advanced Tables
 
-Standard markdown tables don't allow for cells to span multiple rows or columns, but by using the [gatsby-remark-grid-tables](https://www.gatsbyjs.org/packages/gatsby-remark-grid-tables/) plugin, we can overcome this limitation:
+Standard markdown tables don't allow for cells to span multiple rows or columns, but by using the [gatsby-remark-grid-tables](https://www.gatsbyjs.org/packages/gatsby-remark-grid-tables/) plugin, we can overcome this limitation.
+
+Every column border has to line up exactly, so inside these tables write the Check, Xmark, and Warning components with an opening and closing tag, as in the example below, rather than the self-closing form. The self-closing form gets longer when the page is built and breaks the table.
 
 <Example>
 
-+-----------------+--------------+-------------+--------------+------------------------+
-| **Environment** | **Severity** | **Browser** | **Watchdog** | **logs/php-error.log** |
-+-----------------+--------------+-------------+--------------+------------------------+
-|                 | notice       | **✓**       | **✓**        |                        |
-|                 +--------------+-------------+--------------+------------------------+
-| Dev             | warning      | **✓**       | **✓**        |                        |
-|                 +--------------+-------------+--------------+------------------------+
-|                 | error        | **✓**       |              |  **✓**                 |
-+-----------------+--------------+-------------+--------------+------------------------+
-|                 | notice       |             | **✓**        |                        |
-|                 +--------------+-------------+--------------+------------------------+
-| Test            | warning      |             | **✓**        |                        |
-|                 +--------------+-------------+--------------+------------------------+
-|                 | error        | **✓**       |              |  **✓**                 |
-+-----------------+--------------+-------------+--------------+------------------------+
-|                 | notice       |             | **✓**        |                        |
-|                 +--------------+-------------+--------------+------------------------+
-| Live            | warning      |             | **✓**        |                        |
-|                 +--------------+-------------+--------------+------------------------+
-|                 | error        |             |              |  **✓**                 |
-+-----------------+--------------+-------------+--------------+------------------------+
++-----------------+--------------+-----------------+-----------------+------------------------+
+| **Environment** | **Severity** | **Browser**     | **Watchdog**    | **logs/php-error.log** |
++-----------------+--------------+-----------------+-----------------+------------------------+
+|                 | notice       | <Check></Check> | <Check></Check> |                        |
+|                 +--------------+-----------------+-----------------+------------------------+
+| Dev             | warning      | <Check></Check> | <Check></Check> |                        |
+|                 +--------------+-----------------+-----------------+------------------------+
+|                 | error        | <Check></Check> |                 | <Check></Check>        |
++-----------------+--------------+-----------------+-----------------+------------------------+
+|                 | notice       |                 | <Check></Check> |                        |
+|                 +--------------+-----------------+-----------------+------------------------+
+| Test            | warning      |                 | <Check></Check> |                        |
+|                 +--------------+-----------------+-----------------+------------------------+
+|                 | error        | <Check></Check> |                 | <Check></Check>        |
++-----------------+--------------+-----------------+-----------------+------------------------+
+|                 | notice       |                 | <Check></Check> |                        |
+|                 +--------------+-----------------+-----------------+------------------------+
+| Live            | warning      |                 | <Check></Check> |                        |
+|                 +--------------+-----------------+-----------------+------------------------+
+|                 | error        |                 |                 | <Check></Check>        |
++-----------------+--------------+-----------------+-----------------+------------------------+
 
 **Source Code**
 
 ````markdown
-+-----------------+--------------+-------------+--------------+------------------------+
-| **Environment** | **Severity** | **Browser** | **Watchdog** | **logs/php-error.log** |
-+-----------------+--------------+-------------+--------------+------------------------+
-|                 | notice       | **✓**       | **✓**        |                        |
-|                 +--------------+-------------+--------------+------------------------+
-| Dev             | warning      | **✓**       | **✓**        |                        |
-|                 +--------------+-------------+--------------+------------------------+
-|                 | error        | **✓**       |              |  **✓**                 |
-+-----------------+--------------+-------------+--------------+------------------------+
-|                 | notice       |             | **✓**        |                        |
-+                 +--------------+-------------+--------------+------------------------+
-| Test            | warning      |             | **✓**        |                        |
-|                 +--------------+-------------+--------------+------------------------+
-|                 | error        | **✓**       |              |  **✓**                 |
-+-----------------+--------------+-------------+--------------+------------------------+
-|                 | notice       |             | **✓**        |                        |
-+                 +--------------+-------------+--------------+------------------------+
-| Live            | warning      |             | **✓**        |                        |
-|                 +--------------+-------------+--------------+------------------------+
-|                 | error        |             |              |  **✓**                 |
-+-----------------+--------------+-------------+--------------+------------------------+
++-----------------+--------------+-----------------+-----------------+------------------------+
+| **Environment** | **Severity** | **Browser**     | **Watchdog**    | **logs/php-error.log** |
++-----------------+--------------+-----------------+-----------------+------------------------+
+|                 | notice       | <Check></Check> | <Check></Check> |                        |
+|                 +--------------+-----------------+-----------------+------------------------+
+| Dev             | warning      | <Check></Check> | <Check></Check> |                        |
+|                 +--------------+-----------------+-----------------+------------------------+
+|                 | error        | <Check></Check> |                 | <Check></Check>        |
++-----------------+--------------+-----------------+-----------------+------------------------+
+|                 | notice       |                 | <Check></Check> |                        |
++                 +--------------+-----------------+-----------------+------------------------+
+| Test            | warning      |                 | <Check></Check> |                        |
+|                 +--------------+-----------------+-----------------+------------------------+
+|                 | error        | <Check></Check> |                 | <Check></Check>        |
++-----------------+--------------+-----------------+-----------------+------------------------+
+|                 | notice       |                 | <Check></Check> |                        |
++                 +--------------+-----------------+-----------------+------------------------+
+| Live            | warning      |                 | <Check></Check> |                        |
+|                 +--------------+-----------------+-----------------+------------------------+
+|                 | error        |                 |                 | <Check></Check>        |
++-----------------+--------------+-----------------+-----------------+------------------------+
 ````
 
 </Example>

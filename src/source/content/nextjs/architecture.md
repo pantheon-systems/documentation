@@ -1,7 +1,7 @@
 ---
 title: Next.js Build and Runtime Architecture on Pantheon
 description: Next.js runs in Node.js containers on Pantheon behind a CDN with static assets served from an object storage service.
-reviewed: "2026-11-10"
+reviewed: "2026-12-01"
 contenttype: [doc]
 innav: [true]
 audience: [development]
@@ -34,7 +34,7 @@ This process includes the following steps:
   * Clone the repository at the commit that triggered the build.
   * Run `npm clean-install` to install dependencies. (The exact command is `npm ci --quiet --no-fund --no-audit (NODE_ENV=development)`. [Share your thoughts on under which conditions Pantheon should use `NODE_ENV=production`](https://github.com/pantheon-systems/documentation/issues/9730).)
     * Pantheon uses `yarn` or `pnpm` if a `yarn.lock` or `pnpm-lock.yaml` file is present in the repository root instead of a `package-lock.json` file.
-  * Run `npm run build` to build the Next.js application.
+  * Run `npm run build` to build the Next.js application. If the [Pantheon Next.js adapter](/nextjs/nextjs-adapter) is On for the environment, Pantheon adds it to this build.
   * Deploy the resulting build artifacts to Pantheon, including:
     * Uploading static assets to the shared cache.
     * Package and upload the application code and dependencies to be run in Node.js containers.
@@ -55,7 +55,7 @@ Deployments to Test and Live environments are triggered by Git tags. Learn more 
 
 Each container starts your application in one of two ways:
 
-* If your build produced [standalone output](/nextjs/standalone-output), Pantheon runs the standalone server with `node .next/standalone/server.js`. Your `start` script does not run.
+* If your build produced [standalone output](/nextjs/standalone-output), Pantheon runs the standalone server with `node .next/standalone/server.js`. Your `start` script does not run. Builds with the [Pantheon Next.js adapter](/nextjs/nextjs-adapter) On always produce standalone output.
 * Otherwise, Pantheon runs `npm run start`.
 
 In both cases, your [environment variables](/nextjs/environment-variables) are exported before the application starts, and the application listens on port `3000`. Learn more about [differences in standalone mode and how to test it locally](/nextjs/standalone-output).
@@ -76,7 +76,8 @@ This behavior is called of repopulated the cache with fresh versions of webpages
 
 Pantheon provides a cache handler package to connect Next.js-specific cache behavior to a persistent cache as well as our CDN.
 
-Learn more about installation and usage of this cache handler in [the readme file of its repository](https://github.com/pantheon-systems/nextjs-cache-handler).
+When the [Pantheon Next.js adapter](/nextjs/nextjs-adapter) is On, the adapter configures the cache handler for you, unless your `next.config` sets its own `cacheHandler`.
+When the adapter is Off, learn more about installation and usage of this cache handler in [the readme file of its repository](https://github.com/pantheon-systems/nextjs-cache-handler).
 
 ## Environment variables
 

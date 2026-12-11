@@ -24,6 +24,6 @@ description: "Effortlessly build dynamic pages with new List blocks and automati
 
 * **Remote data sources load reliably** — fixed the stuck loading spinner and corrected `{{source.field}}` token resolution in the explorer.
 
-  ⚠️ **Action required (developers):** the custom datasource plugin API changed in `puck-css` 0.10.0 (`createRemoteDatasourceExplorerPlugin` / `createPreviewResolvePlugin` signatures and several `Client` props). Update custom plugins accordingly.
+  <Warning/> **Action required (developers):** the custom datasource plugin API changed in `puck-css` 0.10.0 (`createRemoteDatasourceExplorerPlugin` / `createPreviewResolvePlugin` signatures and several `Client` props). Update custom plugins accordingly.
 * **Profile pictures render** for you and collaborators.
 * **Data sources tab icon** now shows a database icon with a short description (was the AI icon / two stacked icons).

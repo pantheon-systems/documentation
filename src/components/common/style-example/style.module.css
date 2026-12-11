@@ -1,6 +1,6 @@
 .styleExample {
   border: solid 2px var(--pds-color-border-default);
-  border-radius: var(--pds-border-radius-container);
+  border-radius: var(--pds-border-radius-card);
   margin-bottom: var(--pds-spacing-3xl);
   padding: var(--pds-spacing-3xl) var(--pds-spacing-l) 0;
   position: relative;
@@ -8,7 +8,7 @@
 
 .styleExample::after,
 .source-code::after {
-  color: var(--pds-color-text-default-secondary);
+  color: var(--pds-color-foreground-default-secondary);
   font-size: var(--pds-typography-size-s);
   font-weight: var(--pds-typography-fw-bold);
   letter-spacing: var(--pds-typography-ls-s);
