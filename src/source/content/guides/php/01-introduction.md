@@ -30,11 +30,11 @@ Click the links below to display complete PHP information for each version, incl
 | [8.5](https://v85-php-info.pantheonsite.io/) | <Check/> | <Check/> | TBD | TBD | TBD |
 | [8.4](https://v84-php-info.pantheonsite.io/) | <Check/> | <Check/> | TBD | TBD | TBD |
 | [8.3](https://v83-php-info.pantheonsite.io/) | <Check/> | <Check/> | TBD | TBD | TBD |
+| [8.2](https://v82-php-info.pantheonsite.io/) | <Check/> | <Xmark/> | March 14, 2027 | March 14, 2027 | TBD |
 | [7.4](https://v74-php-info.pantheonsite.io/) | <Check/> | <Xmark/> | December 31, 2026 | TBD | TBD |
 | <span style="font-weight: bold">End of Sale</span> |           |             |             |                |              |
 | [8.1](https://v81-php-info.pantheonsite.io/) | Existing sites only | <Xmark/> | September 30, 2026 | TBD | TBD |
 | <span style="font-weight: bold">End of Support and planned for Removal</span> - Grace period in effect | | | |             |
-| [8.2](https://v82-php-info.pantheonsite.io/) | <Check/> | <Xmark/> | March 11, 2027 | March 11, 2027 | TBD |
 | [8.0](https://v80-php-info.pantheonsite.io/) | Existing sites only | <Xmark/> | May 1, 2026 | September 30, 2026 | Grace Period |
 | [7.3](https://v73-php-info.pantheonsite.io/) | Existing sites only | <Xmark/> | May 1, 2026 | September 30, 2026 | Grace Period |
 | [7.2](https://v72-php-info.pantheonsite.io/) | Existing sites only | <Xmark/> | May 1, 2026 | September 30, 2026 | Grace Period |
