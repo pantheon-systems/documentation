@@ -47,7 +47,7 @@ Follow the steps below to connect your Fastly account to your Pantheon account.
 
 1. Click the **Hosts** tab, select the **+ New** button, and then add the Pantheon sub-domain for the secondary site's Live environment.
 
-1. Select the <Icon icon="gear" /> gear icon next to the primary content host, then select **Conditions**.
+1. Select the <Icon icon="settings" /> gear icon next to the primary content host, then select **Conditions**.
 
 1. Click the **+ New** button and then complete the pop-up fields.
 
@@ -59,7 +59,7 @@ Follow the steps below to connect your Fastly account to your Pantheon account.
 
        - This tells Fastly that any URL that contains `/main` must be sent to the main server.
 
-1. Select the <Icon icon="gear" /> gear icon next to the secondary content host, and then select **Conditions**.
+1. Select the <Icon icon="settings" /> gear icon next to the secondary content host, and then select **Conditions**.
 
 1. Click the **+ New** button and then complete the pop-up fields.
 
@@ -84,7 +84,7 @@ Follow the steps below to connect your Fastly account to your Pantheon account.
 
 1. Click **Create** and save the new content.
 
-1. Click the <Icon icon="gear" /> gear icon next to the **Main_Server_Host** header, and then select **Request Conditions**.
+1. Click the <Icon icon="settings" /> gear icon next to the **Main_Server_Host** header, and then select **Request Conditions**.
 
 1. Click the **Name** drop-down menu, select the `Main_Server_Host_Condition`, and then click **Assign**.
 
@@ -103,7 +103,7 @@ Follow the steps below to connect your Fastly account to your Pantheon account.
 
 1. Click **Create** and save the new content.
 
-1. Click the <Icon icon="gear" /> gear icon next to the `Main_Server_Host` header, and then select **Request Conditions**.
+1. Click the <Icon icon="settings" /> gear icon next to the `Main_Server_Host` header, and then select **Request Conditions**.
 
 1. Click the **Name** drop-down menu, select `Blog_Server_Host_Condition`, and then click **Assign**.
 
