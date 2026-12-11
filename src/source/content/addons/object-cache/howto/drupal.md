@@ -3,7 +3,7 @@ title: Enable Object Cache for Drupal
 description: How to install and configure Object Cache for Drupal.
 permalink: docs/object-cache/drupal
 tags: [cache, plugins, modules, database]
-reviewed: "2025-02-04"
+reviewed: "2026-12-11"
 contenttype: [doc]
 innav: [true]
 categories: [cache]
@@ -77,19 +77,24 @@ contributors: [cityofoaksdesign, carolynshannon, jms-pantheon, whitneymeredith]
     $class_loader->addPsr4('Drupal\\redis\\', 'modules/contrib/redis/src');
 
     /**
-    * Default TTL for Redis is 1 year.
+    * Default TTL for Redis is 1 year (31536000 seconds).
     *
-    * Change cache expiration (TTL) for data,default bin - 12 hours.
+    * TTL is set per cache bin with perm_ttl_<bin>. Bins without their own
+    * setting keep the 1 year default.
+    *
+    * Change cache expiration (TTL) for config, data, default bin - 12 hours.
     * Change cache expiration (TTL) for entity bin - 48 hours.
-    *
-    * @see \Drupal\redis\Cache\CacheBase::LIFETIME_PERM_DEFAULT
+    * Change cache expiration (TTL) for render bin - 30 days.
+    * Change cache expiration (TTL) for container bin - 24 hours, so container
+    * entries left behind by earlier deployments expire.
     */
 
-    $settings['redis.settings']['perm_ttl'] = 2630000; // 30 days
     $settings['redis.settings']['perm_ttl_config'] = 43200;
     $settings['redis.settings']['perm_ttl_data'] = 43200;
     $settings['redis.settings']['perm_ttl_default'] = 43200;
     $settings['redis.settings']['perm_ttl_entity'] = 172800;
+    $settings['redis.settings']['perm_ttl_render'] = 2592000;
+    $settings['redis.settings']['perm_ttl_container'] = 86400;
 
     // Use redis for container cache.
     // The container cache is used to load the container definition itself, and
@@ -133,6 +138,10 @@ contributors: [cityofoaksdesign, carolynshannon, jms-pantheon, whitneymeredith]
    The above Redis cache configuration should be placed in `sites/default/settings.php`, rather than `settings.pantheon.php`, to avoid conflicts with future upstream updates.
 
    </Alert>
+
+### Cache clears and Redis
+
+Clearing caches from the Site Dashboard, with `terminus env:clear-cache`, or with `drush cr` marks existing Redis entries as invalid. It doesn't delete them. Drupal stops serving those entries, and they stay in Redis memory until their TTL ends or Redis evicts them.
 
 ### Database Cleanup (Required) 
 
