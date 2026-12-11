@@ -1,153 +1,277 @@
-/**
- * These styles are added straight from Gatsby
- * https: //github.com/pantheon-systems/documentation/blob/8bfa249e31e6a952af878b1999a1bcb24d3569d1/src/pages/styles/search.css
- * There are additional overrides at the bottom to hide elements we don't want to show.
- */
+/* AddSearch widget panel under the header search box. The results page has its
+   own UI (components/search). */
 
-.number-of-results {
-  border-bottom: 1px solid var(--pds-color-border-default);
-  font-size: var(--pds-typography-size-m);
-  font-weight: var(--pds-typography-fw-semibold);
-  padding-block: var(--pds-spacing-l);
-}
-
-.addsearch-searchresults-no-results h2,
-.addsearch-searchresults .number-of-results,
-.addsearch-searchresults .number-of-results h2 {
-  font-size: var(--pds-typography-size-m);
-  font-weight: var(--pds-typography-fw-regular);
-  padding-block: var(--pds-spacing-l);
-}
-
-.addsearch-searchresults-no-results h2 em {
-  font-weight: var(--pds-typography-fw-semibold);
-}
-
-/* Individual results */
-.search-results__items .hit {
-  line-height: var(--pds-typography-lh-l);
-  padding-block: var(--pds-spacing-xl);
-}
-
-.search-results__items .hit .category {
-  background-color: var(--pds-color-tag-4-background) !important;
-  border-radius: var(--pds-border-radius-default) !important;
-  color: var(--pds-color-tag-4-foreground);
-  display: inline-flex;
-  font-size: var(--pds-typography-size-s) !important;
-  font-weight: var(--pds-typography-fw-semibold);
-  line-height: var(--pds-typography-lh-s);
-  margin-block-start: var(--pds-spacing-m);
-  padding-block: var(--pds-spacing-4xs);
-  padding-inline: var(--pds-spacing-2xs);
-}
-
-.search-results__items .hit img {
-  display: none;
-}
-
-.search-results__items .hit h2,
-.search-results__items .hit h3 {
-  line-height: 1;
-}
-
-.search-results__items .hit h2 a,
-.search-results__items .hit h3 a {
-  font-size: var(--pds-typography-size-l);
-  font-weight: var(--pds-typography-fw-semibold);
-  text-decoration: none;
-}
-
-.search-results__items .hit h2 a:hover,
-.search-results__items .hit h3 a:hover {
-  text-decoration: underline;
-}
-
-.search-results__items .hit .highlight {
-  background-color: transparent;
-}
-
-.search-results__items .hit .highlight em {
-  background-color: #fff1a9;
-  font-weight: var(--pds-typography-fw-semibold);
-  padding-inline: var(--pds-spacing-4xs);
-}
-.addsWg--highlight em {
-  background-color: #fff1a9;
-  font-weight: var(--pds-typography-fw-semibold) !important;
-  padding-inline: var(--pds-spacing-4xs);
-  font-style: normal;
-}
-
-/* Pagination */
-.search-results__pager {
-  padding-block: var(--pds-spacing-m) var(--pds-spacing-4xl);
-}
-
-.addsearch-pagination {
-  align-items: center;
-  color: var(--pds-color-text-default);
-  column-gap: var(--pds-spacing-3xs);
-  display: flex;
+/* AddSearch theme: styles the panel AddSearch's search widget injects.
+   The ID (widget id "search") outranks AddSearch's own selectors; !important
+   only where AddSearch's stylesheet uses it. */
+#addsWg-results-search {
+  color: var(--pds-color-foreground-default);
   font-family: var(--pds-typography-ff-default);
-  font-weight: var(--pds-typography-fw-semibold);
-  justify-content: center;
-  list-style-type: none;
-}
+  text-align: start;
 
-.addsearch-pagination button {
-  align-items: center;
-  border-radius: var(--pds-border-radius-default);
-  color: var(--pds-color-text-default);
-  display: flex;
-  font-weight: var(--pds-typography-fw-semibold);
-  justify-content: center;
-  line-height: 1;
-  min-width: var(--pds-spacing-2xl);
-  padding: var(--pds-spacing-2xs) 0;
-  text-decoration: none;
-  transition: var(--pds-animation-button-transition);
-}
+  /* The outer wrappers have no height; the visible panel is this element. */
+  .addsWg-widget-container-class {
+    background-color: var(--pds-color-surface-default);
+    border: none;
+    border-radius: var(--pds-border-radius-floating);
+    box-shadow: var(--pds-elevation-overlay);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    margin-block-start: var(--pds-spacing-floating-offset);
+    max-height: none;
+    overflow: hidden;
+  }
 
-.addsearch-pagination button:hover {
-  background-color: var(--pds-color-pager-background-hover);
-}
+  .addsWg-sr-only {
+    clip-path: inset(50%);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+  }
 
-.addsearch-pagination button:focus-visible {
-  outline: 2px solid var(--pds-color-interactive-focus);
-}
+  /* Suggestions sit above the results instead of beside them. */
+  .addsWg-widget-wrapper {
+    display: flex;
+    flex-direction: column;
+  }
 
-.addsearch-pagination button[aria-current="true"] {
-  background-color: var(--pds-color-pager-background-active);
-  color: var(--pds-color-pager-foreground-active);
-}
+  .addsWg-autocomplete-container-class {
+    border-block-end: var(--pds-border-width-default) solid
+      var(--pds-color-border-default);
+    border-inline-end: 0;
+    width: auto;
+  }
 
-/* Hack to add previous/next icons from PDS.  */
-/* TODO: Remove if this can be configured in Addsearch instead */
-.addsearch-pagination button[data-page="previous"],
-.addsearch-pagination button[data-page="next"] {
-  color: transparent;
-  padding-block-end: var(--pds-spacing-4xs);
-}
+  /* AddSearch's infinite scroll listens on this container, so it scrolls. */
+  .addsWg-searchresults-container-class {
+    max-height: min(28rem, 60vh);
+    overflow-y: auto;
+  }
 
-.addsearch-pagination button[data-page="previous"]:before,
-.addsearch-pagination button[data-page="next"]:before {
-  padding-inline-start: var(--pds-spacing-2xs);
-}
+  .addsWg-autocomplete-container-class,
+  .addsWg-searchresults-container-class {
+    &:focus-visible {
+      outline: var(--pds-border-width-outline) solid
+        var(--pds-color-interactive-focus);
+      outline-offset: -2px;
+    }
+  }
 
-.addsearch-pagination button[data-page="previous"]:before {
-  content: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 448 512" height="1rem" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMid meet" focusable="false" class="pds-icon pds-icon--md pds-icon--arrowLeft" classes="pds-page__icon"><path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.2 288 416 288c17.7 0 32-14.3 32-32s-14.3-32-32-32l-306.7 0L214.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z" fill="currentColor"></path></svg>');
-}
+  .addsWg--autocomplete {
+    border: 0;
+  }
 
-.addsearch-pagination button[data-page="next"]:before {
-  content: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 448 512" height="1rem" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMid meet" focusable="false" class="pds-icon pds-icon--md pds-icon--arrowRight" classes="pds-page__icon"><path d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z" fill="currentColor"></path></svg>');
-}
+  .addsWg--suggestions {
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--pds-spacing-3xs) var(--pds-spacing-s);
+    height: auto;
+    list-style: none;
+    margin: 0;
+    padding: var(--pds-spacing-l)
+      calc(var(--pds-spacing-4xs) + var(--pds-spacing-m));
 
-body .addsearch-searchresults .hit .main-image {
-  display: none;
-}
+    &::before {
+      color: var(--pds-color-foreground-default-secondary);
+      content: 'Related searches:';
+      font-size: var(--pds-typography-size-s);
+      line-height: var(--pds-typography-lh-s);
+    }
+  }
 
+  /* Related searches read as content links. */
+  /* Clears AddSearch's blue background on the item it marks active. */
+  .addsWg--suggestion {
+    background: none;
+    color: var(--pds-color-foreground-default);
+    cursor: pointer;
+    font-size: var(--pds-typography-size-s) !important;
+    line-height: var(--pds-typography-lh-s) !important;
+    margin: 0;
+    outline: none;
+    padding: 0;
+    text-decoration-color: var(--pds-color-interactive-link-underline);
+    text-decoration-line: underline;
+    text-decoration-skip-ink: none;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
 
-.search-results__items .hit .highlight {
-  font-weight: normal;
+    &:hover {
+      text-decoration-color: var(--pds-color-brand-default);
+      text-decoration-thickness: 2px;
+    }
+
+    /* Focus stays in the input; AddSearch marks the keyboard choice instead.
+       Like a focused link, the ring replaces the line. AddSearch also marks
+       the item under the mouse, so the ring needs arrow-key navigation, which
+       navbar-search.tsx records on the root. */
+    &:is(.active, [aria-selected='true']):is([data-search-nav='keyboard'] *) {
+      background: none;
+      border-radius: var(--pds-border-radius-detail);
+      outline: var(--pds-border-width-outline) solid
+        var(--pds-color-interactive-focus);
+      outline-offset: 2px;
+      text-decoration-line: none;
+    }
+  }
+
+  .addsWg--searchresults ol {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 var(--pds-spacing-xs);
+  }
+
+  .addsWg--searchresults li {
+    margin: 0;
+  }
+
+  .addsWg--hit {
+    background: none;
+    border: 0;
+    color: inherit;
+    display: block;
+    outline: none;
+    padding: var(--pds-spacing-m)
+      calc(var(--pds-spacing-4xs) + var(--pds-spacing-m));
+    text-decoration: none;
+
+    &:hover,
+    &.active:is([data-search-nav='keyboard'] *),
+    &:focus-visible {
+      background-color: var(--pds-color-interactive-background-hover);
+      color: inherit;
+      text-decoration: none;
+    }
+
+    &.active:is([data-search-nav='keyboard'] *),
+    &:focus-visible {
+      outline: var(--pds-border-width-outline) solid
+        var(--pds-color-interactive-focus);
+      outline-offset: -2px;
+    }
+  }
+
+  /* Title and category share a row; the snippet wraps below. */
+  .addsWg--hit-content {
+    --title-line-height: calc(var(--pds-typography-size-l) * 1.3);
+
+    align-items: flex-start;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--pds-spacing-2xs) var(--pds-spacing-xs);
+  }
+
+  .addsWg--title {
+    color: inherit;
+    font-size: var(--pds-typography-size-l) !important;
+    font-weight: var(--pds-typography-fw-semibold);
+    line-height: var(--title-line-height);
+    margin: 0;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+  }
+
+  /* The category matches an extra small silver-muted Badge. */
+  .addsWg--category {
+    align-items: center;
+    background-color: var(--pds-color-badge-silver-muted-background);
+    border-radius: var(--pds-border-radius-detail);
+    color: var(--pds-color-badge-silver-muted-foreground);
+    display: inline-flex;
+    flex-shrink: 0;
+    font-size: var(--pds-typography-size-2xs);
+    font-weight: var(--pds-typography-fw-medium);
+    height: var(--pds-spacing-l);
+    line-height: 1;
+    /* Centers the badge on the title's first line. */
+    margin: calc((var(--title-line-height) - var(--pds-spacing-l)) / 2) 0 0;
+    order: 1;
+    padding: 0 var(--pds-spacing-3xs);
+    text-transform: none;
+    white-space: nowrap;
+  }
+
+  .addsWg--highlight {
+    -webkit-box-orient: vertical;
+    color: var(--pds-color-foreground-default-secondary);
+    display: -webkit-box;
+    flex-basis: 100%;
+    font-size: var(--pds-typography-size-s) !important;
+    -webkit-line-clamp: 2;
+    line-height: var(--pds-typography-lh-m);
+    margin: 0;
+    order: 2;
+    overflow: hidden;
+
+    em {
+      background-color: var(--pds-color-highlight-background);
+      border-radius: 0;
+      color: var(--pds-color-highlight-foreground);
+      font-style: normal;
+      font-weight: inherit;
+      padding-inline: 0.125rem;
+    }
+  }
+
+  .addsWg--footer {
+    border-block-start: var(--pds-border-width-default) solid
+      var(--pds-color-border-default);
+    min-height: 0;
+    padding: var(--pds-spacing-3xs) var(--pds-spacing-xs);
+  }
+
+  .adds-footer-cell {
+    align-items: center;
+    display: flex;
+    gap: var(--pds-spacing-xs);
+    justify-content: flex-end;
+  }
+
+  .addsWg-loadmore-container-class {
+    color: var(--pds-color-foreground-default-secondary);
+    font-size: var(--pds-typography-size-xs);
+    line-height: 1;
+  }
+
+  .addsWg-close-btn {
+    align-items: center;
+    background: transparent;
+    border: 0;
+    border-radius: var(--pds-border-radius-item) !important;
+    color: var(--pds-color-foreground-default-secondary);
+    cursor: pointer;
+    display: inline-flex;
+    font-size: 0;
+    height: 1.75rem;
+    justify-content: center;
+    padding: 0;
+    width: 1.75rem;
+
+    /* AddSearch renders a plain "x"; this swaps it for the xmark icon. */
+    &::before {
+      background-color: currentColor;
+      content: '';
+      height: 0.875rem;
+      mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path d="M7.5 105c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l151 151 151-151c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9l-151 151 151 151c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-151-151-151 151c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l151-151-151-151z"/></svg>')
+        center / contain no-repeat;
+      width: 0.875rem;
+    }
+
+    &:hover {
+      background-color: var(--pds-color-interactive-background-hover);
+      color: var(--pds-color-foreground-default);
+    }
+
+    &:focus-visible {
+      outline: var(--pds-border-width-outline) solid
+        var(--pds-color-interactive-focus);
+      outline-offset: 2px;
+    }
+  }
 }

@@ -54,17 +54,17 @@ Unlock the power of the edge to enable secure control over your full stack. Adva
 
 | Feature        | IO Starter | Security Starter | Security Starter with Rate Limiting | Advanced Global CDN | Advanced Global CDN with WAF/IO |
 | --- | ---| --- | ---| ---| --- |
-| Image Optimization (IO)|<span style="color:green">✔</span>|❌|❌|❌|<span style="color:green">✔</span>|
-| IP Restrictions|❌|<span style="color:green">✔</span>|<span style="color:green">✔</span>|<span style="color:green">✔</span>|<span style="color:green">✔</span>|
-|Enterprise WAF rules for WordPress and Drupal|❌|<span style="color:green">✔</span>|<span style="color:green">✔</span>|❌|<span style="color:green">✔</span>|
-|Rate Limiting|❌|❌|<span style="color:green">✔</span>|❌|<span style="color:green">✔</span>|
-|Custom Error & Maintenance Page Rules|❌|❌|❌|<span style="color:green">✔</span>|<span style="color:green">✔</span>|
-|Geolocation / Geofencing Control|❌|<span style="color:green">✔</span>|<span style="color:green">✔</span>|<span style="color:green">✔</span>|<span style="color:green">✔</span>|
-|Device Detection|❌|❌|❌|<span style="color:green">✔</span>|<span style="color:green">✔</span>|
-|Domain Masking|❌|❌|❌|<span style="color:green">✔</span>|<span style="color:green">✔</span>|
-|Redirects|❌|❌|❌|<span style="color:green">✔</span>|<span style="color:green">✔</span>|
-|CDN Log Streaming|❌|❌|❌|<span style="color:green">✔</span>|<span style="color:green">✔</span>|
-|Header Modification|❌|❌|❌|<span style="color:green">✔</span>|<span style="color:green">✔</span>|
+| Image Optimization (IO)|<Check/>|<Xmark/>|<Xmark/>|<Xmark/>|<Check/>|
+| IP Restrictions|<Xmark/>|<Check/>|<Check/>|<Check/>|<Check/>|
+|Enterprise WAF rules for WordPress and Drupal|<Xmark/>|<Check/>|<Check/>|<Xmark/>|<Check/>|
+|Rate Limiting|<Xmark/>|<Xmark/>|<Check/>|<Xmark/>|<Check/>|
+|Custom Error & Maintenance Page Rules|<Xmark/>|<Xmark/>|<Xmark/>|<Check/>|<Check/>|
+|Geolocation / Geofencing Control|<Xmark/>|<Check/>|<Check/>|<Check/>|<Check/>|
+|Device Detection|<Xmark/>|<Xmark/>|<Xmark/>|<Check/>|<Check/>|
+|Domain Masking|<Xmark/>|<Xmark/>|<Xmark/>|<Check/>|<Check/>|
+|Redirects|<Xmark/>|<Xmark/>|<Xmark/>|<Check/>|<Check/>|
+|CDN Log Streaming|<Xmark/>|<Xmark/>|<Xmark/>|<Check/>|<Check/>|
+|Header Modification|<Xmark/>|<Xmark/>|<Xmark/>|<Check/>|<Check/>|
 
 To learn more about each of these features, see [Features & Use Cases](/guides/agcdn/features).
 ## Is AGCDN Right For Me?

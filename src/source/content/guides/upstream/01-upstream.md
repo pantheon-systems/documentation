@@ -31,7 +31,7 @@ The upstream workflow frees up developer time, and establishes a sustainable and
 
 New features and functionality can be continuously developed in the upstream repository, then distributed to each site, where they can be applied with a single click by site owners.
 
-![Upstream update strategy](../../../images/update-diagram.png)
+<Diagram name="upstream-updates" alt="A custom upstream sends updates to many sites" />
 
 > See how Forum One uses this process to build, launch, and manage nearly 200 satellite sites for Fairfax County Public Schools in [this case study](https://pantheon.io/resources/forum-one-pantheon-fairfax-county-public-schools-edu-drupal-case-study).
 
@@ -45,39 +45,15 @@ Spend less time doing non-core activities and reclaim lost billable hours where 
 
 There are three levels of repositories in play here, and updates flow "downstream" from one level to another.
 
-<div className="upstream-overview-outter-clear">
-<div className="upstream-overview-outter">
-<div className="upstream-content-inner-icon">
+### Level 1: Pantheon's Core Upstream
 
-![Parent upstream level](../../../images/levelone-icon.png)
+The top level repository will be one of Pantheon's core upstreams (either [WordPress](https://github.com/pantheon-systems/wordpress), [Drupal (Latest Version)](https://github.com/pantheon-upstreams/drupal-composer-managed), or [Drupal 7](https://github.com/pantheon-systems/drops-7)). Core upstream updates are distributed by Pantheon and must be applied downstream.
 
-<ul class="upstream">
-<li>Core Updates</li>
-</ul>
+This level holds:
 
-</div>
-<div className="upstream-content-inner-content">
-<h3>Level 1: Pantheon's Core Upstream</h3>
+- Core updates
 
-The top level repository will be one of Pantheon's core upstreams (either [WordPress](https://github.com/pantheon-systems/wordpress),[Drupal (Latest Version)](https://github.com/pantheon-upstreams/drupal-composer-managed), or [Drupal 7](https://github.com/pantheon-systems/drops-7)). Core upstream updates are distributed by Pantheon and must be applied downstream.
-
-</div>
-</div>
-</div>
-<div className="upstream-overview-outter-clear">
-<div className="upstream-overview-outter">
-<div className="upstream-content-inner-icon">
-
-![Upstream level](../../../images/leveltwo-icon.png)
-
-<ul class="upstream">
-<li>Parent Theme</li>
-<li>Common plugins / Contrib modules</li>
-</ul>
-
-</div>
-<div className="upstream-content-inner-content">
-<h3>Level 2: Your Upstream</h3>
+### Level 2: Your Upstream
 
 The second level repository is your upstream. This is where core updates from Pantheon are pulled in and modifications to your common codebase are distributed (for example, parent theme and plugin/module version updates).
 
@@ -85,28 +61,21 @@ The upstream repository is hosted outside of Pantheon using a provider like [Git
 
 To create an upstream from another Git hosting provider (like Azure DevOps or a self-hosted Bitbucket server), [contact support](/guides/support).
 
-</div>
-</div>
-</div>
-<div className="upstream-overview-outter">
-<div className="upstream-content-inner-icon">
+This level holds:
 
-![Site upstream level](../../../images/levelthree-icon.png)
+- Parent theme
+- Common plugins / Contrib modules
 
-<ul class="upstream">
-<li>Child Theme</li>
-<li>Site-specific plugins / Custom code</li>
-</ul>
-</div>
-<div className="upstream-content-inner-content">
-<h3>Level 3: Site repository</h3>
+### Level 3: Site repository
 
 Core updates and changes to the common codebase make their way down to the site repository for each site that uses the upstream.
 
 The site repository allows separation between common code across all sites, tracked in the upstream, and site specific customizations, tracked in each individual site. This facilitates rolling out updates quickly and easily.
 
-</div>
-</div>
+This level holds:
+
+- Child theme
+- Site-specific plugins / Custom code
 
 ## Upstreams for digital agencies and Pantheon resellers
 

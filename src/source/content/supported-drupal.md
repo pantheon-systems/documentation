@@ -10,21 +10,21 @@ cms: [drupal]
 audience: [development]
 product: [--]
 integration: [--]
-reviewed: "2026-11-09"
+reviewed: "2026-12-11"
 ---
 
 The following table indicates availability of the specified Drupal versions, as well as our usage recommendations and our support scope.
 
 | Drupal version | Available | Recommended | Supported |
 | ----------- | :---------: | :---------: | :---------: |
-| Drupal CMS          | <span style="color:green">✔</span> | <span style="color:green">✔</span>           | <span style="color:green">✔</span>
-| 12          | <span style="color:green">✔</span> <Popover title="Drupal 12 — Beta" content="Drupal 12 is in beta. Use it for testing, not for production sites. For more information, see the <a href='#drupal-12-on-pantheon'>section below.</a>" /> | ❌           | ❌ <Popover title="Drupal 12 — Beta" content="Drupal 12 is in beta and isn't supported for production sites yet. The stable version is scheduled for release the week of December 7, 2026. For more information, see the <a href='#drupal-12-on-pantheon'>section below.</a>" /> |
-| 11          | <span style="color:green">✔</span> | <span style="color:green">✔</span>           | <span style="color:green">✔</span>
-| 10          | <span style="color:green">✔</span> <Popover title="Drupal 10 — End of Life" content="Drupal 10 reaches its end of life on December 9, 2026. After that date it no longer receives security updates from the Drupal community. We recommend upgrading to Drupal 11 before then." />        | ❌           | <span style="color:green">✔</span>          |
-| 9           |<span style="color:green">✔</span> <Popover title="Drupal 9 — End of Life" content="Drupal 9 reached its end of life on November 1, 2023. It no longer receives security updates from the Drupal community. Existing sites continue to run on Pantheon, but we strongly recommend migrating to Drupal 10 or 11." /> | ❌           | ❌ |
-| 8           |<span style="color:green">✔</span> <Popover title="Drupal 8 — End of Life" content="Drupal 8 reached its end of life in November 2021. It no longer receives security updates from the Drupal community. Existing sites continue to run on Pantheon, but we strongly recommend migrating to Drupal 10 or 11." /> | ❌           | ❌ |
-| 7           | <span style="color:green">✔</span>         | ❌           | <span style="color:green">✔</span> <Popover title="Drupal 7 LTS" content="Pantheon offers Long-Term Support for Drupal 7 sites on the platform at no extra cost. For more information, see the <a href='#drupal-7-long-term-support'>section below.</a>" />        |
-| 6           | ❌          | ❌           | ❌          |
+| Drupal CMS          | <Check/> | <Check/>           | <Check/>
+| 12          | <Check/> <Popover title="Drupal 12 — Available for Testing" content="Drupal 12.0.0 is released and available for testing. Don't use it for production sites yet. Drupal 12 will be generally available after Pantheon adds support for Drush 15 and Drupal core's dr CLI. For more information, see the <a href='#drupal-12-on-pantheon'>section below.</a>" /> | <Xmark/>           | <Xmark/> <Popover title="Drupal 12 — Available for Testing" content="Drupal 12 isn't supported for production sites yet. It will be supported after Pantheon adds support for Drush 15 and Drupal core's dr CLI. For more information, see the <a href='#drupal-12-on-pantheon'>section below.</a>" /> |
+| 11          | <Check/> | <Check/>           | <Check/>
+| 10          | <Check/> <Popover title="Drupal 10 — End of Life" content="Drupal 10 reaches its end of life on December 9, 2026. After that date it no longer receives security updates from the Drupal community. We recommend upgrading to Drupal 11 before then." />        | <Xmark/>           | <Check/>          |
+| 9           |<Check/> <Popover title="Drupal 9 — End of Life" content="Drupal 9 reached its end of life on November 1, 2023. It no longer receives security updates from the Drupal community. Existing sites continue to run on Pantheon, but we strongly recommend migrating to Drupal 10 or 11." /> | <Xmark/>           | <Xmark/> |
+| 8           |<Check/> <Popover title="Drupal 8 — End of Life" content="Drupal 8 reached its end of life in November 2021. It no longer receives security updates from the Drupal community. Existing sites continue to run on Pantheon, but we strongly recommend migrating to Drupal 10 or 11." /> | <Xmark/>           | <Xmark/> |
+| 7           | <Check/>         | <Xmark/>           | <Check/> <Popover title="Drupal 7 LTS" content="Pantheon offers Long-Term Support for Drupal 7 sites on the platform at no extra cost. For more information, see the <a href='#drupal-7-long-term-support'>section below.</a>" />        |
+| 6           | <Xmark/>          | <Xmark/>           | <Xmark/>          |
 
 ## Drupal CMS on Pantheon
 Drupal CMS is currently available to install via [this Dashboard Link](https://dashboard.pantheon.io/create-site-from-upstream/462d08e2-3322-48a1-b150-f12a075eaabe) or Terminus:
@@ -38,9 +38,9 @@ See the [`site:create` command docs](/terminus/commands/site-create) for all ava
 Drupal CMS will be an option during site creation in the Pantheon dashboard soon.
 
 ## Drupal 12 on Pantheon
-Drupal 12 is available for testing. New sites created from the Pantheon Drupal 12 upstream start on the latest Drupal 12 release, with PHP 8.5 and MySQL 8.4.
+Drupal 12 is available for testing. New sites created from the Pantheon Drupal 12 upstream start on the latest Drupal 12 release (12.0.0), with PHP 8.5 and MySQL 8.4. They currently use Drush `14.x-dev`, the first Drush version to support Drupal 12. The Drush 14.x branch is unsupported and won't get a tagged release.
 
-Drupal 12 is currently in beta. The release candidate is scheduled for the week of November 9, 2026, and the stable release for the week of December 7, 2026.
+Don't use Drupal 12 for production sites yet. It will be generally available after Pantheon adds support for [Drush 15](https://www.drush.org/15.x/install/) and Drupal core's `dr` CLI. To read more, see [Moshe Weitzman's post on Drush 15](https://weitzman.github.io/blog/drush-15).
 
 Create a Drupal 12 site with Terminus:
 

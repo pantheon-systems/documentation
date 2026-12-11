@@ -1,6 +1,6 @@
 .productCard {
   border: 1px solid var(--pds-color-border-default);
-  border-radius: var(--pds-border-radius-container);
+  border-radius: var(--pds-border-radius-card);
   padding: var(--pds-spacing-l);
   display: grid;
   grid-template-rows: auto 1fr auto;
