@@ -1,15 +1,8 @@
 "use client";
 import React from "react";
 
-import { Icon } from "@/components/ui/pds-re-export";
+import { Mark } from "@/components/common/mark";
 
 export const Check = () => {
-  return (
-    <Icon
-      iconName="check"
-      size="xl"
-      className="pantheon-icon-success"
-      // TO-REVIEW: style={{ color: "var(--pds-color-input-foreground-success" }} @aniketbiprojit
-    />
-  );
+  return <Mark iconName="check" className="pantheon-icon-success" label="Yes" />;
 };

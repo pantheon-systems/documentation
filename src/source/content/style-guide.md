@@ -189,18 +189,18 @@ Use cards to visually display a list of items, with links to more information.
 
 </Example>
 
-### Check
+### Check, Xmark, and Warning
 
-Simple green checkmark.  Replaces `<span style="color:green">✔</span>`
+Use the Check and Xmark components to mark yes and no, for example in comparison tables. Use the Warning component to flag something that needs attention, such as limited access or an action the reader must take. All three follow the light and dark themes, and screen readers announce them as "Yes", "No", and "Warning". Don't use colored spans, such as `<span style="color:green">✔</span>`, or emoji such as ❌ and ⚠️.
 
 <Example>
 
-<Check/>
+<Check/> <Xmark/> <Warning/>
 
 <hr className="source-code" /> <br/>
 
 ```markdown
-<Check/>
+<Check/> <Xmark/> <Warning/>
 ```
 
 </Example>
@@ -903,10 +903,10 @@ All plans except for a Basic plan can use Redis. Redis is available to Sandbox s
 
 | Plans         | Redis Support <Popover content="Available across all environments, including Multidevs." /> |
 | ------------- | -------------------------------------- |
-| Sandbox       | <span style="color:green">✔</span> |
-| Basic         | ❌  |
-| Performance   | <span style="color:green">✔</span> |
-| Elite         | <span style="color:green">✔</span> |
+| Sandbox       | <Check/> |
+| Basic         | <Xmark/>  |
+| Performance   | <Check/> |
+| Elite         | <Check/> |
 
 <hr className="source-code" /> <br/>
 
@@ -917,70 +917,72 @@ All plans except for a Basic plan can use Redis. Redis is available to Sandbox s
 
 | Plans         | Redis Support <Popover content="Available across all environments, including Multidevs." /> |
 | ------------- | -------------------------------------- |
-| Sandbox       | <span style="color:green">✔</span> |
-| Basic         | ❌  |
-| Performance   | <span style="color:green">✔</span> |
-| Elite         | <span style="color:green">✔</span> |
+| Sandbox       | <Check/> |
+| Basic         | <Xmark/>  |
+| Performance   | <Check/> |
+| Elite         | <Check/> |
 ```
 
 </Example>
 
-Use ✓ to indicate yes and `❌` to indicate no.
+Use the Check and Xmark components to indicate yes and no, as in the example above.
 
 Visit the [Markdown Tables Generator](https://www.tablesgenerator.com/markdown_tables) for help with creating nice-looking and well-formatted tables.
 
 ### Advanced Tables
 
-Standard markdown tables don't allow for cells to span multiple rows or columns, but by using the [gatsby-remark-grid-tables](https://www.gatsbyjs.org/packages/gatsby-remark-grid-tables/) plugin, we can overcome this limitation:
+Standard markdown tables don't allow for cells to span multiple rows or columns, but by using the [gatsby-remark-grid-tables](https://www.gatsbyjs.org/packages/gatsby-remark-grid-tables/) plugin, we can overcome this limitation.
+
+Every column border has to line up exactly, so inside these tables write the Check, Xmark, and Warning components with an opening and closing tag, as in the example below, rather than the self-closing form. The self-closing form gets longer when the page is built and breaks the table.
 
 <Example>
 
-+-----------------+--------------+-------------+--------------+------------------------+
-| **Environment** | **Severity** | **Browser** | **Watchdog** | **logs/php-error.log** |
-+-----------------+--------------+-------------+--------------+------------------------+
-|                 | notice       | **✓**       | **✓**        |                        |
-|                 +--------------+-------------+--------------+------------------------+
-| Dev             | warning      | **✓**       | **✓**        |                        |
-|                 +--------------+-------------+--------------+------------------------+
-|                 | error        | **✓**       |              |  **✓**                 |
-+-----------------+--------------+-------------+--------------+------------------------+
-|                 | notice       |             | **✓**        |                        |
-|                 +--------------+-------------+--------------+------------------------+
-| Test            | warning      |             | **✓**        |                        |
-|                 +--------------+-------------+--------------+------------------------+
-|                 | error        | **✓**       |              |  **✓**                 |
-+-----------------+--------------+-------------+--------------+------------------------+
-|                 | notice       |             | **✓**        |                        |
-|                 +--------------+-------------+--------------+------------------------+
-| Live            | warning      |             | **✓**        |                        |
-|                 +--------------+-------------+--------------+------------------------+
-|                 | error        |             |              |  **✓**                 |
-+-----------------+--------------+-------------+--------------+------------------------+
++-----------------+--------------+-----------------+-----------------+------------------------+
+| **Environment** | **Severity** | **Browser**     | **Watchdog**    | **logs/php-error.log** |
++-----------------+--------------+-----------------+-----------------+------------------------+
+|                 | notice       | <Check></Check> | <Check></Check> |                        |
+|                 +--------------+-----------------+-----------------+------------------------+
+| Dev             | warning      | <Check></Check> | <Check></Check> |                        |
+|                 +--------------+-----------------+-----------------+------------------------+
+|                 | error        | <Check></Check> |                 | <Check></Check>        |
++-----------------+--------------+-----------------+-----------------+------------------------+
+|                 | notice       |                 | <Check></Check> |                        |
+|                 +--------------+-----------------+-----------------+------------------------+
+| Test            | warning      |                 | <Check></Check> |                        |
+|                 +--------------+-----------------+-----------------+------------------------+
+|                 | error        | <Check></Check> |                 | <Check></Check>        |
++-----------------+--------------+-----------------+-----------------+------------------------+
+|                 | notice       |                 | <Check></Check> |                        |
+|                 +--------------+-----------------+-----------------+------------------------+
+| Live            | warning      |                 | <Check></Check> |                        |
+|                 +--------------+-----------------+-----------------+------------------------+
+|                 | error        |                 |                 | <Check></Check>        |
++-----------------+--------------+-----------------+-----------------+------------------------+
 
 **Source Code**
 
 ````markdown
-+-----------------+--------------+-------------+--------------+------------------------+
-| **Environment** | **Severity** | **Browser** | **Watchdog** | **logs/php-error.log** |
-+-----------------+--------------+-------------+--------------+------------------------+
-|                 | notice       | **✓**       | **✓**        |                        |
-|                 +--------------+-------------+--------------+------------------------+
-| Dev             | warning      | **✓**       | **✓**        |                        |
-|                 +--------------+-------------+--------------+------------------------+
-|                 | error        | **✓**       |              |  **✓**                 |
-+-----------------+--------------+-------------+--------------+------------------------+
-|                 | notice       |             | **✓**        |                        |
-+                 +--------------+-------------+--------------+------------------------+
-| Test            | warning      |             | **✓**        |                        |
-|                 +--------------+-------------+--------------+------------------------+
-|                 | error        | **✓**       |              |  **✓**                 |
-+-----------------+--------------+-------------+--------------+------------------------+
-|                 | notice       |             | **✓**        |                        |
-+                 +--------------+-------------+--------------+------------------------+
-| Live            | warning      |             | **✓**        |                        |
-|                 +--------------+-------------+--------------+------------------------+
-|                 | error        |             |              |  **✓**                 |
-+-----------------+--------------+-------------+--------------+------------------------+
++-----------------+--------------+-----------------+-----------------+------------------------+
+| **Environment** | **Severity** | **Browser**     | **Watchdog**    | **logs/php-error.log** |
++-----------------+--------------+-----------------+-----------------+------------------------+
+|                 | notice       | <Check></Check> | <Check></Check> |                        |
+|                 +--------------+-----------------+-----------------+------------------------+
+| Dev             | warning      | <Check></Check> | <Check></Check> |                        |
+|                 +--------------+-----------------+-----------------+------------------------+
+|                 | error        | <Check></Check> |                 | <Check></Check>        |
++-----------------+--------------+-----------------+-----------------+------------------------+
+|                 | notice       |                 | <Check></Check> |                        |
++                 +--------------+-----------------+-----------------+------------------------+
+| Test            | warning      |                 | <Check></Check> |                        |
+|                 +--------------+-----------------+-----------------+------------------------+
+|                 | error        | <Check></Check> |                 | <Check></Check>        |
++-----------------+--------------+-----------------+-----------------+------------------------+
+|                 | notice       |                 | <Check></Check> |                        |
++                 +--------------+-----------------+-----------------+------------------------+
+| Live            | warning      |                 | <Check></Check> |                        |
+|                 +--------------+-----------------+-----------------+------------------------+
+|                 | error        |                 |                 | <Check></Check>        |
++-----------------+--------------+-----------------+-----------------+------------------------+
 ````
 
 </Example>

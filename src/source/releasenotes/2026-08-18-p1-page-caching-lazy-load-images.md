@@ -8,11 +8,11 @@ description: "Discover performance gains: cached pages and default lazy-loaded i
 
 **Published pages are now cached:** P1 published pages are served from cache instead of being rendered on every request — faster loads and dramatically lower database load under traffic.
 
-⚠️ **Action required:** update to 0.11.0 and redeploy each renderer (caching applies only after redeploy). See breaking-change note above for custom renderers.
+<Warning/> **Action required:** update to 0.11.0 and redeploy each renderer (caching applies only after redeploy). See breaking-change note above for custom renderers.
 
 **Images lazy-load by default:** Images in primitive and custom blocks now lazy-load, improving initial page load. Applies to existing content automatically after you update.
 
-⚠️ **Action required:** set **Loading = "Eager"** on above-the-fold images (hero, first row) so they don't defer and hurt Largest Contentful Paint.
+<Warning/> **Action required:** set **Loading = "Eager"** on above-the-fold images (hero, first row) so they don't defer and hurt Largest Contentful Paint.
 
 ## Fixes
 

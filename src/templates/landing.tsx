@@ -152,6 +152,7 @@ export const LandingTemplate = async ({ topic }: { topic: Landing }) => {
                     key={`${link.text}-${linkIdx}`}
                     url={link.url}
                     image={link.image || ""}
+                    name={link.text}
                   />
                 ),
               )}

@@ -35,7 +35,7 @@
   color: var(--pds-color-foreground-default-secondary);
 }
 
-/* Site Footer has no background of its own; keep it white. */
+/* Site Footer has no background of its own; keep it on the default surface. */
 .pan-docs .pds-site-footer {
   background-color: var(--pds-color-surface-default);
 }
@@ -63,6 +63,22 @@
   .pan-docs-account-menu {
     display: none;
   }
+}
+
+/* Mobile menu: full-bleed theme row, label start, toggle end. */
+.pan-docs-theme-row {
+  align-items: center;
+  border-block-end: var(--pds-border-width-default) solid
+    var(--pds-color-border-default);
+  display: flex;
+  justify-content: space-between;
+  left: 50%;
+  margin-inline-start: -50vw;
+  min-height: var(--pds-spacing-4xl);
+  padding-block: var(--pds-spacing-4xs);
+  padding-inline: var(--navbar-mobile-inset, var(--pds-spacing-m));
+  position: relative;
+  width: 100vw;
 }
 
 [data-pds-nav-mobile] .pan-docs .pds-navbar__mobile .pds-button-group {
@@ -868,4 +884,24 @@
     max-width: 22.5rem;
     width: 100%;
   }
+}
+
+/* A sample logo readers download, so its transparency stays; give it a light backing in dark mode. */
+[data-theme="dark"] img[src*="logo-wp-git-demo"] {
+  background-color: oklch(0.92 0 0);
+  padding: var(--pds-spacing-xs);
+}
+
+.pan-docs-diagram {
+  display: block;
+  font-family: var(--pds-typography-ff-default);
+  font-weight: var(--pds-typography-fw-medium);
+  height: auto;
+  margin-block: var(--pds-spacing-2xl);
+  margin-inline: auto;
+  max-width: 100%;
+}
+
+.pan-docs-diagram--spacious {
+  margin-block: var(--pds-spacing-4xl);
 }

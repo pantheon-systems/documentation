@@ -17,7 +17,7 @@ function MyApp({ children }: PropsWithChildren) {
     enableAnalytics && process.env.NEXT_PUBLIC_GTM_ID;
 
   return (
-    <html lang="en" className={fontVariables}>
+    <html lang="en" className={fontVariables} suppressHydrationWarning>
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1" />
 
@@ -48,7 +48,11 @@ function MyApp({ children }: PropsWithChildren) {
       )}
 
       <body>
-        <GlobalWrapper navMobileMaxWidth={NAV_MOBILE_MAX_WIDTH}>
+        <GlobalWrapper
+          enableThemeSwitching
+          navMobileMaxWidth={NAV_MOBILE_MAX_WIDTH}
+          themeProps={{ defaultTheme: "light" }}
+        >
           {children}
         </GlobalWrapper>
       </body>
