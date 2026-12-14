@@ -25,7 +25,7 @@ Learn how to configure these features in the [Advanced Edge documentation](/guid
 
 ## Before you migrate
 
-- `pantheon-edge.yml` is not supported on Next.js sites yet. Support is coming.
+- Advanced Edge is not fully supported on Next.js sites yet. The `pantheon-edge.yml` file isn't supported on them, so the features configured in that file aren't available. Support is coming soon.
 
 ## How migration works
 
