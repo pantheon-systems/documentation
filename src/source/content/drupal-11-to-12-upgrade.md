@@ -3,7 +3,7 @@ title: Upgrade Drupal 11 to Drupal 12
 description: Upgrade a Composer-managed Drupal 11 site on Pantheon to Drupal 12.
 contributors: [rkunjappan]
 tags: [composer, updates, multidev]
-reviewed: "2026-12-02"
+reviewed: "2026-12-09"
 contenttype: [doc]
 innav: [true]
 showtoc: true
@@ -14,37 +14,23 @@ product: [terminus]
 integration: [--]
 ---
 
-This doc walks you through upgrading a Drupal 11 site to Drupal 12 in place, using Composer. For the versions Pantheon supports, see [Supported Drupal Versions](/supported-drupal).
+This doc walks you through upgrading a Drupal 11 site to Drupal 12.0.0 or later in place, using Composer. For the versions Pantheon supports, and for known issues and notes about Drupal 12, see [Supported Drupal Versions](/supported-drupal#drupal-12-on-pantheon).
 
-<Alert title="Note" type="info">
-
-Test the upgrade on a Multidev environment, and wait for the stable Drupal 12.0.0 release before you upgrade a production site. Pantheon's Drupal 12 status is in [Supported Drupal Versions](/supported-drupal#drupal-12-on-pantheon).
-
-</Alert>
+In this doc, you prepare a Multidev on the latest Drupal 11, handle the modules Drupal 12 removed, switch the Composer constraints to Drupal 12, and then test and deploy through Dev, Test, and Live.
 
 ## Before you begin
 
 Be sure that you have:
 
-- A Composer-managed Drupal 11 site on Pantheon, updated to the latest 11.x release, that uses the [Pantheon Drupal Composer Managed](https://github.com/pantheon-upstreams/drupal-composer-managed) upstream. To check, run `terminus site:info <site>` and confirm that **Upstream** includes `drupal-composer-managed`.
+- A Composer-managed Drupal 11 site on Pantheon, running Drupal 11.5.x or later, that uses the [Pantheon Drupal Composer Managed](https://github.com/pantheon-upstreams/drupal-composer-managed) upstream. To check, run `terminus site:info <site>` and confirm that **Upstream** includes `drupal-composer-managed`.
 - All available [upstream updates](/core-updates#apply-upstream-updates-via-terminus) applied to the site.
 - [Terminus](/terminus) installed on your local computer.
 - A [local clone](/guides/git/git-config#clone-your-site-codebase) of your code repository.
 - A recent [backup](/guides/backups) of Live.
+- [Pantheon modules](/supported-drupal#module-compatibility) that support Drupal 12.
+- PHP 8.5 or later on your local computer, because you run `composer update` locally in [Move to Drupal 12](#move-to-drupal-12).
 
-Drupal 12 needs PHP 8.5 or later and MariaDB 10.11 or later, or MySQL 8.0 or later. Pantheon's newest MariaDB is 10.6, so a Drupal 12 site moves to [MySQL 8.4](/guides/mariadb-mysql/mysql-84). The steps below cover the change.
-
-### Pantheon modules
-
-A site that uses one of these Pantheon modules can't fully move to Drupal 12 until the module has a Drupal 12 release:
-
-| Module | Drupal 12 release |
-| --- | --- |
-| [Pantheon Advanced Page Cache](https://www.drupal.org/project/pantheon_advanced_page_cache) | [2.5.0](https://www.drupal.org/project/pantheon_advanced_page_cache/releases/2.5.0) |
-| [Pantheon Secrets](https://www.drupal.org/project/pantheon_secrets) | [1.1.1](https://www.drupal.org/project/pantheon_secrets/releases/1.1.1) |
-| Pantheon Domain Masking | [2.3.0](https://github.com/pantheon-systems/pantheon_domain_masking/releases/tag/2.3.0) |
-| Search API Pantheon | Not yet available |
-| Content Publisher | Not yet available |
+On Pantheon, Drupal 12 runs on PHP 8.5 and [MySQL 8.4](/guides/mariadb-mysql/mysql-84). If your site runs an older PHP version or MariaDB, follow this guide to upgrade both.
 
 ## Prepare the site on a Multidev environment
 
@@ -69,30 +55,128 @@ Test the upgrade on a [Multidev](/guides/multidev) environment before it reaches
 
 ### Update Drupal 11
 
-1. Update Drupal core to the latest 11.x release, push the change, and run the database updates. Fix any errors while the site is still on Drupal 11, so the compatibility report in the next steps runs against current core:
+These steps run on Drupal 11, so they use the `drush` forms such as `updb -y`. From [Move to Drupal 12](#move-to-drupal-12) onward, Drupal core's [`dr` command](https://www.drupal.org/node/3584928) replaces `drush`. On Pantheon, `terminus drush` runs `dr` for you, and some command options differ, such as `updb --no-interaction` in place of `updb -y`.
+
+1. Update Drupal core to the latest 11.x release and push the change. Drupal 11.4 and later need `symfony/runtime` allowed in `config.allow-plugins`, so the first command allows it. Fix any errors while the site is still on Drupal 11, so the compatibility report in the next steps runs against current core:
 
    ```bash{promptUser: user}
+   composer config allow-plugins.symfony/runtime true
    composer update "drupal/core-*" --with-all-dependencies
    git add composer.json composer.lock
    git commit -m "Update Drupal core to the latest 11.x release"
    git push origin <multidev>
+   ```
+
+   Wait for the build to finish in the Site Dashboard before you run Drush commands. Then run the database updates:
+
+   ```bash{promptUser: user}
    terminus drush <site>.<multidev> -- updb -y
    terminus drush <site>.<multidev> -- cr
    ```
 
-1. Install and enable the [Upgrade Status](https://www.drupal.org/project/upgrade_status) module, and run it on the Multidev environment, so the results reflect the hosting environment:
+1. Install the [Upgrade Status](https://www.drupal.org/project/upgrade_status) module and push the change, so you can run it on the Multidev and the results reflect the hosting environment:
 
    ```bash{promptUser: user}
    composer require -W drupal/upgrade_status
    git add composer.json composer.lock
    git commit -m "Add Upgrade Status module"
    git push origin <multidev>
+   ```
+
+   Check that the version you install supports Drupal 12. When the build finishes, enable the module and open **Reports** > **Upgrade Status** on the Multidev (`/admin/reports/upgrade-status`). It scans your contrib and custom code and lists what blocks the upgrade:
+
+   ```bash{promptUser: user}
    terminus drush <site>.<multidev> -- en upgrade_status -y
    ```
 
-   Check that the version you install supports Drupal 12. Then open **Reports** > **Upgrade Status** on the Multidev (`/admin/reports/upgrade-status`). It scans your contrib and custom code and lists what blocks the upgrade.
+1. Find the modules and themes that Drupal 12 removed from core. Upgrade Status lists the ones your site uses. For the full list, see the [Drupal 12 release notes](https://www.drupal.org/project/drupal/releases/12.0.0) and [Deprecated and obsolete extensions](https://www.drupal.org/node/3223395).
 
-1. Set the PHP and database versions in `pantheon.yml`. Drupal 12 needs PHP 8.5 or later, and the default MariaDB 10.6 is too old, so the site moves to MySQL 8.4:
+   **Modules:**
+
+   - Ban
+   - Contact
+   - Field Layout
+   - History
+   - Search
+   - Settings Tray
+   - Shortcut
+   - Telephone
+   - Text with Summary
+   - Toolbar
+   - Migrate Drupal and Migrate Drupal UI (no contributed replacement)
+   - Navigation Top Bar (experimental, not in Drupal 11.5 core)
+
+   **Themes:**
+
+   - Claro (replaced by the Default Admin theme)
+   - Olivero
+   - Stable 9
+
+   Also check your custom themes for a removed base theme. Look for `base theme:` in the theme's `.info.yml` file.
+
+1. On Drupal 11, prepare each removed module or theme that your site uses:
+
+   - **Contributed replacement:** Add the contributed project with Composer, and keep the module or theme enabled. Uninstalling deletes its data and configuration. Review each replacement, because the security team doesn't cover all of them.
+   - **Search:** Use [Search API](https://www.drupal.org/project/search_api) with Pantheon Search. See [Apache Solr for Drupal](/guides/solr-drupal/solr-drupal).
+   - **Claro:** If it's your administration theme, switch to Default Admin or add the contributed Claro theme.
+   - **Migrate Drupal and Migrate Drupal UI:** Uninstall them. They have no contributed replacement. If you're still migrating from Drupal 7, finish the migration first.
+   - **Navigation Top Bar:** Uninstall it if you still have it. This applies only if you update from a version earlier than Drupal 11.5.
+
+1. Uninstall the removed modules and themes that your site doesn't use, and any incompatible contributed ones. Use the Drupal UI (**Extend** > **Uninstall**, and themes under **Appearance**) or Terminus:
+
+   ```bash{promptUser: user}
+   terminus drush <site>.<multidev> -- pmu <module> -y
+   terminus drush <site>.<multidev> -- thun <theme> -y
+   ```
+
+   Drush also uninstalls the modules that depend on the one you name. To see what it would uninstall first, run the module command with `--simulate` and without `-y`.
+
+   <Alert title="Warning" type="danger">
+
+   Uninstall a module before you remove its code. Removing the code first causes errors. Leave the code in place for now. You remove it in [Move to Drupal 12](#move-to-drupal-12), after the uninstall reaches every environment.
+
+   </Alert>
+
+1. Update contrib modules and themes to releases that support Drupal 12 (`core_version_requirement` allows `^12`), and test them.
+
+1. Scan your custom code for Drupal 12 compatibility with Upgrade Status and [Drupal Rector](https://www.drupal.org/project/rector), and fix the deprecations by hand where needed.
+
+1. When the scan is done, uninstall Upgrade Status so that it doesn't reach Live. Leave its code in place for now, like the other uninstalled modules:
+
+   ```bash{promptUser: user}
+   terminus drush <site>.<multidev> -- pmu upgrade_status -y
+   ```
+
+1. Move the database to MySQL 8.4 on Drupal 11, before the Drupal 12 code arrives, so the migration finishes on its own. Add or update these keys in `pantheon.yml`, then commit and push to the Multidev:
+
+   ```yaml:title=pantheon.yml
+   api_version: 1
+   database:
+     type: mysql
+     version: 8.4
+   ```
+
+   - Put site overrides in `pantheon.yml`. `pantheon.upstream.yml` belongs to the upstream, and pushes that change it are rejected.
+
+   <Alert title="Note" type="info">
+
+   Changing the database type on an existing site migrates the data after you push, which can take a few minutes. Wait for it to finish in the Site Dashboard before you continue. The migration also needs every environment (Dev, Test, and Live) to run MariaDB 10.6 first. If Dev moves to MySQL 8.4 while Test or Live runs an older MariaDB, the deploy to that environment is cancelled with `Cross-engine database migration from mariadb to mysql is not supported`. If an environment runs an older version, push `version: 10.6`, deploy it to Test and Live, and wait for each upgrade to finish before you push `type: mysql`. See [Push Rejected When Enabling MySQL 8.4](/guides/mariadb-mysql/mysql-84#push-rejected-when-enabling-mysql-84). For the steps and considerations, see [Migrating to MySQL 8.4](/guides/mariadb-mysql/mysql-84).
+
+   </Alert>
+
+1. Deploy the Drupal 11 changes, including the database change, to Dev, Test, and Live by following [Test and deploy](#test-and-deploy). An uninstall is a configuration change, so it has to reach every environment, with the module code still in place, before you move to Drupal 12.
+
+### Move to Drupal 12
+
+1. Remove the code of the modules and themes you uninstalled, including Upgrade Status. Core modules have no code to remove. Don't run an update yet:
+
+   ```bash{promptUser: user}
+   composer remove drupal/upgrade_status drupal/<module> --no-update
+   ```
+
+   Replace `<module>` with each contrib module or theme package you uninstalled, and leave it out if there are none. Composer ignores a package that isn't in `composer.json`. If you committed a module's code by hand, delete its directory with `git rm -r` instead.
+
+1. Set the PHP version in `pantheon.yml`. PHP 8.5 is the minimum for Drupal 12. If the site already runs a later PHP version, keep it. The database already runs MySQL 8.4 from the Drupal 11 deploy:
 
    ```yaml:title=pantheon.yml
    api_version: 1
@@ -102,105 +186,88 @@ Test the upgrade on a [Multidev](/guides/multidev) environment before it reaches
      version: 8.4
    ```
 
-   - Put site overrides in `pantheon.yml`. `pantheon.upstream.yml` belongs to the upstream, and pushes that change it are rejected.
-   - Confirm the site runs on the versions you set in the status report (**Reports** > **Status report**, or `/admin/reports/status`).
-
-   <Alert title="Note" type="info">
-
-   Changing the database type on an existing site migrates the data after you push, which can take a few minutes. Take a backup first and try it on the Multidev before you change Live. For the steps and considerations, see [Migrating to MySQL 8.4](/guides/mariadb-mysql/mysql-84).
-
-   </Alert>
-
-1. Handle the modules and themes that Drupal 12 removed from core. Upgrade Status lists them.
-
-   Drupal 12 removed these core modules: Ban, Contact, Field Layout, History, Settings Tray, Shortcut, Telephone, Text with Summary, Search, and Toolbar. It also removed the Stable 9, Claro, and Olivero themes.
-
-   Migrate Drupal and Migrate Drupal UI are planned for removal from Drupal 12 core. They have no contrib replacement.
-
-   - If the site uses one of these, keep it enabled and add its contrib replacement on Drupal 11. Some replacements are not covered by the security team, so check each one. Sites that use core Search should move to Solr or a contrib replacement. Uninstalling a module deletes its data.
-   - If the site doesn't use one, uninstall it. Also remove any incompatible contrib modules and themes that you already uninstalled.
-
-   Uninstall in the Drupal UI (**Extend** > **Uninstall**, and themes under **Appearance**) or with Terminus, then remove the code from your local clone:
-
-   ```bash{promptUser: user}
-   terminus drush <site>.<multidev> -- pmu <module> -y
-   terminus drush <site>.<multidev> -- thun <theme> -y
-   composer remove drupal/<module>
-   ```
-
-   Drush also uninstalls the modules that depend on the one you name. To see what it would uninstall first, run the module command with `--simulate` and without `-y`.
-
-   <Alert title="Warning" type="danger">
-
-   Uninstall a module before you remove its code. Removing the code first causes errors.
-
-   </Alert>
-
-   An uninstall is a configuration change, so it has to reach every environment:
-
-   - **With configuration management:** uninstall on the Multidev, export the configuration (see the export step below), deploy, and run `drush cim` on Test and Live. Then remove the module's code.
-   - **Without configuration management:** repeat the uninstall on each environment.
-
-1. Update contrib modules and themes to releases that support Drupal 12 (`core_version_requirement` allows `^12`), and test them.
-
-1. Scan your custom code for Drupal 12 compatibility with Upgrade Status and [Drupal Rector](https://www.drupal.org/project/rector), and fix the deprecations by hand where needed.
-
-### Move to Drupal 12
+   Commit and push the change to the Multidev, and wait for the build to finish. The `database` setting is unchanged, so no migration runs. Confirm that the site runs on the PHP version you set in the status report (**Reports** > **Status report**, or `/admin/reports/status`).
 
 1. Set the new constraints in `composer.json`, without updating yet. Keep the `^` in every constraint:
 
    - `drupal/core-recommended` and `drupal/core-composer-scaffold`: `^12`
-   - `drupal/core-dev`, in `require-dev` if the site uses it: `^12`
+   - `drupal/core-dev`, in `require-dev`: `^12`
    - `pantheon-systems/drupal-integrations`: `^12`
-   - `drush/drush`: `^14`
-   - `composer/installers`: `^2.3`. Recipes need it, and existing sites keep their old constraint, so set it yourself. With `^1.9`, recipes land in `vendor/drupal/<recipe>` and `drush recipe` fails.
-   - `symfony/runtime`: Drupal 11.4 and later need `"symfony/runtime": true` in `config.allow-plugins`.
+   - `drush/drush`: `15.0.0-rc1`. Drush 15 has no stable release yet.
+   - `chi-teck/drupal-code-generator`: `4.x-dev`. Drush 15 depends on it, and its stable releases don't support Symfony 8.
+   - `composer/installers`: `^2.3`
 
    ```bash{promptUser: user}
-   composer config allow-plugins.symfony/runtime true
-   composer require 'drupal/core-recommended:^12' 'drupal/core-composer-scaffold:^12' 'pantheon-systems/drupal-integrations:^12' 'drush/drush:^14' 'composer/installers:^2.3' -W --no-update
+   composer require 'drupal/core-recommended:^12' 'drupal/core-composer-scaffold:^12' 'pantheon-systems/drupal-integrations:^12' 'drush/drush:15.0.0-rc1' 'chi-teck/drupal-code-generator:4.x-dev' 'composer/installers:^2.3' --no-update
    composer require 'drupal/core-dev:^12' --dev --no-update
    ```
 
-1. Run the update locally and fix any version conflicts Composer reports. You don't need a clean Upgrade Status report first. When core moves, modules that have a compatible release in the same major version are pulled in automatically.
+   <Alert title="Note" type="info">
+
+   With Drush 15, `vendor/bin/drush` is a stub that exits with an error. Run Drush commands with `dr`, or with `terminus drush`, which runs `dr` for you. Drush 15 only finds commands written as Symfony command classes (`#[AsCommand]` in a module's `src/Command` directory). Custom or contrib commands written for earlier Drush versions can stop appearing, even when the module supports Drupal 12. After the upgrade, run `terminus drush <site>.<multidev> -- list` to see the commands the site has, and check each of yours. For the command reference, see the [Drush 15 documentation](https://www.drush.org/15.x/).
+
+   </Alert>
+
+1. Run the update locally. Composer updates core and, where a module's version constraint allows it, moves that module to a release that supports Drupal 12. Fix any version conflicts that Composer reports:
 
    ```bash{promptUser: user}
    composer update -W
    ```
 
-1. Check that `config.platform.php` in `composer.json` matches the PHP version in `pantheon.yml`. The upstream's post-update script rewrites it, so check the value after `composer update`.
+   If Composer reports that `drupal/core` requires PHP 8.5.0 or later, run the command again. Pantheon's update script sets `config.platform.php` in `composer.json` to match `pantheon.yml`, and the change takes effect on the next run.
 
-1. Commit `composer.json` and `composer.lock`, and push to the Multidev environment. Pantheon runs `composer install`, which reads only the lock file.
+1. Commit `composer.json` and `composer.lock`, and push to the Multidev. Pantheon runs `composer install`, which reads only the lock file.
 
-1. Run the database updates, then clear the cache:
+1. When the build finishes, run the database updates, then clear the cache. Drush 15's `updatedb` has no `-y` option, so use `--no-interaction`:
 
    ```bash{promptUser: user}
-   terminus drush <site>.<multidev> -- updb -y
+   terminus drush <site>.<multidev> -- updb --no-interaction
    terminus drush <site>.<multidev> -- cr
    ```
 
-1. Export the configuration. This writes files to the code directory, so switch the Multidev to SFTP mode first. Then commit the files, switch back to Git mode, and pull the commit into your local clone:
+1. Confirm that the status report shows Drupal 12 and no errors.
+
+1. Deploy the Drupal 12 changes to Dev, Test, and Live by following [Test and deploy](#test-and-deploy).
+
+## Test and deploy
+
+You deploy twice: once after the Drupal 11 changes, and once after the move to Drupal 12. Use these steps each time.
+
+Before you deploy to an environment, [create a backup](/guides/backups/create-backups) of it if you want to keep its data. Always back up Live.
+
+The first deploy includes the database change in `pantheon.yml`, so each environment migrates its database, which can take a few minutes. On Test and Live, the migration runs inside the deploy. On Dev, it runs as a separate workflow after the deploy.
+
+You can merge and deploy from the Site Dashboard or with Terminus. The steps below use Terminus. For the Dashboard, see [Pantheon Workflow](/pantheon-workflow).
+
+1. Test the site on the Multidev against everything it does in production. Check that the status report and logs show no new errors, that content, Views, and cron work as before, and that add-ons and integrations behave as before.
+
+1. If the site uses configuration management, export the configuration. This writes files to the code directory, so switch the Multidev to SFTP mode first. Then commit the files, switch back to Git mode, and pull the commit into your local clone:
 
    ```bash{promptUser: user}
    terminus connection:set <site>.<multidev> sftp
-   terminus drush <site>.<multidev> -- cex -y
+   terminus drush <site>.<multidev> -- config:export -y
    terminus env:commit <site>.<multidev> --message="Export configuration"
    terminus connection:set <site>.<multidev> git
    git pull origin <multidev>
    ```
 
-## Test and deploy
-
-Before you deploy to an environment, [create a backup](/guides/backups/create-backups) of it if you want to keep its data. Always back up Live.
-
-You can merge and deploy from the Site Dashboard or with Terminus. The steps below use Terminus. For the Dashboard, see [Pantheon Workflow](/pantheon-workflow).
-
-1. Test the site on the Multidev environment against everything it does in production. Check that the status report and logs show no new errors, that content, Views, and cron work as before, and that add-ons and integrations behave as before.
-
-1. Merge the Multidev environment into Dev, run the database updates, import the configuration, and retest:
+1. Merge the Multidev into Dev, run the database updates, import the configuration, and retest. If the site doesn't use configuration management, skip the `cim` command. In the second deploy, run:
 
    ```bash{promptUser: user}
    terminus multidev:merge-to-dev <site>.<multidev> --updatedb
+   terminus drush <site>.dev -- cim -y
+   ```
+
+   In the first deploy, merge without `--updatedb`, because the database is still being replaced when it runs:
+
+   ```bash{promptUser: user}
+   terminus multidev:merge-to-dev <site>.<multidev>
+   ```
+
+   Wait for the **Change database version for dev** workflow to finish in the Site Dashboard, or check it with `terminus workflow:list <site>`. Then run the database updates and import the configuration:
+
+   ```bash{promptUser: user}
+   terminus drush <site>.dev -- updb -y
    terminus drush <site>.dev -- cim -y
    ```
 
@@ -218,28 +285,12 @@ You can merge and deploy from the Site Dashboard or with Terminus. The steps bel
    terminus drush <site>.live -- cim -y
    ```
 
-## Troubleshooting
-
-### ArgumentCountError in MemoryBackend::__construct()
-
-`pantheon-systems/drupal-integrations` is not on `^12`, or the site has an old `settings.pantheon.php`. Update the constraint as described in [Move to Drupal 12](#move-to-drupal-12).
-
-### Lock file is not up to date
-
-The build fails because `composer.lock` still references Drupal 11 packages. Run `composer update -W` and commit the lock file.
-
-### Errors after removing a module
-
-The code was removed before the module was uninstalled. Restore the code, uninstall the module, and then remove the code.
-
-### The pantheon.yml push fails
-
-If a push that changes `pantheon.yml` fails with an internal exception, push `composer.json` and `composer.lock` first, then push `pantheon.yml` in a separate commit.
-
 ## More resources
-
+- [Drupal 12](https://new.drupal.org/about/12)
+- [Drupal 12 release notes](https://www.drupal.org/project/drupal/releases/12.0.0)
+- [How to upgrade from Drupal 11 to Drupal 12](https://www.drupal.org/docs/upgrading-drupal/upgrading-drupal/how-to-upgrade-from-drupal-11-to-drupal-12) on drupal.org
+- [Deprecated and obsolete extensions](https://www.drupal.org/node/3223395)
+- [`dr`: the Drupal CLI](https://www.drupal.org/node/3584928) on drupal.org
+- [Drush 15 usage](https://www.drush.org/15.x/usage/)
 - [Upgrade Drupal 10 to Drupal 11](/drupal-10-to-11-upgrade)
 - [Supported Drupal Versions](/supported-drupal)
-- [Integrated Composer](/guides/integrated-composer)
-- [Multidev](/guides/multidev)
-- [PHP Versions](/guides/php/php-versions)

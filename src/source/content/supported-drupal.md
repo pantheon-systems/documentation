@@ -40,6 +40,8 @@ Drupal CMS will be an option during site creation in the Pantheon dashboard soon
 ## Drupal 12 on Pantheon
 Drupal 12 is available for testing. New sites created from the Pantheon Drupal 12 upstream start on the latest Drupal 12 release, with PHP 8.5 and MySQL 8.4.
 
+To upgrade an existing Drupal 11 site, follow [Upgrade Drupal 11 to Drupal 12](/drupal-11-to-12-upgrade).
+
 Drupal 12 is currently in beta. The release candidate is scheduled for the week of November 9, 2026, and the stable release for the week of December 7, 2026.
 
 Create a Drupal 12 site with Terminus:
@@ -53,6 +55,17 @@ Drupal 12 does not appear in the dashboard's site creation options yet, but you 
 ```text
 https://dashboard.pantheon.io/workspace/<workspace-id>/site/create-site/cms/custom-upstreams/2b5c005c-085b-4d19-992e-c36d883aba74
 ```
+
+### What's new in Drupal 12
+
+* **A modern foundation.** Drupal 12 runs on PHP 8.5, Symfony 8, HTMX 4, and PHPUnit 12.
+* **A better admin experience.** A new navigation sidebar replaces the old toolbar. The Default Admin theme, based on Gin, adds dark mode and an accent color of your choice.
+* **A command line built into core.** `dr` rebuilds caches, runs cron, installs modules and themes, applies recipes, and generates one-time login links. Drush 15 builds on `dr`.
+* **Faster.** On a cold cache, pages need less than half the database queries of Drupal 11.0 (194 instead of 468). CSS and JavaScript compress 15–25% better, and native HTMX needs up to 71% less JavaScript.
+* **Leaner.** Core ships about 61% less code to production, and more than 400 outdated APIs are removed.
+* **Easier to secure.** The Drupal Security Team covers Drupal 12 until December 2030 for sites that stay current. New and upgraded sites hash passwords with argon2id, and existing passwords are rehashed the next time each user logs in. To keep PHP's default algorithm (bcrypt), set `password.algorithm` to `~` in your `services.yml` file.
+
+For more details, see [Drupal 12](https://new.drupal.org/about/12) on drupal.org. For the changes that affect an upgrade, see [Upgrade Drupal 11 to Drupal 12](/drupal-11-to-12-upgrade).
 
 ### Known issue
 After you install Drupal 12 in the browser, you may see this error from Drupal core:
