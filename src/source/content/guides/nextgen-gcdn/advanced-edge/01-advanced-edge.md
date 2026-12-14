@@ -195,7 +195,7 @@ Applies to all sites in the workspace.
 | `rate_limit` | Rate Limiting | See [Rate Limiting](/guides/nextgen-gcdn/advanced-edge/rate-limiting) |
 | `geolocation_header` | Geolocation | See [Geolocation](/guides/nextgen-gcdn/advanced-edge/geolocation) |
 | `device_detection` | Device Detection | `device_detection: true` (boolean, default `false`) |
-| `headers.response` | Header Modification | See [Header Modification](/guides/nextgen-gcdn/advanced-edge/header-modification) |
+| `headers` | Header Modification | See [Header Modification](/guides/nextgen-gcdn/advanced-edge/header-modification) |
 | `redirects` | Edge Redirects | See [Edge Redirects](/guides/nextgen-gcdn/advanced-edge/edge-redirects) |
 | `masking` | Domain Masking | See [Domain Masking](/guides/nextgen-gcdn/advanced-edge/domain-masking) |
 | `canonical_hosts` | Shared by Edge Redirects and Domain Masking | See those pages |
