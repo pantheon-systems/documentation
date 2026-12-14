@@ -39,8 +39,13 @@ jobs:
 
           FRONTMATTER=$(awk '/^---/{count++; if(count==2) exit} count==1' "$FILES")
 
-          if echo "$FRONTMATTER" | grep -qE '^published_at:[[:space:]]+\S+'; then
-            VALUE=$(echo "$FRONTMATTER" | grep -E '^published_at:' | sed 's/^published_at:[[:space:]]*//' | tr -d '"')
+          if echo "$FRONTMATTER" | grep -qE '^published_at:'; then
+            # Drop quotes and whitespace first, so "", '' and "   " count as empty.
+            VALUE=$(echo "$FRONTMATTER" | grep -E '^published_at:' | sed 's/^published_at://' | tr -d "\"'[:space:]")
+            if [ -z "$VALUE" ]; then
+              echo "::error file=$FILES::published_at is empty. Set it to the actual publication time, such as 'published_at: \"2026-06-01T15:30:00Z\"'."
+              exit 1
+            fi
             if echo "$VALUE" | grep -qE 'T00:00:00Z$'; then
               echo "::error file=$FILES::published_at has a default midnight timestamp ($VALUE). Update it to the actual publication time."
               exit 1
