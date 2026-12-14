@@ -27,18 +27,18 @@ For how `pantheon-edge.yml` works and how changes go live, see [Configure featur
 
 | Header | Key | Allowed values |
 | --- | --- | --- |
-| X-Frame-Options | x_frame_options | DENY, SAMEORIGIN |
-| X-Content-Type-Options | x_content_type_options | nosniff |
-| Referrer-Policy | referrer_policy | no-referrer, no-referrer-when-downgrade, origin, origin-when-cross-origin, same-origin, strict-origin, strict-origin-when-cross-origin, unsafe-url |
-| X-XSS-Protection | x_xss_protection | 0 (recommended), 1, 1; mode=block, 1; report=<uri> |
-| Content-Security-Policy | content_security_policy | A mapping of directive to list of sources |
-| Content-Security-Policy-Report-Only | content_security_policy_report_only | A mapping of directive to list of sources |
-| Permissions-Policy | permissions_policy | A mapping of feature to allowlist |
-| X-Robots-Tag | x_robots_tag | An object with user_agent, directives, max_snippet, max_image_preview, max_video_preview and unavailable_after |
-| Access-Control-Allow-Origin | access_control_allow_origin | An origin, or \* |
-| Access-Control-Allow-Methods | access_control_allow_methods | A list of HTTP methods |
-| Access-Control-Allow-Headers | access_control_allow_headers | A list of header names |
-| Access-Control-Allow-Credentials | access_control_allow_credentials | true, false |
+| `X-Frame-Options` | `x_frame_options` | `DENY`, `SAMEORIGIN` |
+| `X-Content-Type-Options` | `x_content_type_options` | `nosniff` |
+| `Referrer-Policy` | `referrer_policy` | `no-referrer`, `no-referrer-when-downgrade`, `origin`, `origin-when-cross-origin`, `same-origin`, `strict-origin`, `strict-origin-when-cross-origin`, `unsafe-url` |
+| `X-XSS-Protection` | `x_xss_protection` | `0` (recommended), `1`, `1; mode=block`, `1; report=<uri>` |
+| `Content-Security-Policy` | `content_security_policy` | A mapping of directive to list of sources |
+| `Content-Security-Policy-Report-Only` | `content_security_policy_report_only` | A mapping of directive to list of sources |
+| `Permissions-Policy` | `permissions_policy` | A mapping of feature to allowlist |
+| `X-Robots-Tag` | `x_robots_tag` | An object with `user_agent`, `directives`, `max_snippet`, `max_image_preview`, `max_video_preview` and `unavailable_after` |
+| `Access-Control-Allow-Origin` | `access_control_allow_origin` | An origin, or `*` |
+| `Access-Control-Allow-Methods` | `access_control_allow_methods` | A list of HTTP methods |
+| `Access-Control-Allow-Headers` | `access_control_allow_headers` | A list of header names |
+| `Access-Control-Allow-Credentials` | `access_control_allow_credentials` | `true`, `false` |
 
 ## Configuration
 
