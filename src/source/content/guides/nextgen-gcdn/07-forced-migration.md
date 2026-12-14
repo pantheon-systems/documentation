@@ -76,7 +76,7 @@ Existing custom certificates can't be reused on the next-generation GCDN, becaus
 
 A custom domain with a CNAME to a `*.pantheonsite.io` hostname breaks after the move. Use A/AAAA records instead. See [Custom Domains](/guides/domains/custom-domains).
 
-### DNS pointing directly at Fastly
+### Domains pointing directly at Fastly
 
 These sites aren't moved, but they stop working when Pantheon decommissions its Fastly service. Upgrade so DNS points to the next-generation GCDN.
 
