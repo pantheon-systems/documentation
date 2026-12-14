@@ -2,11 +2,11 @@
 title: Next-generation Global CDN
 subtitle: "Pantheon Advanced Edge Features"
 navtitle: Advanced Edge
-description: Learn how to configure Pantheon's Advanced Edge, block certain IPs or regions, turn on the Enterprise WAF, optimize images, or use pantheon-edge.yml to set up rate limiting and geolocation.
+description: Learn how to configure Pantheon's Advanced Edge, block certain IPs or regions, turn on the Enterprise WAF, optimize images, or use pantheon-edge.yml to set up rate limiting, geolocation, header changes, redirects, domain masking, and device detection.
 tags: [cache, cdn, security]
 contributors: [conorbauer, jazzsequence]
 showtoc: true
-reviewed: "2026-10-12"
+reviewed: "2026-12-14"
 permalink: docs/guides/nextgen-gcdn/advanced-edge
 contenttype: [guide]
 innav: [false]
@@ -20,25 +20,23 @@ integration: [--]
 ## What is Advanced Edge? 
 The Advanced Edge (formerly [Advanced Global CDN](/guides/agcdn)) is a set of workspace-level and site-level edge configuration tools that let customers self-serve CDN-layer changes that previously required a support ticket.
 
-It currently includes: 
-* [IP Blocking](#ip-blocking)
-* [ASN Blocking](#asn-blocking)
-* [Geo Blocking](#geo-blocking) 
-* [Enterprise WAF](#enterprise-waf)
-* [Image Optimization](#image-optimization)
-* [Rate Limiting](/guides/nextgen-gcdn/advanced-edge/rate-limiting)
-* [Geolocation](/guides/nextgen-gcdn/advanced-edge/geolocation)
+Dashboard features apply to every site in the workspace. Features configured in `pantheon-edge.yml` apply to one site environment.
 
-Workspace-level features are configured under the **Edge** tab in the dashboard. Site-level features, Rate Limiting and Geolocation, are configured in a [`pantheon-edge.yml` file](#configure-features-with-pantheon-edgeyml) in your site's code.
-
-The following features are planned to be added in the future, amongst other features:
-* AI Bot Allowlist
-* Custom Error Pages
-* Edge Logging
+| Feature | Where to configure it | Applies to | Page |
+| --- | --- | --- | --- |
+| IP, ASN, and Geo Blocking | Dashboard: **Edge** | All sites in the workspace | [This page](#ip-blocking) |
+| Custom Error Pages | Dashboard: **Edge** > **Custom Error Pages** | All sites in the workspace | [Custom Error Pages](/guides/nextgen-gcdn/advanced-edge/custom-error-pages) |
+| Enterprise WAF, Image Optimization | Dashboard: **Edge** (on or off) | All sites in the workspace | [This page](#enterprise-waf) |
+| Rate Limiting, Geolocation | `pantheon-edge.yml` | One site environment | [Rate Limiting](/guides/nextgen-gcdn/advanced-edge/rate-limiting), [Geolocation](/guides/nextgen-gcdn/advanced-edge/geolocation) |
+| Header Modification | `pantheon-edge.yml` | One site environment | [Header Modification](/guides/nextgen-gcdn/advanced-edge/header-modification) |
+| Edge Redirects | `pantheon-edge.yml` | One site environment | [Edge Redirects](/guides/nextgen-gcdn/advanced-edge/edge-redirects) |
+| Domain Masking | `pantheon-edge.yml` | One site environment | [Domain Masking](/guides/nextgen-gcdn/advanced-edge/domain-masking) |
+| Device Detection | `pantheon-edge.yml` | One site environment | [Device Detection](/guides/nextgen-gcdn/advanced-edge/device-detection) |
+| Edge Log Streaming | Set up by Pantheon Professional Services | Workspace | [Edge Log Streaming](/guides/nextgen-gcdn/advanced-edge/edge-log-streaming) |
 
 ### How blocking rules work
 
-* **What a blocked visitor sees**: A blocked request receives an HTTP 403 response. By default the body is the plain text “Forbidden.” If the workspace has a Custom Error Pages configuration for status 403, that custom page is served instead, but only to browser-type requests; API and non-browser clients always receive the plain “Forbidden” response.
+* **What a blocked visitor sees**: A blocked request receives an HTTP 403 response. By default the body is the plain text “Forbidden.” If the workspace has a [Custom Error Pages](/guides/nextgen-gcdn/advanced-edge/custom-error-pages) configuration for status 403, that custom page is served instead, but only to browser-type requests; API and non-browser clients always receive the plain “Forbidden” response.
 * **How long it takes to go live**: A newly published version can take up to 5 minutes to reach all edge locations.
 * **Who can publish**: Any workspace member can view these pages. Publishing a new version requires the workspace Admin role.
 * **Changelog**: Every publish is recorded on the Changelog tab, next to Configurations, with who published it and when. It is an audit log, not a diff; it does not show which entries were added or removed.
@@ -63,7 +61,7 @@ URL pattern: `/workspace/{workspaceId}/edge-agcdn/configurations/ip-blocking`
    * Single IP address: 192.168.0.1
    * IPv6: 2001:0db8:85a3:0000:0000:8a2e:0370:7334
    * CIDRv6: 2001:db8:abcd::/64
-   * CIDR range: 192.178.0.1/32
+   * CIDR range: 192.178.0.0/24
 1. Duplicate entries are flagged inline as row errors before publishing — they are not silently merged.
 1. Click **Publish configuration** — this creates a new immutable version, it does not edit the active version in place.
 
@@ -130,7 +128,7 @@ Two independent lists live on this page, switchable by tab: Countries and Subdiv
 ![dashboard showing geo blocking interface](../../../../images/dashboard/block-geo-form.jpg)
 
 ### Limits
-Maximum 8,192 entries per version — lower than IP/ASN blocking’s 10,000 ceiling.
+Maximum 8,192 entries per version.
 
 ### Rolling back
 Same instant-rollback pattern as the other two features. For details, see [this section above](#rolling-back).
@@ -168,7 +166,9 @@ Applies to all sites in the workspace.
 
 ## Configure features with pantheon-edge.yml
 
-[Rate Limiting](/guides/nextgen-gcdn/advanced-edge/rate-limiting) and [Geolocation](/guides/nextgen-gcdn/advanced-edge/geolocation) are configured in a file named `pantheon-edge.yml` at the root of your site's code repository, next to [`pantheon.yml`](/pantheon-yml). There is no dashboard page for these two features.
+[Rate Limiting](/guides/nextgen-gcdn/advanced-edge/rate-limiting), [Geolocation](/guides/nextgen-gcdn/advanced-edge/geolocation), [Header Modification](/guides/nextgen-gcdn/advanced-edge/header-modification), [Edge Redirects](/guides/nextgen-gcdn/advanced-edge/edge-redirects), [Domain Masking](/guides/nextgen-gcdn/advanced-edge/domain-masking), and [Device Detection](/guides/nextgen-gcdn/advanced-edge/device-detection) are configured in a file named `pantheon-edge.yml` at the root of your site's code repository, next to [`pantheon.yml`](/pantheon-yml). There is no dashboard page for these features.
+
+`pantheon-edge.yml` is not supported on Next.js sites yet. Support is coming.
 
 ### Requirements
 
@@ -187,12 +187,73 @@ Applies to all sites in the workspace.
 - To turn off one feature, remove its section from the file (or, for Rate Limiting, set `tier: noop`) and push.
 - To clear all Advanced Edge settings for an environment, delete `pantheon-edge.yml` and push.
 
-### Example: a file that uses both features
+### File format
+
+- Keys use snake_case. Unknown keys are rejected, and a section you leave out turns that feature off.
+- An empty file (`{}`) is valid. Only the first YAML document in the file is read.
+- Check the file against the schema before you push. See [Validate the file before you push](#validate-the-file-before-you-push).
+
+| Key | Feature | Syntax |
+| --- | --- | --- |
+| `rate_limit` | Rate Limiting | See [Rate Limiting](/guides/nextgen-gcdn/advanced-edge/rate-limiting) |
+| `geolocation_header` | Geolocation | See [Geolocation](/guides/nextgen-gcdn/advanced-edge/geolocation) |
+| `device_detection` | Device Detection | `device_detection: true` (boolean, default `false`) |
+| `headers.response` | Header Modification | See [Header Modification](/guides/nextgen-gcdn/advanced-edge/header-modification) |
+| `redirects` | Edge Redirects | See [Edge Redirects](/guides/nextgen-gcdn/advanced-edge/edge-redirects) |
+| `masking` | Domain Masking | See [Domain Masking](/guides/nextgen-gcdn/advanced-edge/domain-masking) |
+| `canonical_hosts` | Shared by Edge Redirects and Domain Masking | See those pages |
+
+### Example: a file that uses every section
 
 ```yaml:title=pantheon-edge.yml
 geolocation_header: true
+device_detection: true
+
 rate_limit:
   criteria: ja4
   tier: standard
   fingerprint_missing_policy: fallback_ip
+
+headers:
+  response:
+    x_frame_options:
+      value: DENY
+      override_origin: true
+    content_security_policy:
+      value:
+        default-src: ["'self'"]
+        frame-ancestors: ["'none'"]
+    access_control_allow_origin:
+      value: "https://app.example.com"
+
+canonical_hosts:
+  - host: www.example.com
+    aliases: [example.com]
+
+redirects:
+  case_insensitive: false
+  rules:
+    - match: { path: /old-page }
+      status: 301
+      target: /new-page
+    - match: { host: www.example.com, path: /docs/* }
+      status: 301
+      target: https://docs.example.com$wildcard
+
+masking:
+  rules:
+    - match: { path: /shop/* }
+      origin_host: shop.origin.com
+      origin: external
+      mode: prefix-strip
 ```
+
+## Moving from AGCDN
+
+Pantheon migrates your AGCDN configuration for you, but a few behaviors differ on Advanced Edge. Each feature page has a "Moving from AGCDN" note. The main differences:
+
+- **Custom Error Pages:** you manage them in the Dashboard instead of Pantheon writing them for you. See [Custom Error Pages](/guides/nextgen-gcdn/advanced-edge/custom-error-pages).
+- **Header Modification:** your site's header value wins unless you set `override_origin` on that header. Pantheon sets it on headers it migrates for you. See [Header Modification](/guides/nextgen-gcdn/advanced-edge/header-modification).
+- **Edge Redirects:** some AGCDN behaviors, such as 303 responses and query-string replacement, are not available. See [Edge Redirects](/guides/nextgen-gcdn/advanced-edge/edge-redirects).
+- **Domain Masking:** AGCDN presets become masking rules. See [Domain Masking](/guides/nextgen-gcdn/advanced-edge/domain-masking).
+- **Geolocation:** the header name, format and available fields differ. See [Moving from AGCDN geolocation headers](/guides/nextgen-gcdn/advanced-edge/geolocation#moving-from-agcdn-geolocation-headers).
