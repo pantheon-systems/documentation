@@ -25,7 +25,7 @@ Learn how to configure these features in the [Advanced Edge documentation](/guid
 
 ## Before you migrate
 
-- Advanced Edge is not fully supported on Next.js sites yet. The `pantheon-edge.yml` file isn't supported on them, so the features configured in that file aren't available. Support is coming soon.
+- Advanced Edge isn't fully supported on Next.js sites yet, because `pantheon-edge.yml` isn't supported. Support is coming soon.
 
 ## How migration works
 
@@ -41,4 +41,4 @@ This migration is not self-serve. Pantheon's Professional Services team will:
 
 **Complete your migration by March 31, 2027.** Pantheon will begin [automatically moving remaining sites](/guides/nextgen-gcdn/required-upgrade) as early as April 2027. Sites moved this way will lose their advanced edge features, which may cause errors or service interruptions. Migrating with us before the deadline gives us time to review your setup and resolve issues before they affect your visitors.
 
-AGCDN customers will receive an email and a support ticket. Reply to the ticket with your technical contact so we can work with your team to schedule and complete your migration before the deadline. If you haven't been contacted, reach out to your Pantheon account team.
+AGCDN customers will receive an email and a support ticket. **Reply to the ticket** with your technical contact so we can work with your team to schedule and complete your migration before the deadline. If you haven't been contacted, reach out to your Pantheon account team.
