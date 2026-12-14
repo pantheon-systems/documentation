@@ -21,7 +21,7 @@ Replace the error page visitors see with your own HTML page for specific HTTP st
 
 ## Where to find it
 
-In the Dashboard, go to Edge > Custom Error Pages. Only workspace Admins can add, change or delete pages, or turn the feature on and off. Any workspace member can view them.
+In the Dashboard, go to Edge > Custom Error Pages. Only workspace Admins can view, add, change or delete pages, or turn the feature on and off.
 
 ## Add a page
 

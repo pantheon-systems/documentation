@@ -52,6 +52,8 @@ redirects:
       target: /modern-page
 ```
 
+If you use `canonical_hosts`, a path-only rule applies only to those hosts. Use `host: "*"` to cover every hostname.
+
 ## Redirect by visitor location or language
 
 Country and region codes are upper case. Language codes are lower case. A region requires a country. The key is `lang`, not `language`.
@@ -72,7 +74,7 @@ redirects:
 
 ## Set a cookie, and ignore case
 
-`host: "*"` matches every hostname and requires a `path`. `set_cookie` adds `Set-Cookie` headers to the redirect response. `case_insensitive` applies to every rule, so write rule paths in lower case.
+`host: "*"` matches every hostname and requires a `path`. `set_cookie` adds `Set-Cookie` headers to the redirect response. `case_insensitive` applies to every rule. Paths match in any case. Rules whose paths differ only in case count as the same rule, and the first one is used.
 
 ```yaml
 redirects:
@@ -97,7 +99,9 @@ redirects:
 | `target` | Yes | A path starting with `/`, or a full http(s) URL. Up to 2048 characters. A target that starts with `//` is rejected. |
 | `set_cookie` | No | 1 to 10 `name=value` entries with optional attributes. |
 
-Target tokens: `$path` is the full request path. `$wildcard` is what the `/*` matched. `$prefix` is the part before the `/*`. Use `$wildcard` and `$prefix` only when `match.path` ends in `/*`.
+Target tokens: `$path` is the full request path. `$wildcard` is what the `/*` matched. `$prefix` is the part before the `/*`. Use `$wildcard` and `$prefix` only when `match.path` ends in `/*`. `$wildcard` includes its leading slash.
+
+The visitor's query string is kept and added to the target URL.
 
 ## How rules are chosen
 
@@ -109,7 +113,12 @@ Target tokens: `$path` is the full request path. `$wildcard` is what the `/*` ma
 ## Limits
 
 - Up to 10,000 rules.
-- `match.path` is at most 512 characters, with at most four segments before `/*`. Write it as the edge sees it after URL normalization: upper-case percent-escapes (`%C3%A9`), no `?`, `#` or `|`, and no empty, `.` or `..` segments.
+- `match.path` is at most 512 characters, with at most four segments before `/*`. It must also follow these rules:
+  - Use upper-case percent-escapes, such as `%C3%A9`.
+  - Do not use `?`, `#`, `|`, `\`, spaces, or `*` anywhere except a final `/*`.
+  - Percent-encode `"`, `<`, `>`, `^`, `` ` ``, `{` and `}`.
+  - Do not percent-encode letters, digits, `-`, `.`, `_` or `~`.
+  - Do not use empty, `.` or `..` segments.
 - Rules are not checked for loops. Test a new rule before you rely on it.
 
 ## canonical_hosts

@@ -30,7 +30,7 @@ For how `pantheon-edge.yml` works and how changes go live, see [Configure featur
 | X-Frame-Options | x_frame_options | DENY, SAMEORIGIN |
 | X-Content-Type-Options | x_content_type_options | nosniff |
 | Referrer-Policy | referrer_policy | no-referrer, no-referrer-when-downgrade, origin, origin-when-cross-origin, same-origin, strict-origin, strict-origin-when-cross-origin, unsafe-url |
-| X-XSS-Protection | x_xss_protection | 0 recommended. Other values are accepted with a warning: 1, 1; mode=block, 1; report=<uri> |
+| X-XSS-Protection | x_xss_protection | 0 (recommended), 1, 1; mode=block, 1; report=<uri> |
 | Content-Security-Policy | content_security_policy | A mapping of directive to list of sources |
 | Content-Security-Policy-Report-Only | content_security_policy_report_only | A mapping of directive to list of sources |
 | Permissions-Policy | permissions_policy | A mapping of feature to allowlist |
@@ -112,7 +112,6 @@ headers:
 
 - Values that do not match the allowed values or the header's format are rejected when you push.
 - access_control_allow_origin: "\*" cannot be combined with access_control_allow_credentials: true.
-- x_xss_protection values other than 0 produce a warning.
 
 ## Headers you cannot set
 

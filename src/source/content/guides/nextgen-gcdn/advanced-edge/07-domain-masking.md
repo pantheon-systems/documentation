@@ -99,7 +99,6 @@ masking:
 - Redirects are checked first. A redirected request is never masked.
 - A masked response still goes through your custom error pages and header rules.
 - If the rule can't be applied (the configuration doesn't parse, the origin points back at your own site, or the origin hostname can't be resolved), the request is served by your site instead.
-- Free-plan sandbox sites are not masked.
 
 ## Limits
 
