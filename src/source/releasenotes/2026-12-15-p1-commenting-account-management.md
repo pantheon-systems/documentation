@@ -8,7 +8,7 @@ description: "Commenting is available to all users. Upload files through MCP. Tr
 
 P1 now supports commenting in the editorial interface for all users. This feature was previously only available behind a feature flag to a subset of users. Users can comment on blocks in the visual editor, mention other users or their agents—including Zappy, P1's built-in agent—and use an inbox in both the dashboard and visual editor, where they can see and manage comments.
 
-![P1 visual editor with comment markers on blocks and the All comments panel open](../images/release-notes/p1-commenting.png)
+![P1 visual editor with comment markers on blocks and the All comments panel open](../images/release-notes/p1/P1-comments.png)
 
 Additionally, other enhancements have been added in recent weeks.
 
