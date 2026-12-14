@@ -38,7 +38,7 @@ Dashboard features apply to every site in the workspace. Features configured in 
 
 * **What a blocked visitor sees**: A blocked request receives an HTTP 403 response. By default the body is the plain text “Forbidden.” If the workspace has a [Custom Error Pages](/guides/nextgen-gcdn/advanced-edge/custom-error-pages) configuration for status 403, that custom page is served instead, but only to browser-type requests; API and non-browser clients always receive the plain “Forbidden” response.
 * **How long it takes to go live**: A newly published version can take up to 5 minutes to reach all edge locations.
-* **Who can publish**: Any workspace member can view these pages. Publishing a new version requires the workspace Admin role.
+* **Who can view and publish**: Only workspace Admins can view these pages or publish a new version.
 * **Changelog**: Every publish is recorded on the Changelog tab, next to Configurations, with who published it and when. It is an audit log, not a diff; it does not show which entries were added or removed.
 
 
@@ -126,9 +126,6 @@ Two independent lists live on this page, switchable by tab: Countries and Subdiv
 1. The publish confirmation groups changes into collapsible “Countries (n)” / “Subdivisions (n)” panels for review.
 
 ![dashboard showing geo blocking interface](../../../../images/dashboard/block-geo-form.jpg)
-
-### Limits
-Maximum 8,192 entries per version.
 
 ### Rolling back
 Same instant-rollback pattern as the other two features. For details, see [this section above](#rolling-back).
