@@ -28,7 +28,7 @@ Every upgraded site gets:
 * [Workspace Performance Insights](/release-notes/2026/10/workspace-performance-insights) for error rates and caching health across your workspace.
 * Markdown conversion for AI agents, enabled automatically, with no change for normal browser traffic.
 
-[Advanced Edge](/guides/nextgen-gcdn/advanced-edge) (formerly AGCDN) customers also gain direct management of their entitled edge controls, such as Enterprise WAF settings, IP and geo blocking, rate limiting, and image optimization.
+[Advanced Edge](/guides/nextgen-gcdn/advanced-edge) (formerly AGCDN) customers also gain direct management of their entitled edge controls, such as Enterprise WAF settings, IP blocking, geo blocking, rate limiting, and image optimization.
 
 ### How the automatic move works
 

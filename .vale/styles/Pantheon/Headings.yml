@@ -64,13 +64,17 @@ exceptions:
   - A Record
   - A Records
   - AAAA
+  - CAA
   - CNAME
+  - DNS
   - FAQ
   - FAQs
   - MX
   - O2O
   - TTL
   - TXT
+  - Advanced Edge
+  - AGCDN
   - Amazon S3
   - Apache Tika
   - Behat
