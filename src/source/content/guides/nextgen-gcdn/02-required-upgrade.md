@@ -67,7 +67,7 @@ The automatic move updates all remaining sites at the same time, which leaves le
 
 These setups need your attention before the automatic move. Without action, they can lead to extended errors, service interruptions, or loss of features. If any apply to you, upgrade before March 31, 2027, or contact Support for help:
 
-| If your site uses… | What could happen after the automatic move | What to do before March 31 | Additional guidance |
+| If your site uses… | What could happen after the automatic move | What to do before 3/31 | Additional guidance |
 | --- | --- | --- | --- |
 | Automated tools (monitors, webhooks, CI/CD, API clients) | Requests may be challenged by bot protection and fail | Upgrade and test, then add a [bot bypass token](/guides/nextgen-gcdn#bot-bypass-tokens) or [User-Agent bypass](/guides/nextgen-gcdn#user-agent-bypass). | |
 | A CDN or proxy in front of Pantheon (customer-managed Cloudflare, Fastly, Akamai, CloudFront) | Site outage: your CDN's connection to Pantheon stops matching, and forwarded traffic may be rejected | If you proxy through your own Cloudflare account, migrate following the [Cloudflare-proxied domain (O2O) guide](/guides/nextgen-gcdn/o2o). If you use another CDN, migrate following the third-party CDN requirements in the [setup guide](/guides/nextgen-gcdn/setup) (please note that [Azure Front Door](/guides/nextgen-gcdn#azure-front-door-is-not-supported-in-front-of-the-next-generation-gcdn) is not supported). | These services are set up to fetch content from Pantheon's current addresses. After migration, Cloudflare answers those addresses instead of Fastly and may block or reject traffic forwarded from another CDN in front of Pantheon, causing errors for visitors. |
