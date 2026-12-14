@@ -31,10 +31,6 @@ Pantheon is retiring its legacy Global CDN and moving every site to Next-gen GCD
 
 As early as April 2027, Pantheon will automatically move any remaining sites to Next-gen GCDN. We'll confirm the exact date at least 30 days in advance.
 
-## What to do to avoid downtime
-
-To avoid downtime or other issues, upgrade your sites by March 31, 2027.
-
 ## Why the automatic move can cause problems
 
 Your website relies on Pantheon, and also on settings managed outside Pantheon, such as your domain's DNS records, security certificates, and any services in front of your site, like another CDN, a firewall, or monitoring tools. Pantheon can prepare its side of the move, but it can't see or change the settings your team manages elsewhere.
