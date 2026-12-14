@@ -17,7 +17,7 @@ product: [cdn]
 integration: [--]
 ---
 
-Set security and CORS response headers for a site environment without changing your site's code. Configure Header Modification in pantheon-edge.yml, under headers.response.
+Set security and CORS response headers for a site environment without changing your site's code. Configure Header Modification in `pantheon-edge.yml`, under `headers.response`.
 
 ## Before you begin
 
@@ -42,7 +42,7 @@ For how `pantheon-edge.yml` works and how changes go live, see [Configure featur
 
 ## Configuration
 
-Each header is an object with a required value and an optional override_origin. Security headers:
+Each header is an object with a required `value` and an optional `override_origin`. Security headers:
 
 ```yaml
 # pantheon-edge.yml
@@ -82,7 +82,7 @@ headers:
       value: true
 ```
 
-X-Robots-Tag with a structured value:
+`X-Robots-Tag` with a structured value:
 
 ```yaml
 headers:
@@ -99,41 +99,41 @@ headers:
 
 ## When your site sends the same header
 
-- By default your site's value wins (override_origin is false). The edge adds a header only when your site's response does not include it.
-- To always use the edge value, set override_origin: true on that header.
-- Example: Drupal sends X-Frame-Options: SAMEORIGIN by default. To send DENY, set value: DENY and override_origin: true on x_frame_options.
+- By default your site's value wins (`override_origin` is `false`). The edge adds a header only when your site's response does not include it.
+- To always use the edge value, set `override_origin: true` on that header.
+- Example: Drupal sends `X-Frame-Options: SAMEORIGIN` by default. To send `DENY`, set `value: DENY` and `override_origin: true` on `x_frame_options`.
 
 ## How it works
 
 - Headers are added to every response from the environment, whether it came from the cache or from your site.
-- On platform domains (\*.pantheonsite.io), X-Robots-Tag: noindex is always sent and cannot be overridden.
+- On platform domains (`*.pantheonsite.io`), `X-Robots-Tag: noindex` is always sent and cannot be overridden.
 
 ## Validation
 
 - Values that do not match the allowed values or the header's format are rejected when you push.
-- access_control_allow_origin: "\*" cannot be combined with access_control_allow_credentials: true.
+- `access_control_allow_origin: "*"` cannot be combined with `access_control_allow_credentials: true`.
 
 ## Headers you cannot set
 
-- Strict-Transport-Security. Use enforce_https in pantheon.yml.
-- Surrogate-Control and Cache-Control.
-- Set-Cookie, Vary, Pragma and Expires.
-- Host, X-Forwarded-For, X-Forwarded-Host, and headers that start with x-pantheon-, cf- or x-cf-.
+- `Strict-Transport-Security`. Use `enforce_https` in `pantheon.yml`.
+- `Surrogate-Control` and `Cache-Control`.
+- `Set-Cookie`, `Vary`, `Pragma` and `Expires`.
+- `Host`, `X-Forwarded-For`, `X-Forwarded-Host`, and headers that start with `x-pantheon-`, `cf-` or `x-cf-`.
 
 ## Not available
 
 - Changing request headers.
-- Values that depend on the request, such as reflecting the request's Origin.
-- Removing headers such as Server or X-Powered-By.
+- Values that depend on the request, such as reflecting the request's `Origin`.
+- Removing headers such as `Server` or `X-Powered-By`.
 - Rules for specific paths.
 
 ## Scope
 
-One site environment. Each environment uses the pantheon-edge.yml in its own code.
+One site environment. Each environment uses the `pantheon-edge.yml` in its own code.
 
 ## Moving from AGCDN
 
-On AGCDN, headers set at the edge usually replaced your site's value. On Advanced Edge your site's value wins unless you set override_origin on that header. Pantheon sets override_origin: true on headers it migrates for you, so migrated behavior is unchanged. New headers you add use the origin-wins default. Review the headers your site sends before you migrate.
+On AGCDN, headers set at the edge usually replaced your site's value. On Advanced Edge your site's value wins unless you set `override_origin` on that header. Pantheon sets `override_origin: true` on headers it migrates for you, so migrated behavior is unchanged. New headers you add use the origin-wins default. Review the headers your site sends before you migrate.
 
 ## More resources
 

@@ -120,10 +120,10 @@ Pantheon maps AGCDN presets for you:
 
 | AGCDN preset | Becomes |
 | --- | --- |
-| wordpress | `conditional-prefix-strip` with `wp_admin: true` |
-| drupal8 | `conditional-prefix-strip` with `trailing_slash: true` |
-| drupal7 | `prefix-strip` |
-| reverse-proxy | `passthrough` with `origin: external` |
+| `wordpress` | `conditional-prefix-strip` with `wp_admin: true` |
+| `drupal8` | `conditional-prefix-strip` with `trailing_slash: true` |
+| `drupal7` | `prefix-strip` |
+| `reverse-proxy` | `passthrough` with `origin: external` |
 
 ## More resources
 

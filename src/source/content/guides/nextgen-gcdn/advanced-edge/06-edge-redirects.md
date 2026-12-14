@@ -92,10 +92,10 @@ redirects:
 
 | Field | Required | Notes |
 | --- | --- | --- |
-| `match.host` | One of host, path or geo | A hostname, or `"*"` (requires `path`). Without `canonical_hosts`, a rule needs `host` or `path`. Geo alone is not enough. |
-| `match.path` | One of host, path or geo | Starts with `/`. A literal path, or a wildcard ending in `/*`. |
+| `match.host` | One of `host`, `path` or `geo` | A hostname, or `"*"` (requires `path`). Without `canonical_hosts`, a rule needs `host` or `path`. Geo alone is not enough. |
+| `match.path` | One of `host`, `path` or `geo` | Starts with `/`. A literal path, or a wildcard ending in `/*`. |
 | `match.geo` | No | `country` (two characters, upper case), `region` (requires country), `lang` (lower case). At least one. |
-| `status` | Yes | 301, 302, 307 or 308. There is no default. |
+| `status` | Yes | `301`, `302`, `307` or `308`. There is no default. |
 | `target` | Yes | A path starting with `/`, or a full http(s) URL. Up to 2048 characters. A target that starts with `//` is rejected. |
 | `set_cookie` | No | 1 to 10 `name=value` entries with optional attributes. |
 
@@ -142,7 +142,7 @@ redirects:
 
 ## Not available
 
-- Status 303, or 4xx blocking responses.
+- Status `303`, or `4xx` blocking responses.
 - Matching on query strings or request headers.
 - Tokens other than `$path`, `$wildcard` and `$prefix`.
 

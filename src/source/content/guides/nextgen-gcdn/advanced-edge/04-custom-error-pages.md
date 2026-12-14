@@ -33,23 +33,23 @@ In the Dashboard, go to Edge > Custom Error Pages. Only workspace Admins can vie
 
 ## Supported status codes
 
-401, 403, 404, 429, 500, 502 and 503. You can have one page for each status code.
+`401`, `403`, `404`, `429`, `500`, `502` and `503`. You can have one page for each status code.
 
 ## When visitors see the page
 
 Your page replaces the error response when all of these are true:
 
-- The request is a browser page request (its Accept header includes text/html).
-- The request is not a HEAD request.
+- The request is a browser page request (its `Accept` header includes `text/html`).
+- The request is not a `HEAD` request.
 - The response has a status code that you have a page for.
 
 This includes errors from your site, such as your CMS's own 404 page, requests refused by IP, ASN or Geo Blocking (403), and rate-limited requests (429). Images, API calls and other requests that do not ask for HTML get the original error response. Errors that Cloudflare generates before a request reaches Pantheon's edge rules are not replaced.
 
 ## What the visitor receives
 
-- The original status code, with your HTML as the body, served as text/html; charset=utf-8.
+- The original status code, with your HTML as the body, served as `text/html; charset=utf-8`.
 - Browsers never cache the page.
-- Headers from your site's original response are removed, except WWW-Authenticate, Retry-After, X-Robots-Tag and Set-Cookie.
+- Headers from your site's original response are removed, except `WWW-Authenticate`, `Retry-After`, `X-Robots-Tag` and `Set-Cookie`.
 - If you have no page for a status code, visitors get your site's original error response.
 
 ## Change, delete and turn off
@@ -72,7 +72,7 @@ This includes errors from your site, such as your CMS's own 404 page, requests r
 curl -s -o /dev/null -D - -H "Accept: text/html" -H "Pantheon-Debug: 1" https://www.example.com/this-page-does-not-exist
 ```
 
-The X-Worker response header includes an ErrorPage entry that shows whether your custom page was used.
+The `X-Worker` response header includes an `ErrorPage` entry that shows whether your custom page was used.
 
 ## Moving from AGCDN
 
