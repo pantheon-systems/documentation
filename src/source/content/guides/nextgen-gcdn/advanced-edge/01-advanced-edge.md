@@ -58,10 +58,10 @@ URL pattern: `/workspace/{workspaceId}/edge-agcdn/configurations/ip-blocking`
 1. Enter IPs three ways: type individually via “Add IP address”, paste multiple at once (auto-splits into rows), or drag/upload a .txt file (one entry per line).
 1. Accepted formats:
 
-   * Single IP address: 192.168.0.1
-   * IPv6: 2001:0db8:85a3:0000:0000:8a2e:0370:7334
-   * CIDRv6: 2001:db8:abcd::/64
-   * CIDR range: 192.178.0.0/24
+   * Single IP address: `192.168.0.1`
+   * IPv6: `2001:0db8:85a3:0000:0000:8a2e:0370:7334`
+   * CIDRv6: `2001:db8:abcd::/64`
+   * CIDR range: `192.178.0.0/24`
 1. Duplicate entries are flagged inline as row errors before publishing — they are not silently merged.
 1. Click **Publish configuration** — this creates a new immutable version, it does not edit the active version in place.
 
