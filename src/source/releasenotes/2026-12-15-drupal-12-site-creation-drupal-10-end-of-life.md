@@ -24,4 +24,4 @@ For the dashboard steps, see [Create a new CMS site](https://docs.pantheon.io/gu
 - **New projects:** Before you choose Drupal 12, check [Pantheon module compatibility and known issues](https://docs.pantheon.io/supported-drupal#module-compatibility) for the modules you plan to use.
 - **Drupal 11 sites:** Update to the latest Drupal 11, then [upgrade to Drupal 12](https://docs.pantheon.io/drupal-11-to-12-upgrade) when you're ready.
 - **Drupal 10 sites:** Upgrade to the latest Drupal 11 now. See [Upgrade Drupal 10 to Drupal 11](https://docs.pantheon.io/drupal-10-to-11-upgrade).
-- **Drupal 7 sites:** Moving to a current version of Drupal is a migration, not an in-place upgrade. Migrate to Drupal 11. See [Upgrading from Drupal 6 or Drupal 7](https://www.drupal.org/docs/upgrading-drupal/upgrading-from-drupal-6-or-drupal-7) on Drupal.org.
+- **Drupal 7 sites:** Moving to a current version of Drupal is a migration, not an in-place upgrade. Move to Drupal 11 first, then update. See [Upgrading from Drupal 6 or Drupal 7](https://www.drupal.org/docs/upgrading-drupal/upgrading-from-drupal-6-or-drupal-7) on Drupal.org.
