@@ -9,7 +9,7 @@ Drupal 12 is the latest major version of Drupal, and Drupal 10 reached end of li
 
 ## What's new
 
-Drupal 12 is now an option in the dashboard when you create a new CMS site. Previously, you had to create Drupal 12 sites with Terminus, using the [Drupal 12 upstream](https://docs.pantheon.io/release-notes/2026/10/drupal-12-beta-upstream). See [Create a new CMS site](https://docs.pantheon.io/guides/getstarted/addsite/#create-a-new-cms-site).
+Drupal 12 is now an option in the dashboard when you create a new CMS site. See [Create a new CMS site](https://docs.pantheon.io/guides/getstarted/addsite/#create-a-new-cms-site).
 
 ## Drupal 10 end of life
 
