@@ -14,7 +14,7 @@ product: [terminus]
 integration: [--]
 ---
 
-This doc walks you through upgrading a Drupal 11 site to Drupal 12.0.0 or later in place, using Composer. For the versions Pantheon supports, and for known issues and notes about Drupal 12, see [Supported Drupal Versions](/supported-drupal#drupal-12-on-pantheon).
+This doc walks you through upgrading a Drupal 11 site to Drupal 12 in place, using Composer. For the versions Pantheon supports, and for known issues and notes about Drupal 12, see [Supported Drupal Versions](/supported-drupal#drupal-12-on-pantheon).
 
 In this doc, you prepare a Multidev on the latest Drupal 11, handle the modules Drupal 12 removed, switch the Composer constraints to Drupal 12, and then test and deploy through Dev, Test, and Live.
 
