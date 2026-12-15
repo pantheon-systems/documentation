@@ -19,10 +19,10 @@ The migration starts immediately, and you can move multiple sites at once. The m
 ## Important
 Self-service migration supports only unpaid Professional Workspaces. To move a site to a paid Professional Workspace, [contact Pantheon Support](/guides/support/contact-support/).
 
-Unpaid sites moved into an unpaid Professional Workspace will be subject to Pantheon's 30-day trial beginning in January 2027. Existing customers with active paid workspaces are not affected. [Learn more about the 30-day trial.](/release-notes/2026/07/free-30-day-trial)
+Unpaid sites moved into an unpaid Professional Workspace will be subject to Pantheon's 30-day trial starting in the first half of 2027. Customers will receive an email notification with additional details when their trial starts. Existing customers with active paid workspaces are not affected. [Learn more about the 30-day trial.](/release-notes/2026/07/free-30-day-trial)
 
 ## If you don't take action
-Starting in January 2027, Pantheon will automatically migrate sites still in My Dashboard into a system-generated Professional Workspace. Pantheon will notify you at least 30 days before migrating any of your sites.
+In the first half of 2027, Pantheon will automatically migrate sites still in My Dashboard into a system-generated Professional Workspace. If the sites are subject to Pantheon's 30-day trial, the trial will also be initiated. Customers will receive an email notification with additional details when their trial starts.
 
 The migration will not affect your site's uptime or other site functionality, but Pantheon will choose the destination workspace and its organization for you.
 
