@@ -27,8 +27,6 @@ Be sure that you have:
 - [Terminus](/terminus) installed on your local computer.
 - A [local clone](/guides/git/git-config#clone-your-site-codebase) of your code repository.
 - A recent [backup](/guides/backups) of Live.
-- [Pantheon modules](/supported-drupal#module-compatibility) that support Drupal 12.
-- PHP 8.5 or later on your local computer, because you run `composer update` locally in [Move to Drupal 12](#move-to-drupal-12).
 
 On Pantheon, Drupal 12 runs on PHP 8.5 and [MySQL 8.4](/guides/mariadb-mysql/mysql-84). If your site runs an older PHP version or MariaDB, follow this guide to upgrade both.
 
@@ -119,7 +117,7 @@ These steps run on Drupal 11, so they use the `drush` forms such as `updb -y`. F
    - **Contributed replacement:** Add the contributed project with Composer, and keep the module or theme enabled. Uninstalling deletes its data and configuration. Review each replacement, because the security team doesn't cover all of them.
    - **Search:** Use [Search API](https://www.drupal.org/project/search_api) with Pantheon Search. See [Apache Solr for Drupal](/guides/solr-drupal/solr-drupal).
    - **Claro:** If it's your administration theme, switch to Default Admin or add the contributed Claro theme.
-   - **Migrate Drupal and Migrate Drupal UI:** Uninstall them. They have no contributed replacement. If you're still migrating from Drupal 7, finish the migration first.
+   - **Migrate Drupal and Migrate Drupal UI:** Uninstall them. They have no contributed replacement.
    - **Navigation Top Bar:** Uninstall it if you still have it. This applies only if you update from a version earlier than Drupal 11.5.
 
 1. Uninstall the removed modules and themes that your site doesn't use, and any incompatible contributed ones. Use the Drupal UI (**Extend** > **Uninstall**, and themes under **Appearance**) or Terminus:
@@ -129,15 +127,15 @@ These steps run on Drupal 11, so they use the `drush` forms such as `updb -y`. F
    terminus drush <site>.<multidev> -- thun <theme> -y
    ```
 
-   Drush also uninstalls the modules that depend on the one you name. To see what it would uninstall first, run the module command with `--simulate` and without `-y`.
-
    <Alert title="Warning" type="danger">
 
    Uninstall a module before you remove its code. Removing the code first causes errors. Leave the code in place for now. You remove it in [Move to Drupal 12](#move-to-drupal-12), after the uninstall reaches every environment.
 
    </Alert>
 
-1. Update contrib modules and themes to releases that support Drupal 12 (`core_version_requirement` allows `^12`), and test them.
+1. Update contrib modules and themes to their latest Drupal 11 releases, then check that each one has a release that is compatible with Drupal 12. For [Pantheon's modules](/supported-drupal#module-compatibility), see the versions that support Drupal 12.
+
+   If a module has no compatible release, check whether its maintainers have a patch or an issue for Drupal 12 support, and apply it with [`cweagans/composer-patches`](https://github.com/cweagans/composer-patches). If the build fails because the plugin is not in `allow-plugins`, see [Integrated Composer troubleshooting](/guides/integrated-composer/ic-troubleshooting). For more details, see [Integrated Composer support](/guides/integrated-composer/ic-support).
 
 1. Scan your custom code for Drupal 12 compatibility with Upgrade Status and [Drupal Rector](https://www.drupal.org/project/rector), and fix the deprecations by hand where needed.
 
@@ -164,7 +162,7 @@ These steps run on Drupal 11, so they use the `drush` forms such as `updb -y`. F
 
    </Alert>
 
-1. Deploy the Drupal 11 changes, including the database change, to Dev, Test, and Live by following [Test and deploy](#test-and-deploy). An uninstall is a configuration change, so it has to reach every environment, with the module code still in place, before you move to Drupal 12.
+1. Deploy the Drupal 11 changes, including the database change, to Dev, Test, and Live by following [Test and deploy](#test-and-deploy). An uninstall is a [configuration change](/drupal-configuration-management), so it has to reach every environment, with the module code still in place, before you move to Drupal 12.
 
 ### Move to Drupal 12
 
