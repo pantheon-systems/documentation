@@ -27,3 +27,5 @@ In the first half of 2027, Pantheon will automatically migrate sites still in My
 The migration will not affect your site's uptime or other site functionality, but Pantheon will choose the destination workspace and its organization for you.
 
 ![banner explaining 2 sites have not been moved to a workspace](../images/release-notes/migrate-personal-sites.png)
+
+**Editor's note:** Dates and trial details updated 12/15/2026.
