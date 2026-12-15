@@ -1,7 +1,7 @@
 ---
 title: "Advanced Edge on Cloudflare is now generally available"
 published_date: "2026-12-15"
-published_at: ""
+published_at: "2026-12-15T16:02:12Z"
 categories: [new-feature, infrastructure, action-required]
 description: "Advanced Edge on Cloudflare is now generally available, adding Custom Error Pages, Header Modification, Edge Redirects, Domain Masking, Device Detection, and Edge Log Streaming. AGCDN customers must complete their migration by March 31, 2027."
 ---
