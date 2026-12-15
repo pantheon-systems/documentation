@@ -162,7 +162,15 @@ These steps run on Drupal 11, so they use the `drush` forms such as `updb -y`. F
 
    </Alert>
 
-1. Deploy the Drupal 11 changes, including the database change, to Dev, Test, and Live by following [Test and deploy](#test-and-deploy). An uninstall is a [configuration change](/drupal-configuration-management), so it has to reach every environment, with the module code still in place, before you move to Drupal 12.
+1. Deploy the Drupal 11 changes, including the database change, to Dev, Test, and Live by following [Test and deploy](#test-and-deploy). Keep the module code in place. Each uninstall has to reach every environment before you move to Drupal 12, and how it gets there depends on whether the site uses configuration management:
+
+   - **The site uses [configuration management](/drupal-configuration-management):** An uninstall is a configuration change. Export the configuration from the Multidev with `config:export`, and commit the files, so the configuration import in [Test and deploy](#test-and-deploy) applies the uninstall in each environment.
+   - **The site doesn't use configuration management:** Nothing in the code carries an uninstall, because it is stored in each environment's database. After you deploy, run the same uninstall commands in Dev, Test, and Live, and replace `<env>` with each one:
+
+     ```bash{promptUser: user}
+     terminus drush <site>.<env> -- pmu <module> -y
+     terminus drush <site>.<env> -- thun <theme> -y
+     ```
 
 ### Move to Drupal 12
 
@@ -186,12 +194,12 @@ These steps run on Drupal 11, so they use the `drush` forms such as `updb -y`. F
 
    Commit and push the change to the Multidev, and wait for the build to finish. The `database` setting is unchanged, so no migration runs. Confirm that the site runs on the PHP version you set in the status report (**Reports** > **Status report**, or `/admin/reports/status`).
 
-1. Set the new constraints in `composer.json`, without updating yet. Keep the `^` in every constraint:
+1. Set the new constraints in `composer.json`, without updating yet. Keep the `^` in every constraint, except for the `drush/drush` and `chi-teck/drupal-code-generator` pins:
 
    - `drupal/core-recommended` and `drupal/core-composer-scaffold`: `^12`
    - `drupal/core-dev`, in `require-dev`: `^12`
    - `pantheon-systems/drupal-integrations`: `^12`
-   - `drush/drush`: `15.0.0-rc1`. Drush 15 has no stable release yet.
+   - `drush/drush`: `15.0.0-rc1`, with no `^`. The latest release is a release candidate, and Composer's default stability setting doesn't allow a `^` range to select one. Update the pin when a stable Drush 15 release is out.
    - `chi-teck/drupal-code-generator`: `4.x-dev`. Drush 15 depends on it, and its stable releases don't support Symfony 8.
    - `composer/installers`: `^2.3`
 
