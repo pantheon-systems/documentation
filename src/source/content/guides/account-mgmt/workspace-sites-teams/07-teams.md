@@ -36,41 +36,41 @@ These tables detail the actions each role can execute on each Dashboard.
 
 | Permissions                                             | Administrator                       | Team Member                         | Developer                          | Contributor <Popover title="Contributor" content="Enterprise and EDU+ workspaces only" /> |
 |:------------------------------------------------------- |:----------------------------------- |:----------------------------------- |:-----------------------------------|:-----------------------------------|
-| Create sites within an org                              | <span  style="color:green">✔</span> | <span  style="color:green">✔</span> | <span  style="color:green">✔</span>| <span  style="color:green">✔</span>|
-| Work in Dev environments                                | <span  style="color:green">✔</span> | <span  style="color:green">✔</span> | <span  style="color:green">✔</span>| <span  style="color:green">✔</span>|
-| Access to Multidev environments                         | <span  style="color:green">✔</span> | <span  style="color:green">✔</span> | <span  style="color:green">✔</span>| <span  style="color:green">✔</span>|
-| Create or delete Multidev environments                         | <span  style="color:green">✔</span> | <span  style="color:green">✔</span> | <span  style="color:green">✔</span>| <span  style="color:green">✔</span>|
-| Create or view support tickets                                    | <span  style="color:green">✔</span> | <span  style="color:green">✔</span>  | <span  style="color:green">✔</span> | <span  style="color:red">❌</span> |
-| Access and manage [Autopilot](/guides/autopilot)        | <span  style="color:green">✔</span> | <span  style="color:green">✔</span> | <span  style="color:green">✔</span>| <span  style="color:red">❌</span> |
-| Access the [workspace](/guides/account-mgmt/workspace-sites-teams/workspaces)| <span  style="color:green">✔</span> | <span  style="color:green">✔</span> | <span  style="color:green">✔</span>| ⚠️ <Popover title="Limited Access" content="The Contributor role has limited access to the Workspace. See <a href='#what-exactly-does-a-contributor-see-when-accessing-the-workspace'>related FAQ below</a> to learn more." />|
-| Change site upstream <Popover title="Permissions Note" content="The site and the upstream must both belong to the same workspace." /> | <span  style="color:green">✔</span> | <span  style="color:green">✔</span> | <span  style="color:green">✔</span> | <span  style="color:red">❌</span> |
-| Deploy to Test and Live                                 | <span  style="color:green">✔</span> | <span  style="color:green">✔</span> | <span  style="color:red">❌</span> | <span  style="color:red">❌</span> |
-| Invite new team members                                 | <span  style="color:green">✔</span> | <span  style="color:green">✔</span> | <span  style="color:red">❌</span> | <span  style="color:red">❌</span> |
-| Manage user roles                                       | <span  style="color:green">✔</span> | <span  style="color:red">❌</span>  | <span  style="color:red">❌</span> | <span  style="color:red">❌</span> |
-| Delete sites or remove users from an org                | <span  style="color:green">✔</span> | <span  style="color:red">❌</span>  | <span  style="color:red">❌</span> | <span  style="color:red">❌</span> |
-| Manage a site's plan                                    | <span  style="color:green">✔</span> | <span  style="color:red">❌</span>  | <span  style="color:red">❌</span> | <span  style="color:red">❌</span> |
-| Create or manage upstreams                          | <span  style="color:green">✔</span> | <span  style="color:red">❌</span>  | <span  style="color:red">❌</span> | <span  style="color:red">❌</span> |
+| Create sites within an org                              | <Check/> | <Check/> | <Check/>| <Check/>|
+| Work in Dev environments                                | <Check/> | <Check/> | <Check/>| <Check/>|
+| Access to Multidev environments                         | <Check/> | <Check/> | <Check/>| <Check/>|
+| Create or delete Multidev environments                         | <Check/> | <Check/> | <Check/>| <Check/>|
+| Create or view support tickets                                    | <Check/> | <Check/>  | <Check/> | <Xmark/> |
+| Access and manage [Autopilot](/guides/autopilot)        | <Check/> | <Check/> | <Check/>| <Xmark/> |
+| Access the [workspace](/guides/account-mgmt/workspace-sites-teams/workspaces)| <Check/> | <Check/> | <Check/>| <Warning/> <Popover title="Limited Access" content="The Contributor role has limited access to the Workspace. See <a href='#what-exactly-does-a-contributor-see-when-accessing-the-workspace'>related FAQ below</a> to learn more." />|
+| Change site upstream <Popover title="Permissions Note" content="The site and the upstream must both belong to the same workspace." /> | <Check/> | <Check/> | <Check/> | <Xmark/> |
+| Deploy to Test and Live                                 | <Check/> | <Check/> | <Xmark/> | <Xmark/> |
+| Invite new team members                                 | <Check/> | <Check/> | <Xmark/> | <Xmark/> |
+| Manage user roles                                       | <Check/> | <Xmark/>  | <Xmark/> | <Xmark/> |
+| Delete sites or remove users from an org                | <Check/> | <Xmark/>  | <Xmark/> | <Xmark/> |
+| Manage a site's plan                                    | <Check/> | <Xmark/>  | <Xmark/> | <Xmark/> |
+| Create or manage upstreams                          | <Check/> | <Xmark/>  | <Xmark/> | <Xmark/> |
 
 ### Site Level Permissions
 
 | Permissions | Org Admin / Owner <Popover title="Owner" content="Partner workspaces only" /> | Site Administrator | Team Member | Developer <Popover content="Enterprise workspace only" /> |
 |:----------- |:----------------- |:----------------- |:----------- |:--------- |
-| Access the site Dashboard | <span style="color:green">✔</span> | <span style="color:green">✔</span> | <span style="color:green">✔</span> | <span style="color:green">✔</span> |
-| Work in Dev environments | <span style="color:green">✔</span> | <span style="color:green">✔</span> | <span style="color:green">✔</span> | <span style="color:green">✔</span> |
-| Change site upstream | <span style="color:green">✔</span> | <span style="color:green">✔</span> | <span style="color:green">✔</span> | <span style="color:green">✔</span> |
-| Deploy from upstreams <Popover title="Upstream availability" content="Applies only when a workspace has upstreams enabled, and has already created one." /> | <span style="color:green">✔</span> | <span style="color:green">✔</span> | <span style="color:green">✔</span> | <span style="color:green">✔</span> |
-| Add/Manage Custom Domains | <span style="color:green">✔</span> | <span style="color:green">✔</span> | <span style="color:green">✔</span> | <span style="color:red">❌</span> |
-| Deploy to Test and Live | <span style="color:green">✔</span> | <span style="color:green">✔</span> | <span style="color:green">✔</span> | <span style="color:red">❌</span> |
-| Upload files to Test and Live | <span style="color:green">✔</span> | <span style="color:green">✔</span> | <span style="color:green">✔</span> | <span style="color:red">❌</span> |
-| Access SFTP download logs on Test and Live | <span style="color:green">✔</span> | <span style="color:green">✔</span> | <span style="color:green">✔</span> | <span style="color:red">❌</span> |
-| Clear cache on Test and Live | <span style="color:green">✔</span> | <span style="color:green">✔</span> | <span style="color:green">✔</span> | <span style="color:red">❌</span> |
-| Enable Pantheon Search | <span style="color:green">✔</span> | <span style="color:green">✔</span> | <span style="color:green">✔</span> | <span style="color:red">❌</span> |
-| Invite, remove, and change roles for Team Members and Developers | <span style="color:green">✔</span> | <span style="color:green">✔</span> | <span style="color:red">❌</span> | <span style="color:red">❌</span> |
-| Add or remove a [Supporting Workspace](#add-a-supporting-workspace-to-site) | <span style="color:green">✔</span> | <span style="color:green">✔</span> | <span style="color:red">❌</span> | <span style="color:red">❌</span> |
-| Assign or remove the Site Administrator role | <span style="color:green">✔</span> | <span style="color:red">❌</span> | <span style="color:red">❌</span> | <span style="color:red">❌</span> |
-| Manage a site's plan | <span style="color:green">✔</span> Org admin or Owner <Popover title="Owner" content="When a workspace is the owner of a site, users in charge cannot change the site plan." /> | <span style="color:red">❌</span> | <span style="color:red">❌</span> | <span style="color:red">❌</span> |
-| Transfer site ownership | <span style="color:green">✔</span> | <span style="color:red">❌</span> | <span style="color:red">❌</span> | <span style="color:red">❌</span> |
-| Delete the site | <span style="color:green">✔</span> | <span style="color:red">❌</span> | <span style="color:red">❌</span> | <span style="color:red">❌</span> |
+| Access the site Dashboard | <Check/> | <Check/> | <Check/> | <Check/> |
+| Work in Dev environments | <Check/> | <Check/> | <Check/> | <Check/> |
+| Change site upstream | <Check/> | <Check/> | <Check/> | <Check/> |
+| Deploy from upstreams <Popover title="Upstream availability" content="Applies only when a workspace has upstreams enabled, and has already created one." /> | <Check/> | <Check/> | <Check/> | <Check/> |
+| Add/Manage Custom Domains | <Check/> | <Check/> | <Check/> | <Xmark/> |
+| Deploy to Test and Live | <Check/> | <Check/> | <Check/> | <Xmark/> |
+| Upload files to Test and Live | <Check/> | <Check/> | <Check/> | <Xmark/> |
+| Access SFTP download logs on Test and Live | <Check/> | <Check/> | <Check/> | <Xmark/> |
+| Clear cache on Test and Live | <Check/> | <Check/> | <Check/> | <Xmark/> |
+| Enable Pantheon Search | <Check/> | <Check/> | <Check/> | <Xmark/> |
+| Invite, remove, and change roles for Team Members and Developers | <Check/> | <Check/> | <Xmark/> | <Xmark/> |
+| Add or remove a [Supporting Workspace](#add-a-supporting-workspace-to-site) | <Check/> | <Check/> | <Xmark/> | <Xmark/> |
+| Assign or remove the Site Administrator role | <Check/> | <Xmark/> | <Xmark/> | <Xmark/> |
+| Manage a site's plan | <Check/> Org admin or Owner <Popover title="Owner" content="When a workspace is the owner of a site, users in charge cannot change the site plan." /> | <Xmark/> | <Xmark/> | <Xmark/> |
+| Transfer site ownership | <Check/> | <Xmark/> | <Xmark/> | <Xmark/> |
+| Delete the site | <Check/> | <Xmark/> | <Xmark/> | <Xmark/> |
 
 #### User in Charge vs Site Owner
 <p><dfn id="site-owner">Site Owner</dfn> is a site level role tied to billing and ownership. <ul><li>For self-serve customers, the site owner is set to an individual user account. The site owner role grants permissions for billing, managing the site plan, updating payment methods, and transferring site ownership. See also <a href="/guides/account-mgmt/billing">Billing for Self-Serve Accounts</a></li><li> For Enterprise and EDU customers, the site owner is set to the Workspace responsible for billing. Users with the Administrator role within this Workspace will have billing permissions. See also <a href="/guides/enterprise-billing-center">Enterprise Billing Center</a></li></ul></p>
@@ -315,17 +315,17 @@ Contributors have limited access to Workspaces:
 
 | Workspace Context             | Contributor Permission     |
 |:----------------------------- |:-------------------------- |
-| Home                          |⚠️ Limited access: Total number of sites and team members are not shown.|
-| Sites > Site list             |⚠️ Limited access: Only sites they create and sites they have been added to will be shown.|
-| Sites > Create new site       |<span style="color:green">✔</span>|
-| Sites > Migrate existing site |<span style="color:green">✔</span>|
-| Team                          |<span style="color:red">❌</span>|
-| Autopilot                     |<span style="color:red">❌</span>|
-| Edge                          |<span style="color:red">❌</span>|
-| Support                       |⚠️ Limited access: They can start a Live chat, but they cannot open tickets or see Workspace ticket history|
-| Upstreams                     |<span style="color:red">❌</span>|
-| Settings > Billing            |<span style="color:red">❌</span>|
-| Settings > Profile            |<span style="color:red">❌</span>|
+| Home                          |<Warning/> Limited access: Total number of sites and team members are not shown.|
+| Sites > Site list             |<Warning/> Limited access: Only sites they create and sites they have been added to will be shown.|
+| Sites > Create new site       |<Check/>|
+| Sites > Migrate existing site |<Check/>|
+| Team                          |<Xmark/>|
+| Autopilot                     |<Xmark/>|
+| Edge                          |<Xmark/>|
+| Support                       |<Warning/> Limited access: They can start a Live chat, but they cannot open tickets or see Workspace ticket history|
+| Upstreams                     |<Xmark/>|
+| Settings > Billing            |<Xmark/>|
+| Settings > Profile            |<Xmark/>|
 
 ### Which environments can a user with the Developer role deploy to?
 

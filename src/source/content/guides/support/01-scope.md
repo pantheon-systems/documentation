@@ -26,10 +26,10 @@ Pantheon offers a range of support options for mission-critical sites, such as 2
 | Account Tier                                           | Silver                            | Gold                              | Platinum               | Diamond            |
 |-----------------------------------------------------------|-----------------------------------|-----------------------------------|------------------------|--------------------|
 | **Scope**                                                 | Platform <Popover title="Scope of Support" content="<ul><li>Dashboard</li><li>Dev/Test/Live Workflow</li><li>Git/SFTP Mode</li><li>Self-service documentation</li></ul>" /> | Technical <Popover title="Scope of Support" content="<ul><li>Autopilot</li><li>Drupal & WordPress</li><li>Identifying problematic modules and plugins</li><li>Identifying application or site issues</li><li>DNS</li><li>Multidev</li><li>Basic CDN</li><li>Basic Terminus</li><li>Basic Localdev</li><li>Basic upstreams</li></ul>" /> | Performance <Popover title="Scope of Support" content="<ul><li>New Relic</li><li>Caching</li><li>Cloud Integrations</li><li>Upstreams</li><li>Advanced Workflows</li><li>Advanced CDN</li><li>Advanced Terminus" /> | Diamond Support <Popover title="Scope of Support" content="Bespoke site debugging" /> |
-| **Live chat**                       | ❌ | 24x7                              | 24x7: Priority         | 24x7: Top Priority |
-| [**General support ticket**](/guides/support/contact-support/#general-support-ticket)                            | ❌ | 24x5: 8 Hours                     | 24x7: 2 Hours          | 24x7: 1 Hour       |
-| **Emergency ticket**                | ❌ | ❌ | 24x7: 1 Hour           | 24x7: 15 Minutes   |
-| [**Professional Services**](/guides/professional-services) | ❌ | Available for Purchase            | Available for Purchase | Available for Purchase    |
+| **Live chat**                       | <Xmark/> | 24x7                              | 24x7: Priority         | 24x7: Top Priority |
+| [**General support ticket**](/guides/support/contact-support/#general-support-ticket)                            | <Xmark/> | 24x5: 8 Hours                     | 24x7: 2 Hours          | 24x7: 1 Hour       |
+| **Emergency ticket**                | <Xmark/> | <Xmark/> | 24x7: 1 Hour           | 24x7: 15 Minutes   |
+| [**Professional Services**](/guides/professional-services) | <Xmark/> | Available for Purchase            | Available for Purchase | Available for Purchase    |
 
 Pantheon's [Sales](https://pantheon.io/contact-sales?docs) and Billing teams are generally available on business days, Monday through Friday, 9AM to 5PM PST.
 

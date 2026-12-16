@@ -369,7 +369,7 @@ You must track Pantheon's corresponding upstream repository within your upstream
 
 An upstream from a GitLab repository must be set up for you by Pantheon Support.
 
-1. Navigate to the repository, click <Icon icon="gear" /> **Settings**, and then select **Repository**.
+1. Navigate to the repository, click <Icon icon="settings" /> **Settings**, and then select **Repository**.
 
 1. Click **Expand** next to **Deploy Tokens** and fill out the fields:
 

@@ -52,11 +52,11 @@ After this period, the version will reach End Of Life (**EOL**), and will no lon
 
 | PHP Version |            Terminus 4.x            |
 | ----------- |:----------------------------------:|
-| 8.5 | <span style="color:green">✔</span> |
-| 8.4 | <span style="color:green">✔</span> |
-| 8.3 | <span style="color:green">✔</span> |
-| 8.2 | <span style="color:green">✔</span> |
-| 8.1 or earlier |                 ❌                  |
+| 8.5 | <Check/> |
+| 8.4 | <Check/> |
+| 8.3 | <Check/> |
+| 8.2 | <Check/> |
+| 8.1 or earlier |                 <Xmark/>                  |
 
 ## Frequently asked questions
 

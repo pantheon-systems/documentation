@@ -1,26 +1,14 @@
-import { Poppins, Aleo, Source_Code_Pro } from "next/font/google";
 import Script from "next/script";
 import * as React from "react";
 import { Suspense } from "react";
 
 import "@/styles/globals.css";
 import { PropsWithChildren } from "react";
+import { GlobalWrapper } from "@/components/ui/pds-re-export";
+import { NAV_MOBILE_MAX_WIDTH } from "@/constants";
 import { AnalyticsGTM } from "./analytics-gtm";
+import { fontVariables } from "./fonts";
 import SegmentAnalytics from "./analytics-segment";
-
-const poppins = Poppins({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
-
-const aleo = Aleo({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-});
-const sourceCodePro = Source_Code_Pro({
-  subsets: ["latin"],
-  weight: ["600"],
-});
 
 function MyApp({ children }: PropsWithChildren) {
   const enableAnalytics = process.env.NODE_ENV !== "development";
@@ -29,7 +17,7 @@ function MyApp({ children }: PropsWithChildren) {
     enableAnalytics && process.env.NEXT_PUBLIC_GTM_ID;
 
   return (
-    <html lang="en">
+    <html lang="en" className={fontVariables} suppressHydrationWarning>
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1" />
 
@@ -59,11 +47,14 @@ function MyApp({ children }: PropsWithChildren) {
         <AnalyticsGTM />
       )}
 
-      <body
-        className={`${poppins.className} ${aleo.className} ${sourceCodePro.className}`}
-      >
-        {children}
-
+      <body>
+        <GlobalWrapper
+          enableThemeSwitching
+          navMobileMaxWidth={NAV_MOBILE_MAX_WIDTH}
+          themeProps={{ defaultTheme: "light" }}
+        >
+          {children}
+        </GlobalWrapper>
       </body>
       <Suspense>
         <SegmentAnalytics />

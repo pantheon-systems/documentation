@@ -29,7 +29,7 @@ If you have already attempted to troubleshoot an error, or if you want to confir
 
 1. Click **Sites**, click **Actions**, and then click **Manage Autopilot Settings**.
 
-1. Navigate to the **Autopilot Configuration** screen and click <Icon icon="rotate" /> **Refresh Updates** to force Autopilot to check for new components (like plugins, modules, or themes).
+1. Navigate to the **Autopilot Configuration** screen and click <Icon icon="refresh" /> **Refresh Updates** to force Autopilot to check for new components (like plugins, modules, or themes).
 
 1. Click **Status** in Autopilot's side bar and then click **Queue Updates** under <Icon icon="wrench" /> **Available Updates** to run Autopilot manually.
 

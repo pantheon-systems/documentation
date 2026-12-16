@@ -1,7 +1,7 @@
 ---
 title: Next.js Standalone Output on Pantheon
 description: How Pantheon starts Next.js applications built with standalone output, and how to fix applications that depend on behavior standalone mode skips.
-reviewed: "2026-11-10"
+reviewed: "2026-12-01"
 contenttype: [doc]
 innav: [true]
 audience: [development]
@@ -12,7 +12,7 @@ permalink: docs/nextjs/standalone-output
 
 When a Next.js build produces [standalone output](https://nextjs.org/docs/app/api-reference/config/next-config-js/output), Pantheon starts your application with the standalone server (`node .next/standalone/server.js`) instead of `npm run start`. Your build is unchanged. Only the command that starts the container is different.
 
-Standalone output is created when `next.config` sets `output: 'standalone'`. Applications without standalone output continue to start with `npm run start`.
+Standalone output is created when `next.config` sets `output: 'standalone'`, or when the [Pantheon Next.js adapter](/nextjs/nextjs-adapter) is On for the environment. Applications without standalone output continue to start with `npm run start`.
 
 ## How Pantheon starts your application
 
@@ -95,7 +95,12 @@ Starting the server from a different directory exposes code that depends on `pro
 
 ## Opt out of standalone mode
 
-If your application can't run in standalone mode yet, remove `output: 'standalone'` from `next.config`. Without standalone output, Pantheon starts your application with `npm run start`.
+If your application can't run in standalone mode yet:
+
+1. Remove `output: 'standalone'` from `next.config`.
+2. Turn the [Pantheon Next.js adapter](/nextjs/nextjs-adapter#turn-the-adapter-on-or-off) Off for the environment. The adapter always builds standalone output.
+
+Without standalone output, Pantheon starts your application with `npm run start`.
 
 ## More resources
 
