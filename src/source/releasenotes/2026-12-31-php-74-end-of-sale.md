@@ -13,7 +13,7 @@ Existing sites running PHP 7.4 are not affected. Pantheon will continue to apply
 
 ## What to expect going forward
 
-We expect to transition PHP 7.4 to End of Support in the future. When this happens, PHP 7.4 will no longer be supported upstream, and Pantheon will no longer receive ongoing updates from our contracted vendors. Customers will assume additional security risk by staying on this version. Pantheon commits to providing at least 90 days advance notice before transitioning a version of PHP to End of Support.
+We expect to transition PHP 7.4 to End of Support in the future. When this happens, customers will assume additional security risk by staying on this version. Pantheon commits to providing at least 90 days advance notice before transitioning a version of PHP to End of Support.
 
 ## Action required
 
