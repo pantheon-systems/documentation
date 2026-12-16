@@ -192,6 +192,7 @@ const webInfrastructure = () => {
         simpleLink("/nextjs/architecture", "Architecture and Git Workflow", [
           simpleLink("/nextjs/architecture", "Architecture"),
           simpleLink("/nextjs/standalone-output", "Standalone Output"),
+          simpleLink("/nextjs/nextjs-adapter", "Next.js Adapter"),
           simpleLink("/nextjs/multidev", "Multidev environments"),
           simpleLink("/nextjs/test-and-live-env", "Test and Live Environments"),
           simpleLink("/nextjs/cli-tools", "CLI Tools"),

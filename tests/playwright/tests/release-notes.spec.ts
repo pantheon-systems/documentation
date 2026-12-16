@@ -70,7 +70,7 @@ test('Clicking filters produces an OR filter', async ({ page }) => {
   await page.goto('/release-notes/1');
 
 // Click the input with the name "policy"
-  await page.getByRole('button', { name: 'Filter by category' }).first().click();
+  await page.getByRole('button', { name: 'Filter release notes' }).first().click();
   await page.waitForTimeout(500);
 
   await page.check('#Policy');
@@ -87,10 +87,10 @@ test('Clicking filters produces an OR filter', async ({ page }) => {
   const expectedModulesHeadline = "Pantheon Plugins and Modules Now PHP 8.4 Compatible";
   // Todo, why is that sleep needed?
   await page.waitForTimeout(2000);
-  await page.getByRole('button', { name: 'Filter by category' }).first().click();
+  await page.getByRole('button', { name: 'Filter release notes' }).first().click();
   // check if filter button is exists. If it exists. click it.
   if (await page.locator('#Modules').count() === 0) {
-    await page.getByRole('button', { name: 'Filter by category' }).first().click();
+    await page.getByRole('button', { name: 'Filter release notes' }).first().click();
   }
 
   // Todo, why is that sleep needed?

@@ -28,7 +28,7 @@ If you are managing a high profile site, using PagerDuty is an excellent way to 
 
   ![New User](../../../images/pagerduty/pg-user-contact.png)
 
-4. Go to the **Notification Rules** tab and setup your notification rules. The default is alerting everything at once. Click the edit (<Icon icon="squarePen" />) buttons to adjust the rules to your preference, for example:
+4. Go to the **Notification Rules** tab and setup your notification rules. The default is alerting everything at once. Click the edit (<Icon icon="pen" />) buttons to adjust the rules to your preference, for example:
 
   ![User contact information](../../../images/pagerduty/pg-user-notifications.png)
 
@@ -75,7 +75,7 @@ When an incident is created, PagerDuty uses an escalation policy to determine wh
 
 1. Login to your PagerDuty account and go to **Configuration** > **Escalation**.
 
-2. Click the **<Icon icon="gear" />** icon next to the existing **Default** policy and select **Edit**.
+2. Click the **<Icon icon="settings" />** icon next to the existing **Default** policy and select **Edit**.
 
 3. Rename the default policy so it's project specific (e.g., `example.com`) and add your new **example.com** schedule:
 

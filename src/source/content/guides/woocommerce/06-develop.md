@@ -32,7 +32,7 @@ It's a good security practice to remove any plugins or themes you aren't using. 
 
     ![Deleted files list in the Pantheon dashboard](../../../images/guides/woocommerce/29-Pantheon-dashboard-deleted-theme-file-changes.png)
 
-4. Now that the changes are committed we can move them over to our **<Icon icon="equalizer" /> Test** environment with the the **<Icon icon="rotate" /> Deploy** menu.
+4. Now that the changes are committed we can move them over to our **<Icon icon="equalizer" /> Test** environment with the the **<Icon icon="refresh" /> Deploy** menu.
 
     ![Pantheon dashboard deployment log with deleted themes](../../../images/guides/woocommerce/30-Pantheon-dashboard-deleted-theme-deployment.jpg)
 

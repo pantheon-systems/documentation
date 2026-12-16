@@ -32,10 +32,10 @@ Pantheon supports two versions of Redis Object Cache, 2.8 and 6.2 (see [Which ve
 
 | Plans         | Object Cache Support <Popover content="Available across all environments, including Multidevs."/> |
 | ------------- | -------------------------------------- |
-| Sandbox       | <span style="color:green">✔</span> |
-| Basic         | ❌                                 |
-| Performance   | <span style="color:green">✔</span> |
-| Elite         | <span style="color:green">✔</span> |
+| Sandbox       | <Check/> |
+| Basic         | <Xmark/>                                 |
+| Performance   | <Check/> |
+| Elite         | <Check/> |
 
 ## WordPress Object Cache Pro
 Object Cache Pro is a highly optimized premium WordPress plugin that integrates with Redis for business class performance. It provides an easy-to-use administration page with analytics to show current benchmarks. Object Cache Pro is specifically optimized for WordPress and popular WordPress plugins, including:

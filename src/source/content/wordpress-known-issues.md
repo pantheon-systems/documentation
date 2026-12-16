@@ -443,7 +443,7 @@ ___
 
 ### Elementor
 
-<ReviewDate date="2022-03-30" />
+<ReviewDate date="2026-12-16" />
 
 **Issue:** [Elementor](https://wordpress.org/plugins/elementor/) uses the current full URI to link to styled assets, which are invalid when the code is pushed from one environment to another.
 
@@ -459,6 +459,10 @@ Note that if you are using a `/` ending slash on a new site’s URL, ensure you 
 **Solution 2:** Use the search and replace feature in Elementor to enter the following:
 
 `/wp-admin/admin.php?page=elementor-tools#tab-replace_url`.
+
+**Issue:** Elementor recommends a WordPress memory limit of 512MB, and 768MB for best performance ([Elementor requirements](https://elementor.com/help/requirements/)). Sandbox and Basic plans have a 256MB [PHP memory limit](/guides/account-mgmt/plans/resources), which meets only Elementor's minimum. On those plans, the Elementor editor can fail to load or return memory errors, especially with other large plugins active.
+
+**Solution:** Upgrade to a Performance Small plan or higher, which has a PHP memory limit of 512MB or more.
 
 ___
 
