@@ -17,7 +17,7 @@ For the dashboard steps, see [Create a new CMS site](https://docs.pantheon.io/gu
 
 - The Drupal security team no longer issues security advisories, patches, or core releases for Drupal 10. See [Drupal 10 is end-of-life (PSA-2026-12-11)](https://www.drupal.org/psa-2026-12-11).
 - Drupal 10 is no longer an option when you create a new site in the dashboard. Choose Drupal 12 or Drupal 11 instead.
-- Pantheon will also remove Drupal 10 from Terminus site creation and from the Drupal upstreams on January 14, 2027.
+- Pantheon will also remove Drupal 10 from Terminus site creation and from the Drupal upstreams on January 13, 2027.
 - Existing Drupal 10 sites keep running, and Pantheon doesn't remove platform support for them. Upgrading is strongly recommended.
 
 ## What you should do
