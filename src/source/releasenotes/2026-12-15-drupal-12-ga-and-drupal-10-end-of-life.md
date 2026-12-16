@@ -5,7 +5,7 @@ published_at: "2026-12-15T17:00:00Z"
 categories: [drupal, new-feature, user-interface]
 description: "Drupal 12 is generally available on Pantheon. Create Drupal 12 sites from the dashboard with PHP 8.5, MySQL 8.4 and Drush 15. Drupal 10 has reached end of life."
 ---
-Drupal 12 is generally available on Pantheon, and Drupal 10 reached end of life on December 11, 2026.
+Drupal 12 is generally available on Pantheon, and Drupal 10 reached end of life on [December 11, 2026](https://www.drupal.org/psa-2026-12-11).
 
 ## What's new
 
