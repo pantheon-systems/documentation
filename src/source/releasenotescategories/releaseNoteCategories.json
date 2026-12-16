@@ -67,12 +67,6 @@
       "description": "Details changes related to the underlying technology and architecture of the Pantheon platform, providing insights into changes that may impact performance and reliability"
     },
     {
-      "slug": "migration",
-      "displayName": "Migration",
-      "color": "slate",
-      "description": "Reserved for updates related to migrations, ensuring users are informed about changes affecting the movement of data and content within the Pantheon platform"
-    },
-    {
       "slug": "new-feature",
       "displayName": "New feature",
       "color": "lime",
