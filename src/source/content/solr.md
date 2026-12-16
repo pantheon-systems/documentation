@@ -34,10 +34,10 @@ All plans except for a Basic plan can use search with Pantheon Search with Solr.
 
 | Plans         | Pantheon Search Support <Popover content="Available across all environments, including Multidevs." /> |
 | ------------- | ---------------------------------- |
-| Sandbox       | <span style="color:green">✔</span> |
-| Basic         | ❌  |
-| Performance   | <span style="color:green">✔</span> |
-| Elite         | <span style="color:green">✔</span> |
+| Sandbox       | <Check/> |
+| Basic         | <Xmark/>  |
+| Performance   | <Check/> |
+| Elite         | <Check/> |
 
 ## Using Solr with WordPress or Drupal
 

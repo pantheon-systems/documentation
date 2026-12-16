@@ -1,0 +1,9 @@
+extends: substitution
+message: "Use '%s' instead of '%s'."
+level: warning
+# Case-sensitive. Swaps that can be correct in context, so they stay at warning.
+# Unambiguous misspellings live in TermsStrict.yml at error.
+ignorecase: false
+swap:
+  multidev environment: Multidev environment
+  terminus: Terminus

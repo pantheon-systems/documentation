@@ -13,17 +13,17 @@ No action is needed by Site Owners or Workspace Administrators.
 
 | Workspace Context             | Contributor Permission     | 
 |:----------------------------- |:-------------------------- |
-| Home                          |⚠️ Limited access: Total number of sites and team members are not shown.|
-| Sites > Site list             |⚠️ Limited access: Only sites they create and sites they have been added to will be shown.|
-| Sites > Create new site       |<span style="color:green">✔</span>|
-| Sites > Migrate existing site |<span style="color:green">✔</span>|
-| Team                          |<span style="color:red">❌</span>|
-| Autopilot                     |<span style="color:red">❌</span>|
-| Edge                          |<span style="color:red">❌</span>|
-| Support                       |⚠️ Limited access: They can start a Live chat, but they cannot open tickets or see Workspace ticket history|
-| Upstreams                     |<span style="color:red">❌</span>|
-| Settings > Billing            |<span style="color:red">❌</span>|
-| Settings > Profile            |<span style="color:red">❌</span>|
+| Home                          |<Warning/> Limited access: Total number of sites and team members are not shown.|
+| Sites > Site list             |<Warning/> Limited access: Only sites they create and sites they have been added to will be shown.|
+| Sites > Create new site       |<Check/>|
+| Sites > Migrate existing site |<Check/>|
+| Team                          |<Xmark/>|
+| Autopilot                     |<Xmark/>|
+| Edge                          |<Xmark/>|
+| Support                       |<Warning/> Limited access: They can start a Live chat, but they cannot open tickets or see Workspace ticket history|
+| Upstreams                     |<Xmark/>|
+| Settings > Billing            |<Xmark/>|
+| Settings > Profile            |<Xmark/>|
 
 Users assigned this role will retain access solely to the sites for which they have been explicitly granted permission. They will not be authorized to modify Workspace configurations, access billing information, create custom upstreams, or perform other administrative functions. If these users are in multiple Workspaces, they will continue to have access to the Workspace Selector to change which Workspace they are currently working in.
 

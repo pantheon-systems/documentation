@@ -6,32 +6,16 @@ require("dotenv").config({
   path: path.resolve(process.cwd(), ".env.development.local"),
 });
 
-function ensureEnvVariable(name) {
-  if (process.env[name] == null) {
-    if (process.env.NODE_ENV === "development") {
-      console.error(
-        `No ${name} found.\nSee the README.md for information on setting this variable locally.`
-      );
-    } else if (process.env.NODE_ENV === "production") {
-      console.warn(
-        `No ${name} environment variable found.\nLink to your PCC Instance or set the ${name} environment variable in the settings tab in the dashboard\nIf your site does not require a backend to build, remove this check from the next.config.js.`
-      );
-    }
-  }
-}
-
-if (process.env.IS_CICD !== "true") {
-  ensureEnvVariable("PCC_SITE_ID");
-  ensureEnvVariable("PCC_TOKEN");
-}
-
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  turbopack: {}, // Allow Turbopack builds (Next.js 16 default)
   output: "standalone",
-  env: {
-    NEXT_PUBLIC_PCC_SITE_ID: process.env.PCC_SITE_ID,
-    NEXT_PUBLIC_PCC_HOST: process.env.PCC_HOST,
+  // Pages read Markdown, YAML, JSON and images from src/source at request time
+  // via process.cwd(). Pantheon runs .next/standalone/server.js, which chdirs to
+  // .next/standalone, so these files must be copied there with the same layout.
+  outputFileTracingIncludes: {
+    "/*": ["./src/source/**/*"],
   },
   images: {
     remotePatterns: [
@@ -43,6 +27,14 @@ const nextConfig = {
     ],
   },
   async headers() {
+    // Long-lived caching is only safe for production builds, where chunk file
+    // names change with every build. In dev the chunk URLs are reused as the
+    // code changes, so this header made browsers serve stale JS and CSS for up
+    // to a year (Next.js warns about this on every `next dev` start).
+    if (process.env.NODE_ENV !== "production") {
+      return [];
+    }
+
     return [
       {
         // Match _next/static files (JS chunks, CSS, etc)

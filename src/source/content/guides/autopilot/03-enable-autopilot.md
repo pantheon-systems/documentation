@@ -218,7 +218,7 @@ Autopilot checks for plugins, modules, and themes that are eligible for exclusio
 
 ![Autopilot Configuration screen - Exclude certain types of updates from Autopilot.](../../../images/autopilot/autopilot-configuration-excluded-updates.png)
 
-1. Click <Icon icon="rotate" />**Refresh Updates** to scan for available updates that can be excluded from Autopilot.
+1. Click <Icon icon="refresh" />**Refresh Updates** to scan for available updates that can be excluded from Autopilot.
 
 1. Select updates that should be excluded and then click **Save**.
 
@@ -286,6 +286,6 @@ Configure email notifications for Autopilot alerts and activity digests in My Da
 
 - [Autopilot FAQs](/guides/autopilot/autopilot-faq)
 
-- [Autopilot for Custom Upstreams Guide](/guides/autopilot-custom-upstream)
+- [Autopilot for Upstreams Guide](/guides/autopilot-upstream)
 
 - [Deactivate Autopilot](/guides/autopilot/autopilot-deactivate)

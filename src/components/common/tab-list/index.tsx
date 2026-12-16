@@ -23,7 +23,13 @@ export const TabList = async ({ children }: { children: any }) => {
     .map((tab: { props: any }) => {
       const tabData = {
         tabLabel: tab.props?.title ?? "Title",
-        panelContent: React.Children.toArray(tab.props.children).filter((e: any) => e !== "\n"),
+        // pds-prose spacing only reaches direct children, so each panel gets
+        // its own prose container.
+        panelContent: (
+          <div className="pds-prose">
+            {React.Children.toArray(tab.props.children).filter((e: any) => e !== "\n")}
+          </div>
+        ),
       };
 
       processedTabs.push(tabData);

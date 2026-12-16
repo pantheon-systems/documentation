@@ -13,6 +13,7 @@ tags: [collaborate, quicksilver, webops, workflow]
 contributors: [scottmassey]
 showtoc: true
 permalink: docs/guides/quicksilver/jira
+reviewed: "2026-09-22"
 ---
 
 This section provides information on how to use Quicksilver to integrate Jira with Pantheon.
@@ -33,7 +34,7 @@ Be sure that you:
   curl -O https://raw.githubusercontent.com/pantheon-systems/terminus-installer/master/builds/installer.phar && php installer.phar install
   ```
 
-- [Generate a Machine Token](https://dashboard.pantheon.io/machine-token/create): [Go to your Personal Settings](/personal-settings), select **Machine Tokens**, and then authenticate Terminus:
+- [Generate a Personal Access Token](/personal-access-tokens#create-a-personal-access-token): [Go to your Personal Settings](/personal-settings), select **Personal Access Tokens**, and then authenticate Terminus:
 
   ```bash{promptUser: user}
   terminus auth:login --machine-token=‹machine-token›
@@ -51,7 +52,7 @@ Create a new machine user in your Atlassian Cloud instance. This user is referre
 
 1. [Sign up for an Atlassian Cloud account](https://www.atlassian.com/software/jira/try) if you do not have one already.
 
-1. Login to your Atlassian Cloud instance, click <Icon icon="gear" /> in the upper panel, and then select **User management**.
+1. Login to your Atlassian Cloud instance, click <Icon icon="settings" /> in the upper panel, and then select **User management**.
 
 1. Enter a name and email address for the machine user, which acts as the intermediary between Jira and the Pantheon Site Dashboard. Then click **Create users**.
 

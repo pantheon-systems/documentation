@@ -1,9 +1,4 @@
-import {
-  Article,
-  ArticleWithoutContent,
-} from "@pantheon-systems/pcc-react-sdk";
 import { clsx, type ClassValue } from "clsx";
-import { Metadata } from "next";
 import { twMerge } from "tailwind-merge";
 
 export function cn(...inputs: ClassValue[]) {
@@ -17,70 +12,6 @@ export function formatDate(input: string | number): string {
     day: "numeric",
     year: "numeric",
   });
-}
-
-export function getSeoMetadata(
-  article: ArticleWithoutContent | null
-): Metadata {
-  if (article == null) {
-    return {
-      openGraph: {
-        type: "website",
-      },
-    };
-  }
-
-  const tags: string[] =
-    article.tags && article.tags.length > 0 ? article.tags : [];
-  const imageProperties = [
-    article.metadata?.image,
-    article.metadata?.["image"],
-    // Extend as needed
-  ]
-    .filter((url): url is string => typeof url === "string")
-    .map((url) => ({ url }));
-  const description = article.metadata?.description
-    ? String(article.metadata?.description)
-    : "Article hosted using Pantheon Content Cloud";
-
-  const authors: Metadata["authors"] = [];
-
-  // Collecting data from metadata fields
-  Object.entries(article.metadata || {}).forEach(([k, v]) => {
-    const key = k.toLowerCase().trim();
-
-    switch (key) {
-      case "author": {
-        if (typeof v === "string") {
-          authors.push({ name: v });
-        }
-        break;
-      }
-      case "complex-author": {
-        if (typeof v === "string") {
-          const authorName = undefined;
-
-          if (authorName) {
-            authors.push({ name: v });
-          }
-        }
-        break;
-      }
-    }
-  });
-
-  return {
-    title: article.title,
-    description,
-    keywords: tags,
-    authors,
-    openGraph: {
-      type: "website",
-      title: article.title || undefined,
-      images: imageProperties,
-      description,
-    },
-  };
 }
 
 export const isExternalLink = (url: string) => {
@@ -134,3 +65,20 @@ export const isExternalLink = (url: string) => {
     return false;
   }
 };
+
+/**
+ * Returns a slug that is safe to use in an internal href, or "" if it isn't.
+ * Content-derived slugs (from filenames) are treated as untrusted: a leading
+ * slash is dropped, absolute and protocol-relative URLs are rejected, and only
+ * alphanumerics, dashes, underscores and slashes are allowed.
+ */
+export function sanitizeSlug(slug: string): string {
+  const sanitized = slug.replace(/^\/+/, "");
+  if (/^(\w+:)?\/\//.test(sanitized)) {
+    return "";
+  }
+  if (!/^[a-zA-Z0-9/_-]+$/.test(sanitized)) {
+    return "";
+  }
+  return sanitized;
+}

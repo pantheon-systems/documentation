@@ -60,11 +60,18 @@ const filterMdxFiles = (
   });
 };
 
+// The neighbouring pages of a guide or release note: the slug to link to and
+// the title to show in the pager.
+export type AdjacentPage = { fields: { slug: string }; title?: string };
+type AdjacentGuide = AdjacentPage & {
+  fields: { slug: string; guide_directory: string };
+};
+
 // Type definitions for different page data structures
 export interface GuideData {
   guide: ProcessedFile;
-  prev: { fields: { slug: string; guide_directory: string } } | null;
-  next: { fields: { slug: string; guide_directory: string } } | null;
+  prev: AdjacentGuide | null;
+  next: AdjacentGuide | null;
 }
 
 export interface DocData {
@@ -76,9 +83,9 @@ export interface TerminusCommandData extends CommandType {
 }
 
 export interface ReleaseNoteData {
-  prev: { fields: { slug: string } } | null;
+  prev: AdjacentPage | null;
   node: ProcessedFile;
-  next: { fields: { slug: string } } | null;
+  next: AdjacentPage | null;
 }
 
 export interface ReleaseNoteListingData {
@@ -92,6 +99,17 @@ export interface ReleaseNoteListingData {
     };
   }[];
   totalPages: number;
+  totalItems: number;
+  itemsPerPage: number;
+}
+
+export interface VulnerabilityData {
+  node: ProcessedFile;
+}
+
+export interface VulnerabilityListingData {
+  vulnerabilities: ProcessedFile[];
+  intro: ProcessedFile;
 }
 
 export interface IframeEmbedData {
@@ -126,6 +144,14 @@ export type PageDataWithoutComponent =
   | (BasePageDataWithoutComponent & {
       type: "release-note-listing";
       data: ReleaseNoteListingData;
+    })
+  | (BasePageDataWithoutComponent & {
+      type: "vulnerability";
+      data: VulnerabilityData;
+    })
+  | (BasePageDataWithoutComponent & {
+      type: "vulnerability-listing";
+      data: VulnerabilityListingData;
     })
   | (BasePageDataWithoutComponent & {
       type: "iframe-embed";
@@ -221,6 +247,7 @@ export const processGuidePages = async (
                       slug: guides[index - 1].fields.slug,
                       guide_directory: guides[index - 1].fields.guide_directory,
                     },
+                    title: guides[index - 1].frontmatter.title ?? "",
                   }
               : null,
           next:
@@ -233,6 +260,7 @@ export const processGuidePages = async (
                       slug: guides[index + 1].fields.slug,
                       guide_directory: guides[index + 1].fields.guide_directory,
                     },
+                    title: guides[index + 1].frontmatter.title ?? "",
                   }
               : null,
           guide,
@@ -241,8 +269,8 @@ export const processGuidePages = async (
     },
     [] as {
       guide: ProcessedFile;
-      prev: { fields: { slug: string; guide_directory: string } } | null;
-      next: { fields: { slug: string; guide_directory: string } } | null;
+      prev: AdjacentGuide | null;
+      next: AdjacentGuide | null;
     }[]
   );
 
@@ -355,6 +383,7 @@ export const processReleaseNotePages = async (
                   fields: {
                     slug: releaseNotes[acc.length - 1].fields.slug,
                   },
+                  title: releaseNotes[acc.length - 1].frontmatter.title ?? "",
                 }
               : null,
           node: releaseNote,
@@ -364,15 +393,16 @@ export const processReleaseNotePages = async (
                   fields: {
                     slug: releaseNotes[acc.length + 1].fields.slug,
                   },
+                  title: releaseNotes[acc.length + 1].frontmatter.title ?? "",
                 }
               : null,
         },
       ];
     },
     [] as {
-      prev: { fields: { slug: string } } | null;
+      prev: AdjacentPage | null;
       node: ProcessedFile;
-      next: { fields: { slug: string } } | null;
+      next: AdjacentPage | null;
     }[]
   );
 
@@ -448,6 +478,8 @@ export const processReleaseNotePages = async (
         releaseNotes,
         categories,
         totalPages: releaseNotesNumPages,
+        totalItems: filteredReleaseNotes.length,
+        itemsPerPage: releaseNotesPostsPerPage,
         pageNumber: i + 1,
       },
       rawFileData: JSON.stringify(releaseNotes),
@@ -458,6 +490,66 @@ export const processReleaseNotePages = async (
     if (targetUri && path === targetUri) {
       return pages;
     }
+  }
+
+  return pages;
+};
+
+export const getAllVulnerabilities = () =>
+  processDirectoryForMarkDown("source/vulnerabilities", {
+    sortBy: "fileAbsolutePath",
+    sortOrder: "desc",
+  });
+
+// The tracker's own intro copy and status-key wording, kept as markdown outside
+// the entries directory so it isn't treated as a vulnerability entry.
+export const getVulnerabilityTrackerIntro = (): ProcessedFile => {
+  const [intro] = processDirectoryForMarkDown("source/vulnerability-tracker");
+  if (!intro) {
+    throw new Error("Missing src/source/vulnerability-tracker/index.md");
+  }
+  return intro;
+};
+
+export const processVulnerabilityPages = async (
+  uri?: string[]
+): Promise<PageDataWithoutComponent[]> => {
+  const vulnerabilities = getAllVulnerabilities();
+  const targetUri = uri?.join("/");
+  const pages: PageDataWithoutComponent[] = [];
+
+  for (const node of vulnerabilities) {
+    if (targetUri && node.fields.slug !== targetUri) {
+      continue;
+    }
+
+    pages.push({
+      uri: node.fields.slug,
+      title: node.frontmatter.title ?? "Vulnerability",
+      description:
+        node.frontmatter.description ?? "Pantheon Vulnerability Tracker entry",
+      type: "vulnerability",
+      data: { node },
+      rawFileData: node.internal.content,
+      relativeFilePath: node.relativePath,
+    });
+
+    if (targetUri) {
+      return pages;
+    }
+  }
+
+  if (!targetUri || targetUri === "vulnerability-tracker") {
+    const intro = getVulnerabilityTrackerIntro();
+    pages.push({
+      uri: "vulnerability-tracker",
+      title: intro.frontmatter.title ?? "Pantheon vulnerability tracker",
+      description: intro.frontmatter.description ?? "",
+      type: "vulnerability-listing",
+      data: { vulnerabilities, intro },
+      rawFileData: JSON.stringify(vulnerabilities),
+      relativeFilePath: "src/source/vulnerability-tracker/index.md",
+    });
   }
 
   return pages;
@@ -571,6 +663,9 @@ export const getAllPages = async (
     const releaseNotePages = await processReleaseNotePages(uri, selectedCategories);
     if (releaseNotePages.length > 0) return releaseNotePages;
 
+    const vulnerabilityPages = await processVulnerabilityPages(uri);
+    if (vulnerabilityPages.length > 0) return vulnerabilityPages;
+
     const iframeEmbedPages = await processIframeEmbedPages(uri);
     if (iframeEmbedPages.length > 0) return iframeEmbedPages;
 
@@ -587,6 +682,7 @@ export const getAllPages = async (
     guidePages,
     terminusCommandPages,
     releaseNotePages,
+    vulnerabilityPages,
     iframeEmbedPages,
     landingPages,
   ] = await Promise.all([
@@ -594,6 +690,7 @@ export const getAllPages = async (
     processGuidePages(),
     processTerminusCommandPages(),
     processReleaseNotePages(),
+    processVulnerabilityPages(),
     processIframeEmbedPages(),
     processLandingPages(),
   ]);
@@ -603,158 +700,8 @@ export const getAllPages = async (
     ...guidePages,
     ...terminusCommandPages,
     ...releaseNotePages,
+    ...vulnerabilityPages,
     ...iframeEmbedPages,
     ...landingPages,
   ];
-};
-
-export const fetchArticleById = async (id: string) => {
-  const query = `
-    query GetArticle($id: String, $contentType: ContentType, $publishingLevel: PublishingLevel) {
-      article(id: $id, contentType: $contentType, publishingLevel: $publishingLevel) {
-        id
-        title
-        content
-        slug
-        tags
-        siteId
-        metadata
-        publishedDate
-        publishingLevel
-        contentType
-        updatedAt
-        previewActiveUntil
-      }
-    }
-  `;
-
-  const variables = {
-    id: id,
-    contentType: "TEXT_MARKDOWN",
-    publishingLevel: "PRODUCTION",
-  };
-
-  try {
-    const response = await fetch(
-      `${process.env.PCC_HOST || "https://gql.prod.pcc.pantheon.io"}/sites/${process.env.PCC_SITE_ID}/query`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "PCC-TOKEN": process.env.PCC_TOKEN || "",
-        },
-        body: JSON.stringify({
-          query,
-          variables,
-        }),
-      }
-    );
-
-    if (!response.ok) {
-      const error = await response.text();
-      throw new Error(`HTTP error! status: ${response.status} ${error} ${id}`);
-    }
-
-    const data = await response.json();
-    return data.data.article;
-  } catch (error) {
-    console.error("Fetch error:", error);
-    throw error;
-  }
-};
-
-// Using fetch with the same GraphQL query
-export const fetchArticleBySlug = async (
-  slug: string,
-  siteId: string = process.env.PCC_SITE_ID || "",
-  token: string = process.env.PCC_TOKEN || "",
-  options: { withContent: boolean; withMetadata: boolean } = {
-    withContent: true,
-    withMetadata: true,
-  },
-  tries: number = 2
-) => {
-  console.debug("fetching article by slug", slug);
-
-  const query = `
-    query GetArticle($slug: String, $contentType: ContentType, $publishingLevel: PublishingLevel) {
-      article(slug: $slug, contentType: $contentType, publishingLevel: $publishingLevel) {
-        id
-        title
-        ${options.withContent === true ? "content" : ""}
-        slug
-        tags
-        siteId
-        ${options.withMetadata === true ? "metadata" : ""}
-        publishedDate
-        publishingLevel
-        contentType
-        updatedAt
-        previewActiveUntil
-      }
-    }
-  `;
-
-  const variables = {
-    slug: slug,
-    contentType: "TEXT_MARKDOWN",
-    publishingLevel: "PRODUCTION",
-  };
-
-  while (tries > 0) {
-    tries -= 1;
-    try {
-      const response = await fetch(
-        `${process.env.PCC_HOST || "https://gql.prod.pcc.pantheon.io"}/sites/${siteId}/query`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "PCC-TOKEN": token,
-          },
-          body: JSON.stringify({
-            query,
-            variables,
-          }),
-        }
-      );
-
-      if (!response.ok) {
-        if (response.status === 404) {
-          return null;
-        }
-
-        const error = await response.text();
-        throw new Error(
-          `HTTP error! status: ${response.status} ${error} ${slug}`
-        );
-      }
-
-      const data = await response.json();
-      return data.data.article;
-    } catch (error) {
-      console.error("Fetch error:", error, { tries });
-      if (tries === 0) {
-        throw error;
-      }
-    }
-  }
-};
-
-export const singleSlugForFetch = (slug: string) => {
-  if (slug.startsWith("_")) {
-    slug = slug.slice(1);
-  }
-
-  return slug
-    .replaceAll("/", "-")
-    .replaceAll("_", "-")
-    .replaceAll(".", "-")
-    .replaceAll(" ", "-")
-    .replaceAll("-&-", "-")
-    .replaceAll(",-", "-")
-    .replaceAll("!", "")
-    .replaceAll("(", "")
-    .replaceAll(")", "")
-    .toLowerCase();
 };

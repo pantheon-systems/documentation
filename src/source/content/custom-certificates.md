@@ -47,7 +47,9 @@ Allow two business days for your Account Team to load the certificate.
 
 <Tab title="Next Gen Global CDN" id="ccbotprotection">
 
-[Next Gen GCDN with Bot Protection](/guides/global-cdn/next-gen-global-cdn) supports custom certificates, including **wildcard certificates** (for example, `*.example.com`) that cover multiple subdomains.
+[Next Gen GCDN with Bot Protection](/guides/nextgen-gcdn) supports custom certificates, including **wildcard certificates** (for example, `*.example.com`) that cover multiple subdomains.
+
+If your organization has the custom certificate add-on, you can generate the CSR and upload the signed certificate yourself with Terminus. See [Custom certificates](/guides/nextgen-gcdn/custom-certificates). The steps below describe the process through Pantheon Support.
 
 ### Before You Begin
 

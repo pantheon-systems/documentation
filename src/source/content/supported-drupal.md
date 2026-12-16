@@ -10,23 +10,24 @@ cms: [drupal]
 audience: [development]
 product: [--]
 integration: [--]
-reviewed: "2026-05-28"
+reviewed: "2026-12-11"
 ---
 
 The following table indicates availability of the specified Drupal versions, as well as our usage recommendations and our support scope.
 
 | Drupal version | Available | Recommended | Supported |
 | ----------- | :---------: | :---------: | :---------: |
-| Drupal CMS          | <span style="color:green">✔</span> | <span style="color:green">✔</span>           | <span style="color:green">✔</span>
-| 11          | <span style="color:green">✔</span> | <span style="color:green">✔</span>           | <span style="color:green">✔</span>
-| 10          | <span style="color:green">✔</span>         | <span style="color:green">✔</span>           | <span style="color:green">✔</span>          |
-| 9           |<span style="color:green">✔</span> <Popover title="Drupal 9 — End of Life" content="Drupal 9 reached its end of life on November 1, 2023. It no longer receives security updates from the Drupal community. Existing sites continue to run on Pantheon, but we strongly recommend migrating to Drupal 10 or 11." /> | ❌           | ❌ |
-| 8           |<span style="color:green">✔</span> <Popover title="Drupal 8 — End of Life" content="Drupal 8 reached its end of life in November 2021. It no longer receives security updates from the Drupal community. Existing sites continue to run on Pantheon, but we strongly recommend migrating to Drupal 10 or 11." /> | ❌           | ❌ |
-| 7           | <span style="color:green">✔</span>         | ❌           | <span style="color:green">✔</span> <Popover title="Drupal 7 LTS" content="Pantheon offers Long-Term Support for Drupal 7 sites on the platform at no extra cost. For more information, see the <a href='#drupal-7-long-term-support'>section below.</a>" />        |
-| 6           | ❌          | ❌           | ❌          |
+| Drupal CMS          | <Check/> | <Check/>           | <Check/>
+| 12          | <Check/> <Popover title="Drupal 12 — Available for Testing" content="Drupal 12.0.0 is released and available for testing. Don't use it for production sites yet. Drupal 12 will be generally available after Pantheon adds support for Drush 15 and Drupal core's dr CLI. For more information, see the <a href='#drupal-12-on-pantheon'>section below.</a>" /> | <Xmark/>           | <Xmark/> <Popover title="Drupal 12 — Available for Testing" content="Drupal 12 isn't supported for production sites yet. It will be supported after Pantheon adds support for Drush 15 and Drupal core's dr CLI. For more information, see the <a href='#drupal-12-on-pantheon'>section below.</a>" /> |
+| 11          | <Check/> | <Check/>           | <Check/>
+| 10          | <Check/> <Popover title="Drupal 10 — End of Life" content="Drupal 10 reaches its end of life on December 9, 2026. After that date it no longer receives security updates from the Drupal community. We recommend upgrading to Drupal 11 before then." />        | <Xmark/>           | <Check/>          |
+| 9           |<Check/> <Popover title="Drupal 9 — End of Life" content="Drupal 9 reached its end of life on November 1, 2023. It no longer receives security updates from the Drupal community. Existing sites continue to run on Pantheon, but we strongly recommend migrating to Drupal 10 or 11." /> | <Xmark/>           | <Xmark/> |
+| 8           |<Check/> <Popover title="Drupal 8 — End of Life" content="Drupal 8 reached its end of life in November 2021. It no longer receives security updates from the Drupal community. Existing sites continue to run on Pantheon, but we strongly recommend migrating to Drupal 10 or 11." /> | <Xmark/>           | <Xmark/> |
+| 7           | <Check/>         | <Xmark/>           | <Check/> <Popover title="Drupal 7 LTS" content="Pantheon offers Long-Term Support for Drupal 7 sites on the platform at no extra cost. For more information, see the <a href='#drupal-7-long-term-support'>section below.</a>" />        |
+| 6           | <Xmark/>          | <Xmark/>           | <Xmark/>          |
 
 ## Drupal CMS on Pantheon
-Drupal CMS is currently available to install via [this Dashboard Link](https://dashboard.pantheon.io/sites/create?upstream_id=462d08e2-3322-48a1-b150-f12a075eaabe) or Terminus:
+Drupal CMS is currently available to install via [this Dashboard Link](https://dashboard.pantheon.io/create-site-from-upstream/462d08e2-3322-48a1-b150-f12a075eaabe) or Terminus:
 
 ```bash{promptUser: user}
 terminus site:create <site> <label> drupal-cms-composer-managed
@@ -36,10 +37,59 @@ See the [`site:create` command docs](/terminus/commands/site-create) for all ava
 
 Drupal CMS will be an option during site creation in the Pantheon dashboard soon.
 
+## Drupal 12 on Pantheon
+Drupal 12 is available for testing. New sites created from the Pantheon Drupal 12 upstream start on the latest Drupal 12 release (12.0.0), with PHP 8.5 and MySQL 8.4. They currently use Drush `14.x-dev`, the first Drush version to support Drupal 12. The Drush 14.x branch is unsupported and won't get a tagged release.
+
+Don't use Drupal 12 for production sites yet. It will be generally available after Pantheon adds support for [Drush 15](https://www.drush.org/15.x/install/) and Drupal core's `dr` CLI. To read more, see [Moshe Weitzman's post on Drush 15](https://weitzman.github.io/blog/drush-15).
+
+Create a Drupal 12 site with Terminus:
+
+```bash{promptUser: user}
+terminus site:create <site-name> "<site-label>" drupal-12-composer-managed --org=<org>
+```
+
+Drupal 12 does not appear in the dashboard's site creation options yet, but you can create a Drupal 12 site from the dashboard by opening the URL below. Replace `<workspace-id>` with your workspace ID, which appears in the dashboard URL when you open your workspace:
+
+```text
+https://dashboard.pantheon.io/workspace/<workspace-id>/site/create-site/cms/custom-upstreams/2b5c005c-085b-4d19-992e-c36d883aba74
+```
+
+### Known issue
+After you install Drupal 12 in the browser, you may see this error from Drupal core:
+
+```text
+BadMethodCallException: The "\Drupal\standard\Controller\WelcomeController::access" method is not callable as a _custom_access callback in route "/admin/welcome"
+```
+
+If you encounter this issue, clear the cache:
+
+```bash{promptUser: user}
+terminus drush <site>.<env> -- cr
+```
+
+For more information, see [drupal.org issue #3634413](https://www.drupal.org/project/drupal/issues/3634413).
+
+### Module compatibility
+Drupal 12 compatibility for Pantheon's modules is in progress. These modules support Drupal 12:
+
+* Pantheon Advanced Page Cache [version 2.5.0](https://www.drupal.org/project/pantheon_advanced_page_cache/releases/2.5.0)
+* Pantheon Secrets [version 1.1.1](https://www.drupal.org/project/pantheon_secrets/releases/1.1.1)
+* Pantheon Domain Masking [version 2.3.0](https://github.com/pantheon-systems/pantheon_domain_masking/releases/tag/2.3.0)
+
+Search API Pantheon supports Drupal 12 on its development branch until a stable release ships. Install it with the development branch of Search API Solr:
+
+```bash{promptUser: user}
+composer require drupal/search_api_solr:4.4.x-dev drupal/search_api_pantheon:8.x-dev -W
+```
+
+Then run `drush updb` and follow [Apache Solr for Drupal](/guides/pantheon-search/solr-drupal/solr-drupal) to configure search. If you upgrade from Search API Pantheon 8.3.x or earlier, uninstall `search_api_pantheon_admin` first. On Drush 14, index content from the Drupal admin or with cron: `drush search-api:index` fails until [Search API issue #3636570](https://www.drupal.org/i/3636570) ships.
+
 ## Drupal 10 and 11 on Pantheon
 Refer to [Create a New CMS Site](/guides/getstarted/addsite/#create-a-new-cms-site) for how to create a new Drupal 10 or 11 site from the Pantheon dashboard.
 
-If you already have a Drupal 10 site on Pantheon, you can upgrade your existing site to [Drupal 11 via Composer](https://www.drupal.org/docs/upgrading-drupal/upgrading-from-drupal-8-or-later/how-to-upgrade-from-drupal-10-to-drupal-11).
+If you already have a Drupal 10 site on Pantheon, follow [Upgrade Drupal 10 to Drupal 11](/drupal-10-to-11-upgrade) to upgrade your existing site to Drupal 11 via Composer. For the general process, see [How to upgrade from Drupal 10 to Drupal 11](https://www.drupal.org/docs/upgrading-drupal/upgrading-from-drupal-8-or-later/how-to-upgrade-from-drupal-10-to-drupal-11) on Drupal.org.
+
+Drupal 10 will reach its end of life on [December 9, 2026](https://www.drupal.org/about/core/policies/core-release-cycles/schedule). Plan your upgrade to Drupal 11 before then. For more information, see the [related article](https://pantheon.io/learning-center/drupal/10-end-of-life).
 
 ## Drupal 8 and 9 on Pantheon
 
@@ -69,7 +119,7 @@ Also included is continued support for Drupal 7-compatible runtime environments 
 ##### Requirements
 * Drupal 7 core LTS available to all site plans and workspace tiers.
 * Sites must use the [Pantheon Drupal 7 Upstream](https://github.com/pantheon-systems/drops-7).
-  * Or a Custom Upstream based on the Pantheon Drupal 7 Upstream with the [latest updates pulled in](/guides/custom-upstream/create-custom-upstream#pull-in-core-from-pantheons-upstream).
+  * Or an upstream based on the Pantheon Drupal 7 Upstream with the [latest updates pulled in](/guides/upstream/create-upstream#pull-in-core-from-pantheons-upstream).
 * Sites must be updated to the [latest release](https://github.com/pantheon-systems/drops-7/tags) of Drupal core.
 
 To verify your current Drupal core version, you can check the [Status report tab](/drupal-launch-check#status-report) in the Pantheon site dashboard or you can use Terminus: 
@@ -84,7 +134,7 @@ To verify your current upstream, you can go to the Pantheon site dashboard and c
 terminus site:info <site>
 ```
 
-For sites not already using the Pantheon Drupal 7 Upstream (or a Custom Upstream based on the Pantheon Drupal 7 Upstream), Pantheon partners with experienced web development agencies. Use our [Agency Matchmaker](https://directory.pantheon.io/agencies/matchmaking?utm_medium=email&utm_source=nurture&utm_content=agency_directory_match_maker&utm_campaign=2024_7_NU_WCOMP_US_wp_compete) to be connected with a trusted expert.
+For sites not already using the Pantheon Drupal 7 Upstream (or an upstream based on the Pantheon Drupal 7 Upstream), Pantheon partners with experienced web development agencies. Use our [Agency Matchmaker](https://directory.pantheon.io/agencies/matchmaking?utm_medium=email&utm_source=nurture&utm_content=agency_directory_match_maker&utm_campaign=2024_7_NU_WCOMP_US_wp_compete) to be connected with a trusted expert.
 
 #### D7 Contrib Modules LTS
 This includes security patches and compatibility updates to community-contributed modules via Tag1’s [D7 Extended Support (D7ES) module](https://www.drupal.org/project/tag1_d7es), which will be distributed and maintained as part of the Pantheon Drupal 7 Upstream.
@@ -92,7 +142,7 @@ This includes security patches and compatibility updates to community-contribute
 ##### Requirements
 * D7 contrib module LTS available to all non-Sandbox site plans, or sites associated with a Gold, Diamond, or Platinum [workspace account tier](/guides/account-mgmt/plans/workspace-plans).
 * Sites must use the [Pantheon Drupal 7 Upstream](https://github.com/pantheon-systems/drops-7).
-  * Or a Custom Upstream based on the Pantheon Drupal 7 Upstream with the [latest updates pulled in](/guides/custom-upstream/create-custom-upstream#pull-in-core-from-pantheons-upstream).
+  * Or an upstream based on the Pantheon Drupal 7 Upstream with the [latest updates pulled in](/guides/upstream/create-upstream#pull-in-core-from-pantheons-upstream).
 * Sites must be updated to the [latest release](https://github.com/pantheon-systems/drops-7/tags) of Drupal core.
 * (Recommended) Not a requirement, but we strongly recommend updating all contrib modules to their latest versions as well. 
 

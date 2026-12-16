@@ -2,7 +2,7 @@
 title: Style Guide
 description: Formatting rules and guidelines for Pantheon's open-source documentation.
 contributors: [wordsmither]
-reviewed: "2026-07-27"
+reviewed: "2026-10-14"
 contenttype: [doc]
 showtoc: true
 categories: [overview, help]
@@ -21,7 +21,12 @@ Detailed style guidelines can be found in the [Google Developers Documentation S
 
 ## Bold
 
-Bold is used for navigational elements within a given interface:
+Use bold for four things:
+
+1. Interface elements: labels, buttons, tabs, menu items, and navigation paths.
+1. Structural labels: a short run-in label that starts a paragraph or list item and ends in a colon, such as `**Alias:**`.
+1. The term being defined, where it first appears: `**Development Mode** is a state where...`.
+1. Emphasis on something the reader must not miss, such as a warning, a required step, or a condition they can't skip. Use it sparingly so it keeps its weight. For anything longer than a phrase, use a [callout](#callouts). For lighter emphasis, use [italics](#italics).
 
 <Example>
 
@@ -34,6 +39,34 @@ Go to **Account** > **Security** > **Personal Access Tokens**.
 ```
 
 </Example>
+
+<Example>
+
+- **WordPress:** `wp-content/uploads`
+- **Drupal:** `sites/default/files`
+
+<hr className="source-code" /> <br/>
+
+```markdown
+- **WordPress:** `wp-content/uploads`
+- **Drupal:** `sites/default/files`
+```
+
+</Example>
+
+<Example>
+
+Deleting a Multidev environment **permanently removes its code and database**.
+
+<hr className="source-code" /> <br/>
+
+```markdown
+Deleting a Multidev environment **permanently removes its code and database**.
+```
+
+</Example>
+
+Keep run-in labels short, and use them consistently within a list. If every item needs a label of more than a few words, use a table or headings instead.
 
 ## Callouts
 
@@ -156,18 +189,18 @@ Use cards to visually display a list of items, with links to more information.
 
 </Example>
 
-### Check
+### Check, Xmark, and Warning
 
-Simple green checkmark.  Replaces `<span style="color:green">✔</span>`
+Use the Check and Xmark components to mark yes and no, for example in comparison tables. Use the Warning component to flag something that needs attention, such as limited access or an action the reader must take. All three follow the light and dark themes, and screen readers announce them as "Yes", "No", and "Warning". Don't use colored spans, such as `<span style="color:green">✔</span>`, or emoji such as ❌ and ⚠️.
 
 <Example>
 
-<Check/>
+<Check/> <Xmark/> <Warning/>
 
 <hr className="source-code" /> <br/>
 
 ```markdown
-<Check/>
+<Check/> <Xmark/> <Warning/>
 ```
 
 </Example>
@@ -180,7 +213,7 @@ Of particular note, any documentation that uses Terminus should reference it in 
 
 <Example>
 
-<h2 class="toc-ignore">Before You Begin</h2>
+<h2 class="toc-ignore">Before you begin</h2>
 
 Be sure that you have:
 
@@ -192,7 +225,7 @@ Be sure that you have:
 <hr className="source-code" /> <br/>
 
 ```markdown
-## Before You Begin
+## Before you begin
 
 Be sure that you have:
 
@@ -634,14 +667,16 @@ These additional icons will be deprecated but are currently available to represe
 
 ## Italics
 
+Use italics for lighter emphasis: stressing a word or contrasting two options within a sentence. Use it sparingly. If readers must not miss the point, use [bold](#bold) instead.
+
 <Example>
 
-Emphasis should *always* be stressed with italics, and *never* with bold.
+Back up the site *before* you run the update.
 
 <hr className="source-code" /> <br/>
 
 ```markdown
-Emphasis should *always* be stressed with italics, and *never* with bold.
+Back up the site *before* you run the update.
 ```
 
 </Example>
@@ -652,11 +687,11 @@ Give heading levels a meaningful hierarchy to ensure accessible navigation and s
 
 <Example>
 
-<h1 class="toc-ignore">Page Title</h1>
+<h1 class="toc-ignore">Page title</h1>
 
 <h2 class="toc-ignore">Header</h2>
 
-<h3 class="toc-ignore">Sub Header</h3>
+<h3 class="toc-ignore">Sub header</h3>
 
 <h4 class="toc-ignore">Section not listed on TOC</h4>
 
@@ -664,12 +699,12 @@ Give heading levels a meaningful hierarchy to ensure accessible navigation and s
 
 ```markdown
 ---
-title: Page Title
+title: Page title
 ---
 
 ## Header
 
-### Sub Header
+### Sub header
 ##### Section not listed on TOC
 ```
 
@@ -697,7 +732,7 @@ This is the optimal place to provide links to external resources on the subject,
 
 <Example>
 
-<h2 className="toc-ignore"> See Also</h2>
+<h2 className="toc-ignore">More resources</h2>
 
 - [An internal link](/guides)
 - [An external link](https://pantheon.io/blog/)
@@ -705,7 +740,7 @@ This is the optimal place to provide links to external resources on the subject,
 <hr className="source-code" /> <br/>
 
 ```markdown
-## More Resources
+## More resources
 
 - [An internal link](/guides)
 - [An external link](https://pantheon.io/blog/)
@@ -757,30 +792,25 @@ Pantheon
 
 ## Redirects
 
-Redirects are required whenever you change an existing URL or when a doc or guide is deprecated and removed from the Docs site. Deprecated pages should always be redirected to related content so users to do not receive a 404. Always add the Redirect label to the PR that includes a redirect.  This allows us to find these changes later if we need to reference why a page was moved or deleted.
+Redirects are required whenever you change an existing URL or when a doc or guide is deprecated and removed from the Docs site. Deprecated pages should always be redirected to related content so users do not receive a 404. Always add the Redirect label to the PR that includes a redirect. This allows us to find these changes later if we need to reference why a page was moved or deleted.
 
-When you're moving a doc or heading to a new location, include a formatted table with your redirect request in the Pull Request comments.
+Redirects are defined in the `RedirectMap` object in `src/middleware.ts`. Add them in the same pull request that moves or removes the page, and list them in the pull request description so reviewers can check them. Each entry maps the old path to the new path and is served as a permanent (301) redirect.
 
-<Example>
+Follow these rules for each entry:
 
-| Redirect from | to |
-|---|---|
-| docs.pantheon.io/drush                     | sc=301\|t=https://docs.pantheon.io/guides/drush                    |
-| docs.pantheon.io/drush-versions            | sc=301\|t=https://docs.pantheon.io/guides/drush/drush-versions     |
-| docs.pantheon.io/drush-import              | sc=301\|t=https://docs.pantheon.io/guides/drush/drush-import       |
-| docs.pantheon.io/drupal-commandline        | sc=301\|t=https://docs.pantheon.io/drupal-commandline |
+- Use the path only, starting with `/`. Don't include the domain.
+- Don't add a trailing slash to the old path.
+- Point to the final destination. If an existing entry already redirects to the page you're moving, update it to the new location so users never follow a chain of redirects.
+- To send users to a heading, add the anchor to the new path, such as `/pantheon-workflow#your-site-code-on-pantheon`. Query strings (`?`) aren't supported.
+- Add an entry for every page that moves, including each page of a renamed guide.
 
-<hr className="source-code" /> <br/>
-
-```markdown
-| Redirect from | to |
-|---|---|
-| docs.pantheon.io/drush                     | sc=301\|t=https://docs.pantheon.io/guides/drush                    |
-| docs.pantheon.io/drush-versions            | sc=301\|t=https://docs.pantheon.io/guides/drush/drush-versions     |
-| docs.pantheon.io/drush-import              | sc=301\|t=https://docs.pantheon.io/guides/drush/drush-import       |
-| docs.pantheon.io/drupal-commandline        | sc=301\|t=https://docs.pantheon.io/drupal-commandline |
+```ts
+const RedirectMap: Record<string, string> = {
+  "/guides/custom-upstream": "/guides/upstream",
+  "/guides/custom-upstream/create-custom-upstream": "/guides/upstream/create-upstream",
+  "/code": "/pantheon-workflow#your-site-code-on-pantheon",
+};
 ```
-</Example>
 
 ## Reusable Content/Partials
 
@@ -873,10 +903,10 @@ All plans except for a Basic plan can use Redis. Redis is available to Sandbox s
 
 | Plans         | Redis Support <Popover content="Available across all environments, including Multidevs." /> |
 | ------------- | -------------------------------------- |
-| Sandbox       | <span style="color:green">✔</span> |
-| Basic         | ❌  |
-| Performance   | <span style="color:green">✔</span> |
-| Elite         | <span style="color:green">✔</span> |
+| Sandbox       | <Check/> |
+| Basic         | <Xmark/>  |
+| Performance   | <Check/> |
+| Elite         | <Check/> |
 
 <hr className="source-code" /> <br/>
 
@@ -887,70 +917,72 @@ All plans except for a Basic plan can use Redis. Redis is available to Sandbox s
 
 | Plans         | Redis Support <Popover content="Available across all environments, including Multidevs." /> |
 | ------------- | -------------------------------------- |
-| Sandbox       | <span style="color:green">✔</span> |
-| Basic         | ❌  |
-| Performance   | <span style="color:green">✔</span> |
-| Elite         | <span style="color:green">✔</span> |
+| Sandbox       | <Check/> |
+| Basic         | <Xmark/>  |
+| Performance   | <Check/> |
+| Elite         | <Check/> |
 ```
 
 </Example>
 
-Use ✓ to indicate yes and `❌` to indicate no.
+Use the Check and Xmark components to indicate yes and no, as in the example above.
 
 Visit the [Markdown Tables Generator](https://www.tablesgenerator.com/markdown_tables) for help with creating nice-looking and well-formatted tables.
 
 ### Advanced Tables
 
-Standard markdown tables don't allow for cells to span multiple rows or columns, but by using the [gatsby-remark-grid-tables](https://www.gatsbyjs.org/packages/gatsby-remark-grid-tables/) plugin, we can overcome this limitation:
+Standard markdown tables don't allow for cells to span multiple rows or columns, but by using the [gatsby-remark-grid-tables](https://www.gatsbyjs.org/packages/gatsby-remark-grid-tables/) plugin, we can overcome this limitation.
+
+Every column border has to line up exactly, so inside these tables write the Check, Xmark, and Warning components with an opening and closing tag, as in the example below, rather than the self-closing form. The self-closing form gets longer when the page is built and breaks the table.
 
 <Example>
 
-+-----------------+--------------+-------------+--------------+------------------------+
-| **Environment** | **Severity** | **Browser** | **Watchdog** | **logs/php-error.log** |
-+-----------------+--------------+-------------+--------------+------------------------+
-|                 | notice       | **✓**       | **✓**        |                        |
-|                 +--------------+-------------+--------------+------------------------+
-| Dev             | warning      | **✓**       | **✓**        |                        |
-|                 +--------------+-------------+--------------+------------------------+
-|                 | error        | **✓**       |              |  **✓**                 |
-+-----------------+--------------+-------------+--------------+------------------------+
-|                 | notice       |             | **✓**        |                        |
-|                 +--------------+-------------+--------------+------------------------+
-| Test            | warning      |             | **✓**        |                        |
-|                 +--------------+-------------+--------------+------------------------+
-|                 | error        | **✓**       |              |  **✓**                 |
-+-----------------+--------------+-------------+--------------+------------------------+
-|                 | notice       |             | **✓**        |                        |
-|                 +--------------+-------------+--------------+------------------------+
-| Live            | warning      |             | **✓**        |                        |
-|                 +--------------+-------------+--------------+------------------------+
-|                 | error        |             |              |  **✓**                 |
-+-----------------+--------------+-------------+--------------+------------------------+
++-----------------+--------------+-----------------+-----------------+------------------------+
+| **Environment** | **Severity** | **Browser**     | **Watchdog**    | **logs/php-error.log** |
++-----------------+--------------+-----------------+-----------------+------------------------+
+|                 | notice       | <Check></Check> | <Check></Check> |                        |
+|                 +--------------+-----------------+-----------------+------------------------+
+| Dev             | warning      | <Check></Check> | <Check></Check> |                        |
+|                 +--------------+-----------------+-----------------+------------------------+
+|                 | error        | <Check></Check> |                 | <Check></Check>        |
++-----------------+--------------+-----------------+-----------------+------------------------+
+|                 | notice       |                 | <Check></Check> |                        |
+|                 +--------------+-----------------+-----------------+------------------------+
+| Test            | warning      |                 | <Check></Check> |                        |
+|                 +--------------+-----------------+-----------------+------------------------+
+|                 | error        | <Check></Check> |                 | <Check></Check>        |
++-----------------+--------------+-----------------+-----------------+------------------------+
+|                 | notice       |                 | <Check></Check> |                        |
+|                 +--------------+-----------------+-----------------+------------------------+
+| Live            | warning      |                 | <Check></Check> |                        |
+|                 +--------------+-----------------+-----------------+------------------------+
+|                 | error        |                 |                 | <Check></Check>        |
++-----------------+--------------+-----------------+-----------------+------------------------+
 
 **Source Code**
 
 ````markdown
-+-----------------+--------------+-------------+--------------+------------------------+
-| **Environment** | **Severity** | **Browser** | **Watchdog** | **logs/php-error.log** |
-+-----------------+--------------+-------------+--------------+------------------------+
-|                 | notice       | **✓**       | **✓**        |                        |
-|                 +--------------+-------------+--------------+------------------------+
-| Dev             | warning      | **✓**       | **✓**        |                        |
-|                 +--------------+-------------+--------------+------------------------+
-|                 | error        | **✓**       |              |  **✓**                 |
-+-----------------+--------------+-------------+--------------+------------------------+
-|                 | notice       |             | **✓**        |                        |
-+                 +--------------+-------------+--------------+------------------------+
-| Test            | warning      |             | **✓**        |                        |
-|                 +--------------+-------------+--------------+------------------------+
-|                 | error        | **✓**       |              |  **✓**                 |
-+-----------------+--------------+-------------+--------------+------------------------+
-|                 | notice       |             | **✓**        |                        |
-+                 +--------------+-------------+--------------+------------------------+
-| Live            | warning      |             | **✓**        |                        |
-|                 +--------------+-------------+--------------+------------------------+
-|                 | error        |             |              |  **✓**                 |
-+-----------------+--------------+-------------+--------------+------------------------+
++-----------------+--------------+-----------------+-----------------+------------------------+
+| **Environment** | **Severity** | **Browser**     | **Watchdog**    | **logs/php-error.log** |
++-----------------+--------------+-----------------+-----------------+------------------------+
+|                 | notice       | <Check></Check> | <Check></Check> |                        |
+|                 +--------------+-----------------+-----------------+------------------------+
+| Dev             | warning      | <Check></Check> | <Check></Check> |                        |
+|                 +--------------+-----------------+-----------------+------------------------+
+|                 | error        | <Check></Check> |                 | <Check></Check>        |
++-----------------+--------------+-----------------+-----------------+------------------------+
+|                 | notice       |                 | <Check></Check> |                        |
++                 +--------------+-----------------+-----------------+------------------------+
+| Test            | warning      |                 | <Check></Check> |                        |
+|                 +--------------+-----------------+-----------------+------------------------+
+|                 | error        | <Check></Check> |                 | <Check></Check>        |
++-----------------+--------------+-----------------+-----------------+------------------------+
+|                 | notice       |                 | <Check></Check> |                        |
++                 +--------------+-----------------+-----------------+------------------------+
+| Live            | warning      |                 | <Check></Check> |                        |
+|                 +--------------+-----------------+-----------------+------------------------+
+|                 | error        |                 |                 | <Check></Check>        |
++-----------------+--------------+-----------------+-----------------+------------------------+
 ````
 
 </Example>
@@ -1148,7 +1180,7 @@ Use the Wistia component to embed Wistia videos. Set only the `src` without `tit
 Some General Rules:
 
 - Only assume as much knowledge from the reader as specified in the Before You Begin section. Otherwise explain everything.
-- [Avoid be verbs](http://writing.rocks/to-be-or-not-to-be/).
+- Prefer active, direct constructions. Remove unnecessary forms of "to be" when doing so improves clarity. This is editorial guidance, not a strict rule: keep a form of "to be" when the sentence reads better with it. See [To Be or Not To Be](http://writing.rocks/to-be-or-not-to-be/).
 - Avoid personal opinions, feelings, or anecdotes. Use an informal but succinct tone.
 - Use [Inclusive Language](/inclusive-language), avoid colloquialisms and hyperbole.
 - Use [sentence case](https://apastyle.apa.org/style-grammar-guidelines/capitalization/sentence-case) for all headings.

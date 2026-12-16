@@ -1,5 +1,21 @@
 import { simpleLink, getGuideDirectory } from "./helpers";
 
+// getGuideDirectory() walks subfolders and sorts by path, so Advanced Edge's
+// pages would land flat after the FAQ. Nest them under their own parent instead.
+const nextGenGcdnGuide = () => {
+  const guide = getGuideDirectory("guides/nextgen-gcdn", "NextGen GCDN");
+  const advancedEdge = getGuideDirectory(
+    "guides/nextgen-gcdn/advanced-edge",
+    "Advanced Edge"
+  );
+  const nested = new Set(advancedEdge.children.map((child) => child.link));
+  const children: { link: string; title: string; children?: unknown[] }[] =
+    guide.children.filter((child) => !nested.has(child.link));
+  const faq = children.findIndex((child) => child.link.endsWith("/faq"));
+  children.splice(faq === -1 ? children.length : faq, 0, advancedEdge);
+  return { ...guide, children };
+};
+
 const webInfrastructure = () => {
   return {
     link: "/platform",
@@ -78,9 +94,11 @@ const webInfrastructure = () => {
             ),
             simpleLink("/apcu", "APCu"),
           ]),
-
-          getGuideDirectory("guides/global-cdn", "Global CDN"),
-          getGuideDirectory("guides/agcdn"),
+          nextGenGcdnGuide(),
+          simpleLink("/guides/global-cdn", "Legacy Global CDN", [
+             getGuideDirectory("guides/global-cdn", "Legacy GCDN"),
+             getGuideDirectory("guides/agcdn", "Legacy AGCDN"),
+          ]),
           simpleLink("/clear-caches", "Manage Cache", [
             // Think about the order of this section
             simpleLink("/clear-caches", "Clearing Caches"),
@@ -128,6 +146,9 @@ const webInfrastructure = () => {
         simpleLink("/drupal-cms", "Drupal CMS"),
         simpleLink("/develop-drupal", "Overview"),
         simpleLink("/supported-drupal", "Supported Drupal Versions"),
+        simpleLink("/drupal-10-to-11-upgrade", "Drupal Upgrade Guides", [
+          simpleLink("/drupal-10-to-11-upgrade", "Drupal 10 to Drupal 11"),
+        ]),
         simpleLink("/modules", "Pantheon Modules"),
         simpleLink("/drupal-launch-check", "Status Report"),
         // This is another page that felt necessary in the early days of D8.
@@ -167,8 +188,11 @@ const webInfrastructure = () => {
       simpleLink("/nextjs", "Next.js", [
         simpleLink("/nextjs", "Next.js Overview"),
         simpleLink("/nextjs/comparison-to-cms-hosting", "Comparison to CMS Hosting"),
+        simpleLink("/nextjs/nextjs-15-EOL", "Next.js 15 EOL"),
         simpleLink("/nextjs/architecture", "Architecture and Git Workflow", [
           simpleLink("/nextjs/architecture", "Architecture"),
+          simpleLink("/nextjs/standalone-output", "Standalone Output"),
+          simpleLink("/nextjs/nextjs-adapter", "Next.js Adapter"),
           simpleLink("/nextjs/multidev", "Multidev environments"),
           simpleLink("/nextjs/test-and-live-env", "Test and Live Environments"),
           simpleLink("/nextjs/cli-tools", "CLI Tools"),
@@ -179,6 +203,18 @@ const webInfrastructure = () => {
           simpleLink(
             "/nextjs/content-publisher-tutorial",
             "Tutorial: Content Publisher",
+          ),
+          simpleLink(
+            "/nextjs/drupal-quickstart",
+            "Tutorial: Drupal + Next.js Quick Start",
+          ),
+          simpleLink(
+            "/nextjs/drupal-revalidation-tutorial",
+            "Tutorial: Drupal Cache Revalidation",
+          ),
+          simpleLink(
+            "/nextjs/drupal-preview-tutorial",
+            "Tutorial: Drupal Draft Preview",
           ),
           simpleLink(
             "/nextjs/wordpress-revalidation-tutorial",
@@ -210,10 +246,12 @@ const webInfrastructure = () => {
           ),
         ]),
       ]),
-      // simpleLink("/guides/mcp", "MCP Server", [
-      //   simpleLink("/guides/mcp", "MCP Server (Beta)"),
-      //   simpleLink("/guides/mcp/mcp-setup", "MCP Server Setup"),
-      // ]),
+      getGuideDirectory("guides/public-api", "Pantheon Public API"),
+      simpleLink("/guides/mcp", "MCP Server", [
+        simpleLink("/guides/mcp", "MCP Server (Beta)"),
+        simpleLink("/guides/mcp/setup", "MCP Server Setup"),
+        simpleLink("/guides/mcp/known-limitations", "Known limitations"),
+      ]),
 
       simpleLink("/addons", "Performance Add-ons"),
       simpleLink("/integrations", "Integrations"),

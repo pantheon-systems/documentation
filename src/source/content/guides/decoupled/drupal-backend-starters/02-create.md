@@ -15,6 +15,7 @@ cms: [decoupled]
 audience: [development]
 product: [decoupled]
 integration: [--]
+reviewed: "2026-09-22"
 ---
 <Partial file="fes-deprecated.md" />
 
@@ -53,7 +54,7 @@ Use **Build Tools** if:
 
 1. Select **Drupal for Front-End** under **Create Backend CMS**.
 
-    - You can also follow the [Decoupled Drupal Composer Managed](https://dashboard.pantheon.io/sites/create?upstream_id=c76c0e51-ad85-41d7-b095-a98a75869760) link to create your site in the Site Dashboard.
+    - You can also follow the [Decoupled Drupal Composer Managed](https://dashboard.pantheon.io/create-site-from-upstream/c76c0e51-ad85-41d7-b095-a98a75869760) link to create your site in the Site Dashboard.
 
     ![Select a Starter](../../../../images/decoupled-select-starter-new.png)
 
@@ -94,7 +95,7 @@ Your backend starter is ready to develop!
 ### Prerequisites
 
 - Composer (required for CMS backends): [Install Composer](https://getcomposer.org/download/)
-- [Generate a machine token](/machine-tokens#create-a-machine-token) and [authenticate into Terminus](/machine-tokens#authenticate-into-terminus)
+- [Generate a Personal Access Token](/personal-access-tokens#create-a-personal-access-token) and [authenticate into Terminus](/personal-access-tokens#authenticate-into-terminus)
 - [Install Terminus](/terminus/install) (3.0.0 or above required)
 - Install and confirm Terminus plugins:
 
@@ -184,7 +185,7 @@ For information on additional options, consult the
 
 ## Update to Drupal 10
 
-Follow the following steps to update a [Decoupled Drupal Composer Managed](https://dashboard.pantheon.io/sites/create?upstream_id=c76c0e51-ad85-41d7-b095-a98a75869760) site to Drupal 10.
+Follow the following steps to update a [Decoupled Drupal Composer Managed](https://dashboard.pantheon.io/create-site-from-upstream/c76c0e51-ad85-41d7-b095-a98a75869760) site to Drupal 10.
 
 1. Clone the backend site repository.
 

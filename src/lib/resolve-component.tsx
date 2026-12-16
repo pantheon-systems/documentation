@@ -1,38 +1,5 @@
 import { PageDataWithoutComponent } from "./page-utils";
 
-export const serveLocal = (search?: { local?: "true" | "false" }) => {
-  let useLocal = false;
-  if (process.env.SERVE_LOCAL === "false") {
-    return false;
-  }
-
-  if (process.env.SERVE_LOCAL === "true") {
-    return true;
-  }
-
-  if (process.env.NODE_ENV === "development") {
-    useLocal = true;
-    if (search?.local === "false") {
-      useLocal = false;
-    }
-  }
-
-  return useLocal;
-};
-
-export const serveLocalAsync = async (
-  searchParams?: Promise<{
-    local?: "true" | "false";
-  }>
-) => {
-  const search = await searchParams;
-
-  // @todo, don't hard code this to true
-  // https://github.com/pantheon-systems/documentation-in-nextjs/issues/84
-  return true;
-  // return serveLocal(search);
-};
-
 export const resolveComponent = async (
   pageData: PageDataWithoutComponent & { relativeFilePath?: string }
 ): Promise<{ Component: React.ReactNode; template: string }> => {
@@ -94,9 +61,36 @@ export const resolveComponent = async (
             releaseNotes={pageData.data.releaseNotes}
             categories={pageData.data.categories}
             totalPages={pageData.data.totalPages}
+            totalItems={pageData.data.totalItems}
+            itemsPerPage={pageData.data.itemsPerPage}
           />
         ),
         template: "release-note-listing",
+      };
+    }
+
+    case "vulnerability": {
+      const Vulnerability = await import(`@/templates/vulnerability`);
+      return {
+        Component: (
+          <Vulnerability.VulnerabilityTemplate node={pageData.data.node} />
+        ),
+        template: "vulnerability",
+      };
+    }
+
+    case "vulnerability-listing": {
+      const VulnerabilityListing = await import(
+        `@/templates/vulnerability-listing`
+      );
+      return {
+        Component: (
+          <VulnerabilityListing.VulnerabilityListingTemplate
+            vulnerabilities={pageData.data.vulnerabilities}
+            intro={pageData.data.intro}
+          />
+        ),
+        template: "vulnerability-listing",
       };
     }
 

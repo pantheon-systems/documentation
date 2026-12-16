@@ -2,7 +2,7 @@
 title: Generate and Add SSH Keys
 description: Understand how to generate SSH keys to configure Git, SFTP, or Drupal Drush.
 tags: [security, dashboard, ssh]
-reviewed: "2025-12-10"
+reviewed: "2026-12-03"
 contenttype: [doc]
 innav: [true]
 categories: [security, git, config]
@@ -17,7 +17,7 @@ Interacting with remote Pantheon environments via Git, SFTP, WP-CLI, and Drush r
 
 Pantheon does not provide access to a shell environment over SSH. These directions allow you to authenticate operations on Pantheon like  Git, SFTP, WP-CLI or Drush via SSH keys.
 
-Pantheon supports ECDSA and RSA key types. [For ECDSA keys, only the 256 bit key size is compatible](#ecdsa-key-support). Currently, we do not support `ed25519` keys.
+Pantheon supports ECDSA and RSA key types. For [ECDSA keys](#ecdsa-key-support), only the 256 bit key size is compatible. Currently, we do not support `ed25519` keys. **Pantheon recommends RSA 4096.** 
 
 </Alert>
 
@@ -37,7 +37,7 @@ The following steps are compatible with MacOS, Linux, and the Windows Subsystem 
 1. Open your terminal and enter the following command to generate a key:
 
    ```bash{promptUser: user}
-   ssh-keygen -t rsa -m PEM
+   ssh-keygen -t rsa -b 4096 -m PEM
    ```
 
   Do not edit the default location of `~/.ssh/id_rsa` unless you have a reason to change it. If the command says the key already exists, you can either overwrite it, or continue to the next step with your existing key.
@@ -128,7 +128,7 @@ Host codeserver.*.drush.in
 ## Remove SSH Key from Pantheon
 After removing SSH Keys from your user account, you will not be able to interact with remote Pantheon application and codeservers via Git, SFTP, Drush, or WP-CLI.
 
-Removing SSH keys is separate from [revoking the machine tokens used by Terminus](/machine-tokens#revoke-a-machine-token) to perform actions (e.g., creating Multidev environments) that can otherwise be done in the Pantheon Site Dashboard.
+Removing SSH keys is separate from [revoking the Personal Access Token used by Terminus](/personal-access-tokens#revoke-a-personal-access-token) to perform actions (e.g., creating Multidev environments) that can otherwise be done in the Pantheon Site Dashboard.
 
 1. Log in to your Pantheon Dashboard.
 
@@ -211,12 +211,6 @@ To resolve, add your SSH key to the ssh-agent using the following command, repla
 ssh-add ~/.ssh/id_rsa
 ```
 
-If you are using a Linux distribution such as Fedora 33 or later, make sure RSA keys are enabled in `~/.ssh/config`:
-```
-Host *.drush.in
-  PubkeyAcceptedKeyTypes=ssh-rsa
-```
-
 <Alert title="Note"  type="info" >
 
  Pantheon does not have access to keys that only exist on the host machine. You must ensure that your keys and, if applicable, your key agent are made available to the application running in the container, if you're using Lando, Docksal, or DDEV.
@@ -233,7 +227,7 @@ If you are a Windows user and you are unable to install WSL on your machine, you
 1. Open your terminal and enter the following command to generate a key. This command works for Windows 10:
 
    ```bash{promptUser: winshell}
-   ssh-keygen -t rsa -m PEM
+   ssh-keygen -t rsa -b 4096 -m PEM
    ```
 
   Do not edit the default location of `~/.ssh/id_rsa` unless you have a reason to change it. If the command says the key already exists, you can either overwrite it, or continue to the next step with your existing key.

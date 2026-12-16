@@ -32,12 +32,12 @@ runs:
   using: 'composite'
   steps:
     - name: Setup PHP (required for Terminus)
-      uses: shivammathur/setup-php@v2
+      uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
       with:
         php-version: '8.4'
 
     - name: Install and authenticate Terminus
-      uses: pantheon-systems/terminus-github-actions@v1
+      uses: pantheon-systems/terminus-github-actions@409451ede17f75acac08f42edc823fee6c435057 # v1
       with:
         pantheon-machine-token: ${{ inputs.pantheon_machine_token }}
 

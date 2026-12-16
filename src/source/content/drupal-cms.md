@@ -37,7 +37,7 @@ CMS 2.0 introduces several architectural changes over the 1.x release. See the f
 ## Installing Drupal CMS on Pantheon
 
 Drupal CMS can be installed in a fresh sandbox site on Pantheon.
-[This link will take you straight to site creation with Drupal CMS in the dashboard](https://dashboard.pantheon.io/sites/create?upstream_id=462d08e2-3322-48a1-b150-f12a075eaabe).
+[Create a site with Drupal CMS in the dashboard](https://dashboard.pantheon.io/create-site-from-upstream/462d08e2-3322-48a1-b150-f12a075eaabe).
 
 ![Drupal CMS Dashboard](../images/drupalcms/deploying-drupalcms-dashboard.png)
 
@@ -50,6 +50,8 @@ terminus site:create <your_site_name> "Your Site Name" drupal-cms-composer-manag
 After the site creation process provisions a database, code, and other resources, use the browser-based installer to set up your Drupal CMS site.
 
 ![The Drupal CMS installation screen](../images/drupalcms/configure-drupalcms.png)
+
+**Use SFTP mode while you install.** The Drupal CMS installer writes files into your site's code directory, so the Dev environment (or Multidev) must be in SFTP mode while you run it.
 
 ## Troubleshooting common issues with Drupal CMS
 

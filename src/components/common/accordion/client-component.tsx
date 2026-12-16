@@ -30,7 +30,8 @@ export const AccordionClient = ({
       summary={title}
       className={cn("docs-accordion", styles.docsAccordion)}
     >
-      {children}
+      {/* pds-prose spacing only reaches direct children. */}
+      <div className="pds-prose">{children}</div>
     </ExpansionPanel>
   );
 };

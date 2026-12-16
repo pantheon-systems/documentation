@@ -22,7 +22,7 @@ This process assumes you already have a static site developed and that you have 
 
 ## What is an Empty Upstream?
 
-An empty Upstream is an [Upstream](/guides/custom-upstream) repository (a [Start State](/start-state)) that does not have any content or code. For cases when a customer needs a blank start state, Pantheon provides an empty Upstream.
+An empty Upstream is an [Upstream](/guides/upstream) repository (a [Start State](/start-state)) that does not have any content or code. For cases when a customer needs a blank start state, Pantheon provides an empty Upstream.
 
 Commonly, an empty Upstream is used as part of a [Build Tools](/guides/build-tools) setup. In this doc, we use it to host static HTML or PHP sites.
 
@@ -34,7 +34,7 @@ There are two ways to create an empty Upstream site: via the [Pantheon Dashboard
 
 - Via the Pantheon Dashboard:
 
-  - Use the [Empty Site Upstream](https://dashboard.pantheon.io/sites/create?upstream_id=4c7176de-e079-eed1-154d-44d5a9945b65)
+  - Use the [Empty Site Upstream](https://dashboard.pantheon.io/create-site-from-upstream/4c7176de-e079-eed1-154d-44d5a9945b65)
 
 - Via Terminus:
 
@@ -52,7 +52,7 @@ Once the files have been added to the Site, [commit the code](/guides/sftp/sftp-
 
 ### Can I create a static site on Pantheon?
 
-Yes! You can start a new static site using an [empty Upstream](https://dashboard.pantheon.io/sites/create?upstream_id=4c7176de-e079-eed1-154d-44d5a9945b65).
+Yes. You can start a new static site using an [empty Upstream](https://dashboard.pantheon.io/create-site-from-upstream/4c7176de-e079-eed1-154d-44d5a9945b65).
 
 ### Can I add static files to an existing WordPress or Drupal site?
 
@@ -100,4 +100,4 @@ For other Decoupled configurations, please refer to our [Front-End Sites](/guide
 
 - [Choosing Your Start State](/start-state)
 - [Switch Upstreams](/terminus/examples#switch-upstreams)
-- [Introduction to Custom Upstreams](/guides/custom-upstream)
+- [Introduction to Upstreams](/guides/upstream)
