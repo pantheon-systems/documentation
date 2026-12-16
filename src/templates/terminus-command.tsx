@@ -1,7 +1,11 @@
 import { DocsPage } from "@/components/docs-page";
 import HeaderBody from "@/components/common/header-body";
 
-import { CommandType } from "@/components/common/commands/types";
+import {
+  CommandArgument,
+  CommandType,
+} from "@/components/common/commands/types";
+import { InlineMarkdown } from "@/components/common/commands/inline-markdown";
 import { Partial } from "@/components/common/partial-component";
 import Link from "next/link";
 import { Pre } from "@/components/ui/mdx-wrapper/pre";
@@ -15,6 +19,12 @@ export const TerminusCommandTemplate = ({
 }) => {
   const options = Object.values(command.definition.options).sort((a, b) =>
     a.name.localeCompare(b.name),
+  );
+
+  // Keep positional order (do not sort). Commands without arguments serialize
+  // `arguments` as `[]` rather than `{}`; Object.values handles both.
+  const args: CommandArgument[] = Object.values(
+    command.definition.arguments ?? {},
   );
 
   return (
@@ -40,7 +50,9 @@ export const TerminusCommandTemplate = ({
       <article className="pds-pad-block-end-2xl">
         <div className="pds-prose">
           <h2>Description</h2>
-          <p>{command.description}</p>
+          <p>
+            <InlineMarkdown>{command.description}</InlineMarkdown>
+          </p>
 
           <h2>Example Usage</h2>
           <div className="pds-mar-block-start-l pds-mar-block-end-4xl">
@@ -78,6 +90,32 @@ export const TerminusCommandTemplate = ({
             })}
           </div>
 
+          {args.length > 0 && (
+            <>
+              <h2>Arguments</h2>
+              <div className="pds-mar-block-end-4xl">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Argument</th>
+                      <th>Description</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {args.map((arg) => (
+                      <tr key={arg.name}>
+                        <td>{arg.name}</td>
+                        <td>
+                          <InlineMarkdown>{arg.description}</InlineMarkdown>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </>
+          )}
+
           <h2>Options</h2>
           <div className="pds-mar-block-end-4xl">
             <table>
@@ -91,7 +129,9 @@ export const TerminusCommandTemplate = ({
                 {options.map((option) => (
                   <tr key={option.name}>
                     <td>{option.name}</td>
-                    <td>{option.description}</td>
+                    <td>
+                      <InlineMarkdown>{option.description}</InlineMarkdown>
+                    </td>
                   </tr>
                 ))}
               </tbody>
