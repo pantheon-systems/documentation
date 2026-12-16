@@ -5,7 +5,7 @@ published_at: ""
 categories: [infrastructure, deprecated, action-required]
 ---
 
-As previously announced, PHP 7.4 reached End of Sale on December 31, 2026. New sites can no longer be created with this version.
+As [previously announced](/release-notes/2026/09/php-74-end-of-sale), PHP 7.4 reached End of Sale on December 31, 2026. This version is no longer available for new sites.
 
 ## What this means for existing sites
 
