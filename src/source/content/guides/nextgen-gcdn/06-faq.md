@@ -6,7 +6,7 @@ description: Get answers to your Next-generation Global CDN questions.
 tags: [cache, cdn, security]
 contributors: [conorbauer, jazzsequence]
 showtoc: true
-reviewed: "2026-11-16"
+reviewed: "2026-12-15"
 permalink: docs/guides/nextgen-gcdn/faq
 contenttype: [guide]
 innav: [false]
@@ -21,9 +21,35 @@ integration: [--]
 
 This section provides answers to frequently asked questions about our Next Generation GCDN powered by Cloudflare.
 
+### Is there a deadline to upgrade?
+
+Yes. Pantheon is retiring the legacy Global CDN and moving every site to the next-generation GCDN. Upgrade your sites by March 31, 2027.
+
+As early as April 2027, Pantheon will automatically move any remaining sites. We'll confirm the exact date at least 30 days in advance. Once a site moves, it can't return to the legacy CDN.
+
+The automatic move switches the Pantheon IP addresses your DNS points to, but it can't change settings your team manages outside Pantheon, such as DNS records that point somewhere else, custom certificates, or a CDN or proxy in front of your site. If those settings aren't ready, your site may see errors or downtime after the move. Upgrading on your own schedule lets you test and fix issues before visitors notice. See [Required Upgrade to the Next-generation GCDN](/guides/nextgen-gcdn/required-upgrade) for the setups to check before the automatic move.
+
+[Advanced Edge](/guides/nextgen-gcdn/advanced-edge) (formerly AGCDN) sites have the same March 31, 2027 deadline. See [I use AGCDN. What should I do?](#i-use-agcdn-what-should-i-do).
+
+### What happens if I don't change my DNS?
+
+If your domain's A and AAAA records use the IP addresses Pantheon gave you (for example, `23.185.0.X` and `2620:12a:8000::X`), your traffic reaches the next-generation GCDN after the automatic move without a DNS change on your side. Those addresses belong to Pantheon, and on the move date Pantheon switches them from the legacy CDN to the next-generation GCDN.
+
+That doesn't mean your site keeps working without interruption. A domain only works on the next-generation GCDN once its certificate and settings are in place there. Because every remaining site moves at the same time, Pantheon can't predict how long that takes for any one site. Your site may be down, or visitors may see security errors, for an unknown period after the move.
+
+To avoid this, upgrade before March 31, 2027. When you upgrade yourself, the certificate is issued before you update DNS, so you can test your site and switch over without downtime.
+
+The automatic move can't help if your DNS points anywhere other than Pantheon's IP addresses, for example:
+
+- A CNAME to a Pantheon platform hostname, such as `live-SITENAME.pantheonsite.io`
+- A Fastly CNAME, or a Fastly address that isn't one of Pantheon's
+- Another CDN or proxy in front of Pantheon
+
+These setups need your action before March 31, 2027. See [Required Upgrade to the Next-generation GCDN](/guides/nextgen-gcdn/required-upgrade) for each one.
+
 ### How do I know if my site is eligible?
 
-Eligible sites will see a next-generation GCDN banner on the site dashboard. If you don't see the banner, your site may use Front-End Sites (FES), which the upgrade excludes. [Advanced Global CDN (AGCDN)](/guides/agcdn) sites also won't show the upgrade button until you've spoken with Pantheon. See [I use AGCDN. What should I do?](#i-use-agcdn-what-should-i-do). If you aren't sure about your eligibility, please reach out to Pantheon Support.
+Eligible sites will see a next-generation GCDN banner on the site dashboard. [Advanced Edge](/guides/nextgen-gcdn/advanced-edge) (formerly AGCDN) sites won't show the upgrade button until you've spoken with Pantheon. See [I use AGCDN. What should I do?](#i-use-agcdn-what-should-i-do). If you aren't sure about your eligibility, please reach out to Pantheon Support.
 
 ### How do I upgrade to the next-generation GCDN?
 
@@ -31,27 +57,35 @@ Start the upgrade from the site dashboard or with the [GCDN Terminus plugin](htt
 
 ### Are new sites created on the next-generation GCDN by default?
 
-Yes, as of September 10, 2026. New sites created on Pantheon are provisioned on the next-generation GCDN by default. Sites created before this date are not affected and remain eligible for migration through the normal [migration path](/guides/nextgen-gcdn/setup). [Advanced Global CDN (AGCDN)](/guides/agcdn) customers are not affected by this change. If you have questions, [contact Pantheon Support](/guides/support/contact-support/).
+Yes, as of September 10, 2026. New sites created on Pantheon are provisioned on the next-generation GCDN by default. Sites created before this date stay on the legacy CDN until you [upgrade](/guides/nextgen-gcdn/setup) them or Pantheon [moves them automatically](/guides/nextgen-gcdn/required-upgrade).
+
+If your workspace uses AGCDN and hasn't moved to [Advanced Edge](/guides/nextgen-gcdn/advanced-edge) yet, new sites in that workspace may still be created on the legacy CDN so they can use your AGCDN configuration. These sites also need to move by March 31, 2027, so include them when you plan your migration with Pantheon. If you have questions, [contact Pantheon Support](/guides/support/contact-support/).
 
 ### I have a Custom Certificate. Can I migrate?
 
-Yes. Sites using [customer-provided TLS certificates](/custom-certificates) are supported on GCDN. Migration for these sites is owned by our Professional Services team and coordinated through support — [open a support ticket](/guides/support/contact-support/) to get started.
+Yes. Existing custom certificates can't be transferred to the next-generation GCDN, so you need a new certificate signed from a Pantheon-generated certificate signing request (CSR). You can choose how to do this:
+
+- **Work with Pantheon Professional Services:** [Open a support ticket](/guides/support/contact-support/), and Professional Services will generate the CSR, upload the certificate once your certificate authority signs it, and coordinate the upgrade with you. If you're not sure which option fits, start here.
+- **Do it yourself with Terminus:** If your organization has the custom certificate add-on, use version 1.0.0 or later of the [GCDN Terminus plugin](https://github.com/pantheon-systems/terminus-gcdn-plugin):
+  1. Start the upgrade, but don't update DNS yet.
+  1. Generate a CSR for every hostname the certificate should cover: `terminus gcdn:cert:csr <site>.live example.com www.example.com --file=example.com.csr`
+  1. Give the CSR to your certificate authority to sign.
+  1. Upload the signed certificate and its chain: `terminus gcdn:cert:upload <site>.live example.com.crt --chain=example.com.chain.crt`
+  1. Confirm the certificate with `terminus gcdn:cert:list <site>.live`, then update DNS.
+
+  See [Custom Certificates](/guides/nextgen-gcdn/custom-certificates) for the full steps, including wildcard certificates and plugin updates.
+
+Put the new certificate in place before March 31, 2027. Otherwise, visitors see security errors after the [automatic move](/guides/nextgen-gcdn/required-upgrade).
 
 ### I use AGCDN. What should I do?
 
-If you're already working with Pantheon on your AGCDN migration, keep going. The rest of this answer is for AGCDN sites that haven't started.
+AGCDN is now [Advanced Edge](/guides/nextgen-gcdn/advanced-edge), and it's generally available on the next-generation GCDN. Complete your migration by March 31, 2027. Sites that haven't migrated by then are [moved automatically](/guides/nextgen-gcdn/required-upgrade) as early as April 2027, lose their advanced edge features, and may see errors or service interruptions.
 
-Pantheon coordinates the upgrade for AGCDN sites, so don't start a self-service upgrade on your own. The upgrade button doesn't appear on the site dashboard until you've spoken with Pantheon, and you shouldn't run `terminus gcdn:upgrade` either, because Pantheon needs to upload your AGCDN configuration first.
+Pantheon Professional Services coordinates the migration for AGCDN sites, so don't start a self-service upgrade on your own. The upgrade button doesn't appear on the site dashboard until you've spoken with Pantheon, and you shouldn't run `terminus gcdn:upgrade` either, because Pantheon needs to migrate your AGCDN configuration first. Professional Services reviews your current configuration, migrates your supported rules, gives you the migrated configuration to review, and schedules the DNS cutover with you.
 
-Pantheon Support will open a support ticket and email you by December 15, 2026 to schedule the upgrade. You can also [contact Pantheon Support](/guides/support/contact-support/) or your Account Team at any time to get started sooner.
-
-Your current AGCDN configuration continues to work in the meantime.
+Pantheon has opened a support ticket and sent an email to each AGCDN customer. Reply on that ticket with your technical contact and preferred timing. If you haven't been contacted, [contact Pantheon Support](/guides/support/contact-support/) or your Account Team. If you're already working with Pantheon on your migration, keep going.
 
 If you already ran the upgrade yourself on an AGCDN site, from the dashboard or with Terminus, do not change your DNS records. [Contact Pantheon Support](/guides/support/contact-support/) for next steps.
-
-### What is the timeline for AGCDN to be supported?
-
-Pantheon Support will contact AGCDN customers by December 15, 2026 with a support ticket and an email to coordinate the upgrade. If you're already working with Pantheon on your migration, you don't need to wait for that message. If you haven't started, you don't need to wait to ask about your site either. [Contact Pantheon Support](/guides/support/contact-support/) or your Account Team.
 
 ### What changes when I migrate?
 
@@ -63,7 +97,9 @@ No. The migration is transparent to your Drupal or WordPress application. No cod
 
 ### Will my site have downtime during migration?
 
-No. The migration process is designed to avoid downtime. During DNS propagation, traffic may temporarily alternate between the old and new CDN, but your site remains accessible throughout.
+Not when you upgrade yourself and follow the [setup guide](/guides/nextgen-gcdn/setup). The process is designed to avoid downtime. During DNS propagation, traffic may temporarily alternate between the old and new CDN, but your site remains accessible throughout.
+
+Sites that Pantheon moves automatically after March 31, 2027 can see errors or downtime if settings outside Pantheon aren't ready. See [Required Upgrade to the Next-generation GCDN](/guides/nextgen-gcdn/required-upgrade).
 
 ### Does the Pantheon Advanced Page Cache module/plugin still work?
 
