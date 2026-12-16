@@ -5,7 +5,7 @@ published_at: "2026-12-15T17:00:00Z"
 categories: [drupal, deprecated, action-required, user-interface]
 description: "Drupal 10 reached end of life on December 11, 2026 and is no longer offered when you create a site in the dashboard. Upgrade to Drupal 11."
 ---
-Drupal 10 reached end of life on December 11, 2026.
+Drupal 10 reached end of life on [December 11, 2026](https://www.drupal.org/psa-2026-12-11).
 
 ## What's changing
 
