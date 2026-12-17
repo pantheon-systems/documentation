@@ -61,7 +61,17 @@ Refer to [Create a New CMS Site](/guides/getstarted/addsite/#create-a-new-cms-si
 
 For more details, see [Drupal 12](https://new.drupal.org/about/12) on drupal.org. For the changes that affect an upgrade, see [Upgrade Drupal 11 to Drupal 12](/drupal-11-to-12-upgrade).
 
+### Drush 15 and `dr`
+Drupal 12 sites use Drush 15, which builds on the `dr` command line tool in Drupal core. Both are still in development, so expect changes:
+
+* Commands might change between releases.
+* `dr` doesn't have every Drush command yet. For example, `status` and `pm:list` (`pml`) aren't available.
+* Some contributed modules' Drush commands don't work with Drush 15 and `dr` yet. See [Contributed modules](#contributed-modules).
+
+New Drupal 12 sites start on Drush 15.0.0-rc1. Drush 15 is built on `dr`, so some commands and options differ from earlier Drush versions. You run commands the same way, with `terminus drush <site>.<env> -- <command>`.
+
 ### Module compatibility
+#### Pantheon modules
 Drupal 12 compatibility for Pantheon's modules is in progress. These modules support Drupal 12:
 
 * Pantheon Advanced Page Cache [version 2.5.0](https://www.drupal.org/project/pantheon_advanced_page_cache/releases/2.5.0)
@@ -75,6 +85,11 @@ composer require drupal/search_api_solr:4.4.x-dev drupal/search_api_pantheon:8.x
 ```
 
 Then run `drush updb` and follow [Apache Solr for Drupal](/guides/pantheon-search/solr-drupal/solr-drupal) to configure search. If you upgrade from Search API Pantheon 8.3.x or earlier, uninstall `search_api_pantheon_admin` first. On Drush 14, index content from the Drupal admin or with cron: `drush search-api:index` fails until [Search API issue #3636570](https://www.drupal.org/i/3636570) ships.
+
+#### Contributed modules
+Before you use a contributed module on Drupal 12, check that it has a release that supports Drupal 12. If it doesn't, check the module's issue queue on drupal.org for a patch, and apply it with [`cweagans/composer-patches`](https://github.com/cweagans/composer-patches). For the steps, see [Upgrade Drupal 11 to Drupal 12](/drupal-11-to-12-upgrade).
+
+A module that supports Drupal 12 can still have Drush commands that don't work with Drush 15 and `dr` yet. Before you rely on a module's Drush commands, check that the module supports Drush 15 and `dr`.
 
 ### Known issues
 After you install Drupal 12 in the browser, you may see this error from Drupal core:
