@@ -109,7 +109,7 @@ Test the upgrade on a [Multidev](/guides/multidev) environment before it reaches
 
 1. Scan your custom code for Drupal 12 compatibility with Upgrade Status and [Drupal Rector](https://www.drupal.org/project/rector), and fix the deprecations by hand where needed.
 
-1. If the code has custom Drush commands, rewrite them as Symfony command classes for the `dr` CLI. Drush 15 only finds commands written that way. For more details, see [Drush 15 and `dr`](/supported-drupal#drush-15-and-dr).
+1. If your custom modules provide Drush commands, port them to the `dr` CLI. Drush 15 doesn't load Drush-style command classes. It only finds Symfony commands that use the `#[AsCommand]` attribute in a module's `src/Command` directory. To learn more about porting the commands, refer to the [Drush command porting guide](https://www.drupal.org/docs/develop/drupal-apis/command-line-interface-cli-api/drush-command-porting-guide-to-the-new-dr-drupal-core-cli) on drupal.org.
 
 1. When the scan is done, uninstall the Upgrade Status module so that it doesn't reach Live. Leave its code in place for now:
 
