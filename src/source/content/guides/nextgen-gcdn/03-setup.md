@@ -289,4 +289,4 @@ If your CDN cannot set the outbound SNI independently of the configured origin h
 
 If the service in front of Pantheon is your own Cloudflare zone, use the [Orange-to-Orange configuration](/guides/nextgen-gcdn/o2o) instead.
 
-Upgrade before the [automatic move](/guides/nextgen-gcdn/required-upgrade). After it, your CDN's connection to Pantheon stops matching, and forwarded traffic may be rejected.
+Upgrade before the [automatic move](/guides/nextgen-gcdn/required-upgrade). After the automatic move, your CDN's connection to Pantheon stops matching, and forwarded traffic may be rejected.

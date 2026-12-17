@@ -70,7 +70,7 @@ Keep in mind:
 
 After migrating to the next-generation GCDN, monitor your automated integrations (CI/CD tools, feed importers, monitoring services, API clients) to ensure they are not being blocked. If a service stops working, generate a bot bypass token and add it to that service's requests as described above. If the bypass token doesn't cover your situation, contact Pantheon support to request an exception.
 
-Sites that Pantheon moves automatically are affected the same way: bot protection may challenge requests from automated tools and cause them to fail. See [Required Upgrade to the Next-generation GCDN](/guides/nextgen-gcdn/required-upgrade).
+If Pantheon moves your site automatically before you've tested these services, bot protection may challenge their requests and cause them to fail. Upgrade and test first. See [Required Upgrade to the Next-generation GCDN](/guides/nextgen-gcdn/required-upgrade).
 
 ### User-Agent bypass
 
@@ -147,7 +147,7 @@ Sites using [customer-provided TLS certificates](/custom-certificates) are now s
 
 Organizations with the custom certificate add-on can generate CSRs and upload signed certificates themselves with Terminus. See [Custom certificates](/guides/nextgen-gcdn/custom-certificates).
 
-Put the new certificate in place before March 31, 2027. Otherwise, visitors see security errors after the [automatic move](/guides/nextgen-gcdn/required-upgrade).
+Existing custom certificates can't be transferred to the next-generation GCDN. Put a new certificate in place before March 31, 2027. Otherwise, visitors see security errors after the [automatic move](/guides/nextgen-gcdn/required-upgrade).
 
 ### Platform vanity domains
 
