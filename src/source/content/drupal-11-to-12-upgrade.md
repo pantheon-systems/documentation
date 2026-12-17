@@ -51,15 +51,16 @@ Test the upgrade on a [Multidev](/guides/multidev) environment before it reaches
 
 ### Update Drupal 11
 
-1. Update Drupal core to the latest 11.x release and push the change. Drupal 11.4 and later need `symfony/runtime` allowed in `config.allow-plugins`, so the first command allows it. Fix any errors while the site is still on Drupal 11, so the compatibility report in the next steps runs against current core:
+1. Make sure Drupal core is on the latest 11.x release:
 
    ```bash{promptUser: user}
-   composer config allow-plugins.symfony/runtime true
    composer update "drupal/core-*" --with-all-dependencies
    git add composer.json composer.lock
    git commit -m "Update Drupal core to the latest 11.x release"
    git push origin <multidev>
    ```
+
+   If core is already current and there is nothing to commit, skip the commit and push.
 
    Wait for the build to finish in the Site Dashboard before you run Drush commands. Then run the database updates:
 
@@ -88,7 +89,6 @@ Test the upgrade on a [Multidev](/guides/multidev) environment before it reaches
 1. On Drupal 11, prepare each removed module or theme that your site uses:
 
    - **Contributed replacement:** Add the contributed project with Composer, and keep the module or theme enabled. Uninstalling deletes its data and configuration. Review each replacement, because the security team doesn't cover all of them.
-   - **Search:** Use [Search API](https://www.drupal.org/project/search_api) with Pantheon Search. See [Apache Solr for Drupal](/guides/solr-drupal/solr-drupal).
    - **Claro:** If it's your administration theme, switch to Default Admin or add the contributed Claro theme.
    - **Migrate Drupal and Migrate Drupal UI:** Uninstall them. They have no contributed replacement.
 
@@ -101,7 +101,7 @@ Test the upgrade on a [Multidev](/guides/multidev) environment before it reaches
 
    <Alert title="Warning" type="danger">
 
-   Uninstall a module before you remove its code. Removing the code first causes errors. Uninstall the module in every environment before you deploy the code removal.
+   Uninstall a module before you remove its code. Removing the code first causes errors.
 
    </Alert>
 
@@ -185,7 +185,12 @@ Every uninstall has now reached Dev, Test, and Live, so the code of those module
    composer update -W
    ```
 
-   If Composer reports that `drupal/core` requires PHP 8.5.0 or later, run the command again. Pantheon's update script sets `config.platform.php` in `composer.json` to match `pantheon.yml`, and the change takes effect on the next run.
+   If Composer reports that `drupal/core` requires PHP 8.5.0 or later, run the command again. Pantheon's update script sets `config.platform.php` in `composer.json` to match `pantheon.yml`, and the change takes effect on the next run. If the value doesn't change, apply any remaining upstream updates, or set it yourself and check it:
+
+   ```bash{promptUser: user}
+   composer config platform.php 8.5.9
+   composer config platform.php
+   ```
 
 1. Commit `composer.json` and `composer.lock`, and push to the Multidev. Pantheon runs `composer install`, which reads only the lock file.
 
