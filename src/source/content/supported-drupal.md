@@ -76,6 +76,9 @@ terminus drush <site>.<env> -- cr
 
 For more information, see [drupal.org issue #3634413](https://www.drupal.org/project/drupal/issues/3634413).
 
+#### Autopilot
+Autopilot doesn't fully support Drupal 12 yet. Until support is added, update your site with Terminus or the dashboard.
+
 ### Module compatibility
 Drupal 12 compatibility for Pantheon's modules is in progress. These modules support Drupal 12:
 
