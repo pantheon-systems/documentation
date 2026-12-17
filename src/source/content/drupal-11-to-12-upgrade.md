@@ -91,7 +91,6 @@ Test the upgrade on a [Multidev](/guides/multidev) environment before it reaches
    - **Search:** Use [Search API](https://www.drupal.org/project/search_api) with Pantheon Search. See [Apache Solr for Drupal](/guides/solr-drupal/solr-drupal).
    - **Claro:** If it's your administration theme, switch to Default Admin or add the contributed Claro theme.
    - **Migrate Drupal and Migrate Drupal UI:** Uninstall them. They have no contributed replacement.
-   - **Navigation Top Bar:** Uninstall it if you still have it. This applies only if you update from a version earlier than Drupal 11.5.
 
 1. Uninstall the removed modules and themes that your site doesn't use, and any incompatible contributed ones. Use the Drupal UI (**Extend** > **Uninstall**, and themes under **Appearance**) or Terminus:
 

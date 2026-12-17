@@ -20,7 +20,7 @@ The following table indicates availability of the specified Drupal versions, as 
 | Drupal CMS          | <Check/> | <Check/>           | <Check/>
 | 12          | <Check/> | <Check/>           | <Check/>
 | 11          | <Check/> | <Check/>           | <Check/>
-| 10          | <Check/> <Popover title="Drupal 10 — End of Life" content="Drupal 10 reached its end of life on December 11, 2026. It no longer receives security updates from the Drupal community. We do not recommend it for new sites. Upgrade to Drupal 11 or Drupal 12." />        | <Xmark/>           | <Check/>          |
+| 10          | <Check/> <Popover title="Drupal 10 — End of Life" content="Drupal 10 reached its end of life on December 11, 2026. It no longer receives security updates from the Drupal community. Existing sites continue to run on Pantheon, but we strongly recommend upgrading to Drupal 11 first, then Drupal 12." />        | <Xmark/>           | <Xmark/>          |
 | 9           |<Check/> <Popover title="Drupal 9 — End of Life" content="Drupal 9 reached its end of life on November 1, 2023. It no longer receives security updates from the Drupal community. Existing sites continue to run on Pantheon, but we strongly recommend migrating to Drupal 10 or 11." /> | <Xmark/>           | <Xmark/> |
 | 8           |<Check/> <Popover title="Drupal 8 — End of Life" content="Drupal 8 reached its end of life in November 2021. It no longer receives security updates from the Drupal community. Existing sites continue to run on Pantheon, but we strongly recommend migrating to Drupal 10 or 11." /> | <Xmark/>           | <Xmark/> |
 | 7           | <Check/>         | <Xmark/>           | <Check/> <Popover title="Drupal 7 LTS" content="Pantheon offers Long-Term Support for Drupal 7 sites on the platform at no extra cost. For more information, see the <a href='#drupal-7-long-term-support'>section below.</a>" />        |
@@ -91,7 +91,7 @@ Install Search API Pantheon with the development branch of Search API Solr:
 composer require drupal/search_api_solr:4.4.x-dev drupal/search_api_pantheon:8.x-dev -W
 ```
 
-Then run `drush updb` and follow [Apache Solr for Drupal](/guides/pantheon-search/solr-drupal/solr-drupal) to configure search. If you upgrade from Search API Pantheon 8.3.x or earlier, uninstall `search_api_pantheon_admin` first. On Drush 14, index content from the Drupal admin or with cron: `drush search-api:index` fails until [Search API issue #3636570](https://www.drupal.org/i/3636570) ships.
+Then run `terminus drush <site>.<env> -- updb` and follow [Apache Solr for Drupal](/guides/pantheon-search/solr-drupal/solr-drupal) to configure search. If you upgrade from Search API Pantheon 8.3.x or earlier, uninstall `search_api_pantheon_admin` first.
 
 #### Contributed modules
 Before you use a contributed module on Drupal 12, check that it has a release that supports Drupal 12. If it doesn't, check the module's issue queue on drupal.org for a patch, and apply it with [`cweagans/composer-patches`](https://github.com/cweagans/composer-patches). For the steps, see [Upgrade Drupal 11 to Drupal 12](/drupal-11-to-12-upgrade).
@@ -132,7 +132,7 @@ Refer to [Create a New CMS Site](/guides/getstarted/addsite/#create-a-new-cms-si
 
 If you already have a Drupal 10 site on Pantheon, follow [Upgrade Drupal 10 to Drupal 11](/drupal-10-to-11-upgrade) to upgrade your existing site to Drupal 11 via Composer. For the general process, see [How to upgrade from Drupal 10 to Drupal 11](https://www.drupal.org/docs/upgrading-drupal/upgrading-from-drupal-8-or-later/how-to-upgrade-from-drupal-10-to-drupal-11) on Drupal.org.
 
-Drupal 10 reached its end of life on [December 11, 2026](https://www.drupal.org/about/core/policies/core-release-cycles/schedule). It no longer receives security updates from the Drupal community. Upgrade to Drupal 11 or Drupal 12. For more information, see the [related article](https://pantheon.io/learning-center/drupal/10-end-of-life).
+Drupal 10 reached its end of life on December 11, 2026. It no longer receives security updates from the Drupal community. Upgrade to Drupal 11 first, then Drupal 12. For more information, see the [related article](https://pantheon.io/learning-center/drupal/10-end-of-life).
 
 ## Drupal 8 and 9 on Pantheon
 
