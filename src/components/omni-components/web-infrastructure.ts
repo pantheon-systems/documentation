@@ -146,7 +146,7 @@ const webInfrastructure = () => {
         simpleLink("/drupal-cms", "Drupal CMS"),
         simpleLink("/develop-drupal", "Overview"),
         simpleLink("/supported-drupal", "Supported Drupal Versions"),
-        simpleLink("/drupal-10-to-11-upgrade", "Drupal Upgrade Guides", [
+        simpleLink("/drupal-11-to-12-upgrade", "Drupal Upgrade Guides", [
           simpleLink("/drupal-10-to-11-upgrade", "Drupal 10 to Drupal 11"),
           simpleLink("/drupal-11-to-12-upgrade", "Drupal 11 to Drupal 12"),
         ]),

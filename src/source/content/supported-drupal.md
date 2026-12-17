@@ -62,13 +62,19 @@ Refer to [Create a New CMS Site](/guides/getstarted/addsite/#create-a-new-cms-si
 For more details, see [Drupal 12](https://new.drupal.org/about/12) on drupal.org. For the changes that affect an upgrade, see [Upgrade Drupal 11 to Drupal 12](/drupal-11-to-12-upgrade).
 
 ### Drush 15 and `dr`
-Drupal 12 sites use Drush 15, which builds on the `dr` command line tool in Drupal core. Both are still in development, so expect changes:
+Drupal 12 sites use [Drush 15](https://weitzman.github.io/blog/drush-15), and new sites start on Drush 15.0.0-rc1.
 
-* Commands might change between releases.
-* `dr` doesn't have every Drush command yet. For example, `status` and `pm:list` (`pml`) aren't available.
-* Some contributed modules' Drush commands don't work with Drush 15 and `dr` yet. See [Contributed modules](#contributed-modules).
+Drush 15 is built on [`dr`](https://www.drupal.org/node/3584928), Drupal core's command-line interface, which runs from `vendor/bin/dr`.
 
-New Drupal 12 sites start on Drush 15.0.0-rc1. Drush 15 is built on `dr`, so some commands and options differ from earlier Drush versions. You run commands the same way, with `terminus drush <site>.<env> -- <command>`.
+On Pantheon, use `terminus drush` to run `dr` commands.
+
+```bash{promptUser: user}
+terminus drush <site>.<env> -- <command>
+```
+
+To see the commands available on a site, run `terminus drush <site>.<env> -- list`. For the commands Drush 15 provides, see [Drush 15 commands](https://www.drush.org/15.x/commands/all/).
+
+To use a custom or contrib command from an earlier Drush version, port it to a Symfony command class (`#[AsCommand]` in the module's `src/Command` directory). See the [Drush command porting guide to the new dr Drupal core CLI](https://www.drupal.org/docs/develop/drupal-apis/command-line-interface-cli-api/drush-command-porting-guide-to-the-new-dr-drupal-core-cli) on drupal.org.
 
 ### Module compatibility
 #### Pantheon modules
@@ -77,8 +83,9 @@ Drupal 12 compatibility for Pantheon's modules is in progress. These modules sup
 * Pantheon Advanced Page Cache [version 2.5.0](https://www.drupal.org/project/pantheon_advanced_page_cache/releases/2.5.0)
 * Pantheon Secrets [version 1.1.3](https://www.drupal.org/project/pantheon_secrets/releases/1.1.3)
 * Pantheon Domain Masking [version 2.3.0](https://github.com/pantheon-systems/pantheon_domain_masking/releases/tag/2.3.0)
+* [Search API Pantheon](https://www.drupal.org/project/search_api_pantheon) on its development branch (`8.x-dev`) until a stable release ships
 
-Search API Pantheon supports Drupal 12 on its development branch until a stable release ships. Install it with the development branch of Search API Solr:
+Install Search API Pantheon with the development branch of Search API Solr:
 
 ```bash{promptUser: user}
 composer require drupal/search_api_solr:4.4.x-dev drupal/search_api_pantheon:8.x-dev -W
@@ -109,7 +116,7 @@ For more information, see [drupal.org issue #3634413](https://www.drupal.org/pro
 #### Autopilot
 Autopilot doesn't fully support Drupal 12 yet. Until support is added, update your site with Terminus or the dashboard.
 
-#### Installing with `dr install`
+#### Installing with the `dr install` command
 [Drupal core issue #3594320](https://www.drupal.org/project/drupal/issues/3594320) affects the `dr install` command. It reports Drupal as installed as soon as `settings.php` defines a database connection, even if the database is empty.
 
 The Drupal 12 upstream on Pantheon always defines one, so on a new site `dr install` exits without installing:
