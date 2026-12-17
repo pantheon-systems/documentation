@@ -25,6 +25,7 @@ Be sure that you have:
 - [Terminus](/terminus) installed on your local computer.
 - A [local clone](/guides/git/git-config#clone-your-site-codebase) of your code repository.
 - A recent [backup](/guides/backups) of Live.
+- MariaDB 10.6 on Dev, Test, and Live. Pantheon migrates a site to MySQL 8.4 only from MariaDB 10.6, so a site on an older MariaDB version must upgrade to 10.6 first. The guide covers this in the PHP and database step.
 
 On Pantheon, Drupal 12 runs on PHP 8.5 and [MySQL 8.4](/guides/mariadb-mysql/mysql-84). If your site runs an older PHP version or MariaDB, follow this guide to upgrade both.
 
@@ -232,11 +233,11 @@ Before you deploy to an environment, [create a backup](/guides/backups/create-ba
 
 You can merge and deploy from the Site Dashboard or with Terminus. The steps below use Terminus. For the Dashboard, see [Pantheon Workflow](/pantheon-workflow).
 
-The `cim` commands import configuration. If your site doesn't use [configuration management](/drupal-configuration-management), skip them.
+You follow this section twice: once to deploy the Drupal 11 changes, and again to deploy the Drupal 12 changes.
 
 1. Test the site on the Multidev against everything it does in production. Check that the status report and logs show no new errors, that content, Views, and cron work as before, and that add-ons and integrations behave as before.
 
-1. Merge the Multidev into Dev, run the database updates, import the configuration, and retest:
+1. Merge the Multidev into Dev, run the database updates, import the configuration, and retest. The `cim` command imports configuration, so if your site doesn't use [configuration management](/drupal-configuration-management), skip it here and in the next two steps:
 
    ```bash{promptUser: user}
    terminus multidev:merge-to-dev <site>.<multidev> --updatedb
