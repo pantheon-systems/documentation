@@ -51,7 +51,7 @@ Test the upgrade on a [Multidev](/guides/multidev) environment before it reaches
 
 ### Update Drupal 11
 
-1. Make sure Drupal core is on the latest 11.x release:
+1. Make sure Drupal core is on 11.5.x or later. If it isn't, update it:
 
    ```bash{promptUser: user}
    composer update "drupal/core-*" --with-all-dependencies
@@ -59,8 +59,6 @@ Test the upgrade on a [Multidev](/guides/multidev) environment before it reaches
    git commit -m "Update Drupal core to the latest 11.x release"
    git push origin <multidev>
    ```
-
-   If core is already current and there is nothing to commit, skip the commit and push.
 
    Wait for the build to finish in the Site Dashboard before you run Drush commands. Then run the database updates:
 
