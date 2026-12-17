@@ -61,7 +61,22 @@ Refer to [Create a New CMS Site](/guides/getstarted/addsite/#create-a-new-cms-si
 
 For more details, see [Drupal 12](https://new.drupal.org/about/12) on drupal.org. For the changes that affect an upgrade, see [Upgrade Drupal 11 to Drupal 12](/drupal-11-to-12-upgrade).
 
-### Known issue
+### Module compatibility
+Drupal 12 compatibility for Pantheon's modules is in progress. These modules support Drupal 12:
+
+* Pantheon Advanced Page Cache [version 2.5.0](https://www.drupal.org/project/pantheon_advanced_page_cache/releases/2.5.0)
+* Pantheon Secrets [version 1.1.3](https://www.drupal.org/project/pantheon_secrets/releases/1.1.3)
+* Pantheon Domain Masking [version 2.3.0](https://github.com/pantheon-systems/pantheon_domain_masking/releases/tag/2.3.0)
+
+Search API Pantheon supports Drupal 12 on its development branch until a stable release ships. Install it with the development branch of Search API Solr:
+
+```bash{promptUser: user}
+composer require drupal/search_api_solr:4.4.x-dev drupal/search_api_pantheon:8.x-dev -W
+```
+
+Then run `drush updb` and follow [Apache Solr for Drupal](/guides/pantheon-search/solr-drupal/solr-drupal) to configure search. If you upgrade from Search API Pantheon 8.3.x or earlier, uninstall `search_api_pantheon_admin` first. On Drush 14, index content from the Drupal admin or with cron: `drush search-api:index` fails until [Search API issue #3636570](https://www.drupal.org/i/3636570) ships.
+
+### Known issues
 After you install Drupal 12 in the browser, you may see this error from Drupal core:
 
 ```text
@@ -89,21 +104,6 @@ terminus drush <site>.<env> -- install
 ```
 
 To install Drupal, use the web installer at `/core/install.php` on your site.
-
-### Module compatibility
-Drupal 12 compatibility for Pantheon's modules is in progress. These modules support Drupal 12:
-
-* Pantheon Advanced Page Cache [version 2.5.0](https://www.drupal.org/project/pantheon_advanced_page_cache/releases/2.5.0)
-* Pantheon Secrets [version 1.1.1](https://www.drupal.org/project/pantheon_secrets/releases/1.1.1)
-* Pantheon Domain Masking [version 2.3.0](https://github.com/pantheon-systems/pantheon_domain_masking/releases/tag/2.3.0)
-
-Search API Pantheon supports Drupal 12 on its development branch until a stable release ships. Install it with the development branch of Search API Solr:
-
-```bash{promptUser: user}
-composer require drupal/search_api_solr:4.4.x-dev drupal/search_api_pantheon:8.x-dev -W
-```
-
-Then run `drush updb` and follow [Apache Solr for Drupal](/guides/pantheon-search/solr-drupal/solr-drupal) to configure search. If you upgrade from Search API Pantheon 8.3.x or earlier, uninstall `search_api_pantheon_admin` first. On Drush 14, index content from the Drupal admin or with cron: `drush search-api:index` fails until [Search API issue #3636570](https://www.drupal.org/i/3636570) ships.
 
 ## Drupal 10 and 11 on Pantheon
 Refer to [Create a New CMS Site](/guides/getstarted/addsite/#create-a-new-cms-site) for how to create a new Drupal 10 or 11 site from the Pantheon dashboard.
