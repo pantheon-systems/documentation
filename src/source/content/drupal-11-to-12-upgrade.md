@@ -84,15 +84,19 @@ Test the upgrade on a [Multidev](/guides/multidev) environment before it reaches
 
    Then open **Reports** > **Upgrade Status** (`/admin/reports/upgrade-status`) on the Multidev. It scans your contrib and custom code and lists what blocks the upgrade.
 
-1. Find the modules and themes that Drupal 12 removed from core. Upgrade Status lists the ones your site uses. For the full list, see the [Drupal 12 release notes](https://www.drupal.org/project/drupal/releases/12.0.0).
+1. On Drupal 11, handle each module and theme that Drupal 12 removed from core and that your site uses. Upgrade Status lists them. For the full list, see the [Drupal 12 release notes](https://www.drupal.org/project/drupal/releases/12.0.0).
 
-1. On Drupal 11, prepare each removed module or theme that your site uses:
+   - **It has a contributed replacement** (all removed modules and themes except those in the last bullet). Install the contributed project with Composer, and leave it enabled:
 
-   - **Contributed replacement:** Add the contributed project with Composer, and keep the module or theme enabled. Uninstalling deletes its data and configuration. Review each replacement, because the security team doesn't cover all of them.
-   - **Claro:** If it's your administration theme, switch to Default Admin or add the contributed Claro theme.
-   - **Migrate Drupal and Migrate Drupal UI:** Uninstall them. They have no contributed replacement.
+     ```bash{promptUser: user}
+     composer require drupal/<project>
+     ```
 
-1. Uninstall the removed modules and themes that your site doesn't use, and any incompatible contributed ones. Use the Drupal UI (**Extend** > **Uninstall**, and themes under **Appearance**) or Terminus:
+     Don't uninstall the module or theme first, because uninstalling deletes its data and configuration. Drupal looks for extensions in core last, so once the contributed project is present, the site uses it. Check each replacement, because the Drupal Security Team doesn't cover all of them.
+   - **Claro is your administration theme.** Switch to the Default Admin theme in **Appearance**, or install the contributed Claro theme and keep it enabled.
+   - **It has no contributed replacement** (Migrate Drupal, Migrate Drupal UI, and the Navigation Top Bar module). Uninstall them. If you still need to migrate content from Drupal 6 or 7, finish that migration on Drupal 11 first, because Drupal 12 removes the core migration path.
+
+1. Uninstall the modules and themes that have no replacement, and any incompatible contributed ones that you no longer need. Use the Drupal UI (**Extend** > **Uninstall**, and themes under **Appearance**) or Terminus:
 
    ```bash{promptUser: user}
    terminus drush <site>.<multidev> -- pmu <module> -y
@@ -105,7 +109,16 @@ Test the upgrade on a [Multidev](/guides/multidev) environment before it reaches
 
    </Alert>
 
-1. Update contrib modules and themes to their latest Drupal 11 releases, then check that each one has a release that is compatible with Drupal 12. For [Pantheon's modules](/supported-drupal#module-compatibility), see the versions that support Drupal 12.
+1. Update contrib modules and themes to their latest Drupal 11 releases:
+
+   ```bash{promptUser: user}
+   composer update 'drupal/*' --with-all-dependencies
+   git add composer.json composer.lock
+   git commit -m "Update contrib modules and themes"
+   git push origin <multidev>
+   ```
+
+   Then check that each one has a release that is compatible with Drupal 12. For [Pantheon's modules](/supported-drupal#module-compatibility), see the versions that support Drupal 12.
 
    If a module has no compatible release, check whether its maintainers have a patch or an issue for Drupal 12 support, and apply it with [`cweagans/composer-patches`](https://github.com/cweagans/composer-patches). If the build fails because the plugin is not in `allow-plugins`, see [Integrated Composer troubleshooting](/guides/integrated-composer/ic-troubleshooting). For more details, see [Integrated Composer support](/guides/integrated-composer/ic-support).
 
@@ -171,10 +184,12 @@ Every uninstall has now reached Dev, Test, and Live, so the code of those module
    - `drush/drush`: `15.0.0-rc1`. It's a release candidate, so Composer doesn't select it with a `^` range. Update the pin when a stable Drush 15 release is out.
    - `chi-teck/drupal-code-generator`: `4.x-dev`. Drush 15 depends on it, and its stable releases don't support Symfony 8. Remove the pin when a stable release does.
    - `composer/installers`: `^2.4`
+   - `symfony/runtime`: Drupal 11.4 and later need `"symfony/runtime": true` in `config.allow-plugins`.
 
    Run these commands to set them:
 
    ```bash{promptUser: user}
+   composer config allow-plugins.symfony/runtime true
    composer require 'drupal/core-recommended:^12' 'drupal/core-composer-scaffold:^12' 'pantheon-systems/drupal-integrations:^12' 'drush/drush:15.0.0-rc1' 'chi-teck/drupal-code-generator:4.x-dev' 'composer/installers:^2.4' --no-update
    composer require 'drupal/core-dev:^12' --dev --no-update
    ```
@@ -216,6 +231,8 @@ Every uninstall has now reached Dev, Test, and Live, so the code of those module
 Before you deploy to an environment, [create a backup](/guides/backups/create-backups) of it if you want to keep its data. Always back up Live.
 
 You can merge and deploy from the Site Dashboard or with Terminus. The steps below use Terminus. For the Dashboard, see [Pantheon Workflow](/pantheon-workflow).
+
+The `cim` commands import configuration. If your site doesn't use [configuration management](/drupal-configuration-management), skip them.
 
 1. Test the site on the Multidev against everything it does in production. Check that the status report and logs show no new errors, that content, Views, and cron work as before, and that add-ons and integrations behave as before.
 
