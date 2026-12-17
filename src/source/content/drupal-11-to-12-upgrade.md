@@ -30,6 +30,8 @@ Be sure that you have:
 
 On Pantheon, Drupal 12 runs on PHP 8.5 and [MySQL 8.4](/guides/mariadb-mysql/mysql-84). If your site runs an older PHP version or MariaDB, follow this guide to upgrade both.
 
+If your site uses Autopilot, note that Autopilot doesn't fully support Drupal 12 yet. After you upgrade, update your site with Terminus or the dashboard until support is added. For details, see [Known issues](/supported-drupal#known-issues).
+
 ## Prepare the site on a Multidev environment
 
 Test the upgrade on a [Multidev](/guides/multidev) environment before it reaches Live.
