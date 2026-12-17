@@ -79,6 +79,17 @@ For more information, see [drupal.org issue #3634413](https://www.drupal.org/pro
 #### Autopilot
 Autopilot doesn't fully support Drupal 12 yet. Until support is added, update your site with Terminus or the dashboard.
 
+#### Installing with `dr install`
+[Drupal core issue #3594320](https://www.drupal.org/project/drupal/issues/3594320): the `dr install` command decides whether Drupal is already installed by checking only that `settings.php` defines a database connection. It doesn't check that the database has any tables.
+
+This affects Pantheon sites because the Drupal 12 upstream includes a `settings.php` that always defines a database connection. On a new site, `dr install` therefore reports "Drupal is already installed" and exits without installing:
+
+```bash{promptUser: user}
+terminus drush <site>.<env> -- install
+```
+
+Install Drupal from the dashboard, or import a database, instead. A fix is in review on drupal.org but isn't in a Drupal release yet.
+
 ### Module compatibility
 Drupal 12 compatibility for Pantheon's modules is in progress. These modules support Drupal 12:
 
