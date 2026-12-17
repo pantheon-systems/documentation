@@ -76,11 +76,13 @@ Test the upgrade on a [Multidev](/guides/multidev) environment before it reaches
    git push origin <multidev>
    ```
 
-   When the build finishes, enable the module and open **Reports** > **Upgrade Status** on the Multidev (`/admin/reports/upgrade-status`). It scans your contrib and custom code and lists what blocks the upgrade:
+   When the build finishes, enable the module:
 
    ```bash{promptUser: user}
    terminus drush <site>.<multidev> -- en upgrade_status -y
    ```
+
+   Then open **Reports** > **Upgrade Status** (`/admin/reports/upgrade-status`) on the Multidev. It scans your contrib and custom code and lists what blocks the upgrade.
 
 1. Find the modules and themes that Drupal 12 removed from core. Upgrade Status lists the ones your site uses. For the full list, see the [Drupal 12 release notes](https://www.drupal.org/project/drupal/releases/12.0.0).
 
