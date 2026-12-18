@@ -128,7 +128,7 @@ Test the upgrade on a [Multidev](/guides/multidev) environment before it reaches
 1. When the scan is done, uninstall the Upgrade Status module so that it doesn't reach Live. Leave its code in place for now:
 
    ```bash{promptUser: user}
-   terminus drush <site>.<multidev> -- pmu upgrade_status -y
+   terminus drush <site>.<multidev> -- pm:uninstall upgrade_status -y
    ```
 
 ### Set PHP 8.5 and MySQL 8.4
