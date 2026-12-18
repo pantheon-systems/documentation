@@ -1,5 +1,5 @@
 ---
-title: "PHP security update: December 17, 2026"
+title: "CVE-2026-151113, CVE-2026-150630, CVE-2026-151070, CVE-2026-128988, CVE-2026-150691, and CVE-2024-8928: PHP security update, December 17, 2026"
 published_date: "2026-12-17"
 status: fix-rolling-out
 updated_date: "2026-12-18"
