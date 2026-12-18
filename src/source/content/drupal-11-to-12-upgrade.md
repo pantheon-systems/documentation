@@ -239,7 +239,7 @@ You can merge and deploy from the Site Dashboard or with Terminus. The steps bel
 
 You follow this section twice: once to deploy the Drupal 11 changes, and again to deploy the Drupal 12 changes.
 
-1. Test the site on the Multidev against everything it does in production. Check that the status report and logs show no new errors, and that content, Views, cron, add-ons, and integrations work as before.
+1. Test the site on the Multidev environment against everything it does in production. Check that the status report and logs show no new errors, that all features work as before, and that add-ons and integrations behave as before.
 
 1. Merge the Multidev into Dev, run the database updates, import the configuration, and retest. The `cim` command imports configuration, so if your site doesn't use [configuration management](/drupal-configuration-management), skip it here and in the next two steps:
 
