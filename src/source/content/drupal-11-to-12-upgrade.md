@@ -85,7 +85,7 @@ Test the upgrade on a [Multidev](/guides/multidev) environment before it reaches
 
    Then open **Reports** > **Upgrade Status** (`/admin/reports/upgrade-status`) on the Multidev. It scans your contributed and custom code and lists what blocks the upgrade.
 
-1. On Drupal 11, handle each module and theme that Drupal 12 removed from core and that your site uses. The Upgrade Status module lists them. For the full list, see the [Drupal 12 release notes](https://www.drupal.org/project/drupal/releases/12.0.0).
+1. On Drupal 11, handle each module and theme that Drupal 12 removed from core and that your site uses. The Upgrade Status module lists them. Drupal 12 removes these modules: Ban, Contact, Field Layout, History, Migrate Drupal, Migrate Drupal UI, Navigation Top Bar, Search, Settings Tray, Shortcut, Telephone, Text with Summary, and Toolbar. It also removes the Claro, Olivero, and Stable 9 themes. For the full list, see the [Drupal 12 release notes](https://www.drupal.org/project/drupal/releases/12.0.0).
 
    - **It has a contributed replacement.** Every removed module and theme has one, except Migrate Drupal, Migrate Drupal UI, and the Navigation Top Bar module. Install the contributed project with Composer, and leave it enabled:
 
