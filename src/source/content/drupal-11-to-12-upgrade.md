@@ -239,7 +239,7 @@ You follow this section twice: once to deploy the Drupal 11 changes, and again t
 
 1. Test the site on the Multidev environment against everything it does in production. Check that the status report and logs show no new errors, that all features work as before, and that add-ons and integrations behave as before.
 
-1. Merge the Multidev into Dev, run the database updates, import the configuration, and retest. The `cim` command imports configuration, so if your site doesn't use [configuration management](/drupal-configuration-management), skip it here and in the next two steps:
+1. Merge the Multidev into Dev, run the database updates, import the configuration, and retest. The `config:import` command imports configuration, so if your site doesn't use [configuration management](/drupal-configuration-management), skip it here and in the next two steps:
 
    ```bash{promptUser: user}
    terminus multidev:merge-to-dev <site>.<multidev> --updatedb
