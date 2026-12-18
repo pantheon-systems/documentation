@@ -20,7 +20,8 @@ This doc walks you through upgrading a Drupal 11 site to Drupal 12 in place, usi
 
 Be sure that you have:
 
-- A Composer-managed Drupal 11 site on Pantheon, running Drupal 11.5.x or later, that uses the [Pantheon Drupal Composer Managed](https://github.com/pantheon-upstreams/drupal-composer-managed) upstream. To check, run `terminus site:info <site>` and confirm that **Upstream** includes `drupal-composer-managed`.
+- A Drupal 11 site that uses the [Pantheon Drupal Composer Managed](https://github.com/pantheon-upstreams/drupal-composer-managed) upstream. This guide doesn't cover sites on the older, non-Composer Drupal upstream. To check which upstream your site uses, run `terminus site:info <site>` and look at the **Upstream** value. It should include `drupal-composer-managed`. If you use a custom upstream built from Composer Managed, check that your code has an `upstream-configuration` directory instead.
+- Drupal core on 11.5.x or later, or the ability to update it in the first step of this guide.
 - All available [upstream updates](/core-updates#apply-upstream-updates-via-terminus) applied to the site.
 - [Terminus](/terminus) installed on your local computer.
 - A [local clone](/guides/git/git-config#clone-your-site-codebase) of your code repository.
