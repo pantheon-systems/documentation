@@ -18,9 +18,9 @@ The following table indicates availability of the specified Drupal versions, as 
 | Drupal version | Available | Recommended | Supported |
 | ----------- | :---------: | :---------: | :---------: |
 | Drupal CMS          | <Check/> | <Check/>           | <Check/>
-| 12          | <Check/> <Popover title="Drupal 12 — Available for Testing" content="Drupal 12.0.0 is released and available for testing. Don't use it for production sites yet. Drupal 12 will be generally available after Pantheon adds support for Drush 15 and Drupal core's dr CLI. For more information, see the <a href='#drupal-12-on-pantheon'>section below.</a>" /> | <Xmark/>           | <Xmark/> <Popover title="Drupal 12 — Available for Testing" content="Drupal 12 isn't supported for production sites yet. It will be supported after Pantheon adds support for Drush 15 and Drupal core's dr CLI. For more information, see the <a href='#drupal-12-on-pantheon'>section below.</a>" /> |
+| 12          | <Check/> | <Check/>           | <Check/>
 | 11          | <Check/> | <Check/>           | <Check/>
-| 10          | <Check/> <Popover title="Drupal 10 — End of Life" content="Drupal 10 reaches its end of life on December 9, 2026. After that date it no longer receives security updates from the Drupal community. We recommend upgrading to Drupal 11 before then." />        | <Xmark/>           | <Check/>          |
+| 10          | <Check/> <Popover title="Drupal 10 — End of Life" content="Drupal 10 reached its end of life on December 11, 2026. It no longer receives security updates from the Drupal community. Existing sites continue to run on Pantheon, but we strongly recommend upgrading to Drupal 11 first, then Drupal 12." />        | <Xmark/>           | <Xmark/>          |
 | 9           |<Check/> <Popover title="Drupal 9 — End of Life" content="Drupal 9 reached its end of life on November 1, 2023. It no longer receives security updates from the Drupal community. Existing sites continue to run on Pantheon, but we strongly recommend migrating to Drupal 10 or 11." /> | <Xmark/>           | <Xmark/> |
 | 8           |<Check/> <Popover title="Drupal 8 — End of Life" content="Drupal 8 reached its end of life in November 2021. It no longer receives security updates from the Drupal community. Existing sites continue to run on Pantheon, but we strongly recommend migrating to Drupal 10 or 11." /> | <Xmark/>           | <Xmark/> |
 | 7           | <Check/>         | <Xmark/>           | <Check/> <Popover title="Drupal 7 LTS" content="Pantheon offers Long-Term Support for Drupal 7 sites on the platform at no extra cost. For more information, see the <a href='#drupal-7-long-term-support'>section below.</a>" />        |
@@ -38,9 +38,9 @@ See the [`site:create` command docs](/terminus/commands/site-create) for all ava
 Drupal CMS will be an option during site creation in the Pantheon dashboard soon.
 
 ## Drupal 12 on Pantheon
-Drupal 12 is available for testing. New sites created from the Pantheon Drupal 12 upstream start on the latest Drupal 12 release (12.0.0), with PHP 8.5 and MySQL 8.4. They currently use Drush `14.x-dev`, the first Drush version to support Drupal 12. The Drush 14.x branch is unsupported and won't get a tagged release.
+New sites created from the Pantheon Drupal 12 upstream start on the latest Drupal 12 release, with PHP 8.5 and MySQL 8.4.
 
-Don't use Drupal 12 for production sites yet. It will be generally available after Pantheon adds support for [Drush 15](https://www.drush.org/15.x/install/) and Drupal core's `dr` CLI. To read more, see [Moshe Weitzman's post on Drush 15](https://weitzman.github.io/blog/drush-15).
+To upgrade an existing Drupal 11 site, follow [Upgrade Drupal 11 to Drupal 12](/drupal-11-to-12-upgrade).
 
 Create a Drupal 12 site with Terminus:
 
@@ -48,13 +48,57 @@ Create a Drupal 12 site with Terminus:
 terminus site:create <site-name> "<site-label>" drupal-12-composer-managed --org=<org>
 ```
 
-Drupal 12 does not appear in the dashboard's site creation options yet, but you can create a Drupal 12 site from the dashboard by opening the URL below. Replace `<workspace-id>` with your workspace ID, which appears in the dashboard URL when you open your workspace:
+Refer to [Create a New CMS Site](/guides/getstarted/addsite/#create-a-new-cms-site) for how to create a new Drupal 12 site from the Pantheon dashboard.
 
-```text
-https://dashboard.pantheon.io/workspace/<workspace-id>/site/create-site/cms/custom-upstreams/2b5c005c-085b-4d19-992e-c36d883aba74
+### What's new in Drupal 12
+
+* **A modern foundation.** Drupal 12 runs on PHP 8.5, Symfony 8, HTMX 4, and PHPUnit 12.
+* **A better admin experience.** A new navigation sidebar replaces the old toolbar. The Default Admin theme, based on Gin, adds dark mode and an accent color of your choice.
+* **A command line built into core.** Drupal 12 includes `dr`, a command line tool for everyday site tasks. Drush 15 builds on `dr`.
+* **Faster.** On a cold cache, pages need less than half the database queries of Drupal 11.0 (194 instead of 468). CSS and JavaScript compress 15–25% better, and native HTMX needs up to 71% less JavaScript.
+* **Leaner.** Core ships about 61% less code to production, and more than 400 outdated APIs are removed.
+* **Easier to secure.** Argon2id is the default password hashing for new and upgraded sites.
+
+For more details, see [Drupal 12](https://new.drupal.org/about/12) on drupal.org. For the changes that affect an upgrade, see [Upgrade Drupal 11 to Drupal 12](/drupal-11-to-12-upgrade).
+
+### Drush 15 and `dr`
+Drupal 12 sites use [Drush 15](https://weitzman.github.io/blog/drush-15), and new sites start on Drush 15.0.0-rc1.
+
+Drush 15 is built on [`dr`](https://www.drupal.org/node/3584928), Drupal core's command-line interface, which runs from `vendor/bin/dr`.
+
+On Pantheon, use `terminus drush` to run `dr` commands.
+
+```bash{promptUser: user}
+terminus drush <site>.<env> -- <command>
 ```
 
-### Known issue
+To see the commands available on a site, run `terminus drush <site>.<env> -- list`. For the commands Drush 15 provides, see [Drush 15 commands](https://www.drush.org/15.x/commands/all/).
+
+To use a custom or contrib command from an earlier Drush version, port it to a Symfony command class (`#[AsCommand]` in the module's `src/Command` directory). See the [Drush command porting guide to the new dr Drupal core CLI](https://www.drupal.org/docs/develop/drupal-apis/command-line-interface-cli-api/drush-command-porting-guide-to-the-new-dr-drupal-core-cli) on drupal.org.
+
+### Module compatibility
+#### Pantheon modules
+Drupal 12 compatibility for Pantheon's modules is in progress. These modules support Drupal 12:
+
+* Pantheon Advanced Page Cache [version 2.5.0](https://www.drupal.org/project/pantheon_advanced_page_cache/releases/2.5.0)
+* Pantheon Secrets [version 1.1.3](https://www.drupal.org/project/pantheon_secrets/releases/1.1.3)
+* Pantheon Domain Masking [version 2.3.0](https://github.com/pantheon-systems/pantheon_domain_masking/releases/tag/2.3.0)
+* [Search API Pantheon](https://www.drupal.org/project/search_api_pantheon) on its development branch (`8.x-dev`) until a stable release ships
+
+Install Search API Pantheon with the development branch of Search API Solr:
+
+```bash{promptUser: user}
+composer require drupal/search_api_solr:4.4.x-dev drupal/search_api_pantheon:8.x-dev -W
+```
+
+Then run `terminus drush <site>.<env> -- updb` and follow [Apache Solr for Drupal](/guides/pantheon-search/solr-drupal/solr-drupal) to configure search. If you upgrade from Search API Pantheon 8.3.x or earlier, uninstall `search_api_pantheon_admin` first.
+
+#### Contributed modules
+Before you use a contributed module on Drupal 12, check that it has a release that supports Drupal 12. If it doesn't, check the module's issue queue on drupal.org for a patch, and apply it with [`cweagans/composer-patches`](https://github.com/cweagans/composer-patches). For the steps, see [Upgrade Drupal 11 to Drupal 12](/drupal-11-to-12-upgrade).
+
+A module that supports Drupal 12 can still have Drush commands that don't work with Drush 15 and `dr` yet. Before you rely on a module's Drush commands, check that the module supports Drush 15 and `dr`.
+
+### Known issues
 After you install Drupal 12 in the browser, you may see this error from Drupal core:
 
 ```text
@@ -69,27 +113,26 @@ terminus drush <site>.<env> -- cr
 
 For more information, see [drupal.org issue #3634413](https://www.drupal.org/project/drupal/issues/3634413).
 
-### Module compatibility
-Drupal 12 compatibility for Pantheon's modules is in progress. These modules support Drupal 12:
+#### Autopilot
+Autopilot doesn't fully support Drupal 12 yet. Until support is added, update your site with Terminus or the dashboard.
 
-* Pantheon Advanced Page Cache [version 2.5.0](https://www.drupal.org/project/pantheon_advanced_page_cache/releases/2.5.0)
-* Pantheon Secrets [version 1.1.1](https://www.drupal.org/project/pantheon_secrets/releases/1.1.1)
-* Pantheon Domain Masking [version 2.3.0](https://github.com/pantheon-systems/pantheon_domain_masking/releases/tag/2.3.0)
-
-Search API Pantheon supports Drupal 12 on its development branch until a stable release ships. Install it with the development branch of Search API Solr:
+#### Installing with the `dr install` command
+On a new Drupal 12 site, `dr install` prints "Drupal is already installed" and exits without installing. It treats a site as installed as soon as `settings.php` defines a database connection, even if the database is empty.
 
 ```bash{promptUser: user}
-composer require drupal/search_api_solr:4.4.x-dev drupal/search_api_pantheon:8.x-dev -W
+terminus drush <site>.<env> -- install
 ```
 
-Then run `drush updb` and follow [Apache Solr for Drupal](/guides/pantheon-search/solr-drupal/solr-drupal) to configure search. If you upgrade from Search API Pantheon 8.3.x or earlier, uninstall `search_api_pantheon_admin` first. On Drush 14, index content from the Drupal admin or with cron: `drush search-api:index` fails until [Search API issue #3636570](https://www.drupal.org/i/3636570) ships.
+The Drupal 12 upstream on Pantheon includes a `settings.php` that always defines a database connection, so `dr install` always stops with this message on a new site. To install Drupal, go to `/core/install.php` on your site and use the web installer.
+
+For more information, see [Drupal core issue #3594320](https://www.drupal.org/project/drupal/issues/3594320).
 
 ## Drupal 10 and 11 on Pantheon
 Refer to [Create a New CMS Site](/guides/getstarted/addsite/#create-a-new-cms-site) for how to create a new Drupal 10 or 11 site from the Pantheon dashboard.
 
 If you already have a Drupal 10 site on Pantheon, follow [Upgrade Drupal 10 to Drupal 11](/drupal-10-to-11-upgrade) to upgrade your existing site to Drupal 11 via Composer. For the general process, see [How to upgrade from Drupal 10 to Drupal 11](https://www.drupal.org/docs/upgrading-drupal/upgrading-from-drupal-8-or-later/how-to-upgrade-from-drupal-10-to-drupal-11) on Drupal.org.
 
-Drupal 10 will reach its end of life on [December 9, 2026](https://www.drupal.org/about/core/policies/core-release-cycles/schedule). Plan your upgrade to Drupal 11 before then. For more information, see the [related article](https://pantheon.io/learning-center/drupal/10-end-of-life).
+Drupal 10 reached its end of life on December 11, 2026. It no longer receives security updates from the Drupal community. Upgrade to Drupal 11 first, then Drupal 12. For more information, see the [related article](https://pantheon.io/learning-center/drupal/10-end-of-life).
 
 ## Drupal 8 and 9 on Pantheon
 
