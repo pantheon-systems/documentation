@@ -259,7 +259,7 @@ You follow this section twice: once to deploy the Drupal 11 changes, and again t
 
    ```bash{promptUser: user}
    terminus env:deploy <site>.live --updatedb
-   terminus drush <site>.live -- cim -y
+   terminus drush <site>.live -- config:import -y
    ```
 
 ## More resources
