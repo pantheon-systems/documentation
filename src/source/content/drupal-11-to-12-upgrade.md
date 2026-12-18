@@ -252,7 +252,7 @@ You follow this section twice: once to deploy the Drupal 11 changes, and again t
 
    ```bash{promptUser: user}
    terminus env:deploy <site>.test --updatedb
-   terminus drush <site>.test -- cim -y
+   terminus drush <site>.test -- config:import -y
    ```
 
 1. Deploy to Live, run the same updates there, and retest:
