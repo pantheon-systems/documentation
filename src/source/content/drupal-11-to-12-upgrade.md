@@ -203,7 +203,7 @@ Every uninstall has now reached Dev, Test, and Live, so the code of those module
    composer update -W
    ```
 
-   If Composer reports that `drupal/core` requires PHP 8.5.0 or later, run the command again. Pantheon's update script sets `config.platform.php` in `composer.json` to match `pantheon.yml`, and the change takes effect on the next run. If `platform.php` doesn't change, apply any remaining upstream updates, or set it yourself and check it:
+   If Composer reports that `drupal/core` requires PHP 8.5.0 or later, run the command again. Pantheon's update script sets `config.platform.php` in `composer.json` to match `pantheon.yml`, and the change takes effect on the next run. If the `config.platform.php` property in `composer.json` doesn't change, apply any remaining upstream updates, or set it yourself and check it:
 
    ```bash{promptUser: user}
    composer config platform.php 8.5.9
