@@ -27,8 +27,6 @@ Be sure that you have:
 - A recent [backup](/guides/backups) of Live.
 - MariaDB 10.6 on Dev, Test, and Live, because Pantheon migrates to MySQL 8.4 only from MariaDB 10.6.
 
-On Pantheon, Drupal 12 runs on PHP 8.5 and [MySQL 8.4](/guides/mariadb-mysql/mysql-84). This guide upgrades PHP and the database if your site needs it. For the steps, see [Set PHP 8.5 and MySQL 8.4](#set-php-85-and-mysql-84).
-
 ## Prepare the site on a Multidev environment
 
 Test the upgrade on a [Multidev](/guides/multidev) environment before it reaches Live.
