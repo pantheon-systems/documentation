@@ -95,7 +95,7 @@ Test the upgrade on a [Multidev](/guides/multidev) environment before it reaches
 
      Don't uninstall the module or theme first, because uninstalling deletes its data and configuration. Drupal looks for extensions in core last, so once the contributed project is present, the site uses it. Check each replacement, because the Drupal Security Team doesn't cover all of them.
    - **Claro is your administration theme.** Switch to the Default Admin theme in **Appearance**, or install the contributed Claro theme and keep it enabled.
-   - **It has no contributed replacement** (Migrate Drupal, Migrate Drupal UI, and the Navigation Top Bar module). Uninstall them. If you still need to migrate content from Drupal 6 or 7, finish that migration on Drupal 11 first, because Drupal 12 removes the core migration path.
+   - **It has no contributed replacement.** This applies to Migrate Drupal, Migrate Drupal UI, and the Navigation Top Bar module. Uninstall them. If you still need to migrate content from Drupal 6 or 7, finish that migration on Drupal 11 first, because Drupal 12 removes the core migration path.
 
 1. Uninstall the modules and themes that have no replacement, and any incompatible contributed ones that you no longer need. Use the Drupal UI (**Extend** > **Uninstall**, and themes under **Appearance**) or Terminus:
 
