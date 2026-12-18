@@ -87,7 +87,7 @@ Test the upgrade on a [Multidev](/guides/multidev) environment before it reaches
 
 1. On Drupal 11, handle each module and theme that Drupal 12 removed from core and that your site uses. The Upgrade Status module lists them. For the full list, see the [Drupal 12 release notes](https://www.drupal.org/project/drupal/releases/12.0.0).
 
-   - **It has a contributed replacement** (all removed modules and themes except those in the last bullet). Install the contributed project with Composer, and leave it enabled:
+   - **It has a contributed replacement.** Every removed module and theme has one, except Migrate Drupal, Migrate Drupal UI, and the Navigation Top Bar module. Install the contributed project with Composer, and leave it enabled:
 
      ```bash{promptUser: user}
      composer require drupal/<project>
