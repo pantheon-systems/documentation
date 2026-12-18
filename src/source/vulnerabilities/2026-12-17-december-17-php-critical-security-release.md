@@ -30,7 +30,7 @@ The separate High-severity issue, CVE-2024-8928, affected some PHP configuration
 
 Pantheon reviewed the advisories against the PHP runtime that serves customer sites. All patches are now available, and Pantheon is rolling out the patched runtimes across its infrastructure.
 
-As of December 18, every live environment on the affected paid plans is running the patched PHP runtime. The rollout continues for the remaining environments. We’ll update this entry as the rollout progresses.
+**Update, December 18, 2026:** Every live environment on the affected paid plans is now running the patched PHP runtime. The rollout continues for the remaining environments. We’ll update this entry as the rollout progresses.
 
 ## What you need to do
 
