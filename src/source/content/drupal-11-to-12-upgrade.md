@@ -133,7 +133,7 @@ Test the upgrade on a [Multidev](/guides/multidev) environment before it reaches
 
 ### Set PHP and MySQL
 
-Set the PHP version and move the database to MySQL 8.4 on Drupal 11, before the Drupal 12 code arrives, so the database migration finishes on its own. On Pantheon, Drupal 12 needs PHP 8.5 or later and [MySQL 8.4](/guides/mariadb-mysql/mysql-84). If the site already runs a later PHP version, keep it. Add or update these keys in `pantheon.yml`, then commit and push to the Multidev:
+On Pantheon, Drupal 12 needs PHP 8.5 or later and [MySQL 8.4](/guides/mariadb-mysql/mysql-84). If your site already uses both, skip this section. Otherwise, set the PHP version and move the database to MySQL 8.4 on Drupal 11, before the Drupal 12 code arrives, so the database migration finishes on its own. If the site already runs a later PHP version, keep it. Add or update these keys in `pantheon.yml`, then commit and push to the Multidev:
 
 ```yaml:title=pantheon.yml
 api_version: 1
