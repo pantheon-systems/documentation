@@ -161,7 +161,7 @@ Deploy the Drupal 11 changes, including any PHP and database changes, to Dev, Te
 - **The site doesn't use configuration management:** Nothing in the code carries an uninstall, because installed modules are recorded in each environment's database. After you deploy, run the same uninstall commands in Dev, Test, and Live, and replace `<env>` with each one:
 
   ```bash{promptUser: user}
-  terminus drush <site>.<env> -- pmu <module> -y
+  terminus drush <site>.<env> -- pm:uninstall <module> -y
   terminus drush <site>.<env> -- thun <theme> -y
   ```
 
