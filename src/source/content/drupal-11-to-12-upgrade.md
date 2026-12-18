@@ -186,7 +186,7 @@ Every uninstall has now reached Dev, Test, and Live, so the code of those module
    - `drupal/core-recommended` and `drupal/core-composer-scaffold`: `^12`
    - `drupal/core-dev`, in `require-dev`: `^12`
    - `pantheon-systems/drupal-integrations`: `^12`
-   - `drush/drush`: `15.0.0-rc1`. Drush 15 is still a release candidate, so pin the exact version. Update the pin to `^15` when a stable Drush 15 release is out.
+   - `drush/drush`: `15.0.0-rc1`. Drush 15 is still a release candidate. Update the pin to `^15` when a stable Drush 15 release is out.
    - `chi-teck/drupal-code-generator`: `4.x-dev`. Drush 15 depends on it, and its stable releases don't support Symfony 8. Remove the pin when a stable release does.
    - `composer/installers`: `^2.4`
    - `symfony/runtime`: Drupal 11.4 and later need `"symfony/runtime": true` in `config.allow-plugins`. Your site might already have it. If it doesn't, the first command below adds it.
