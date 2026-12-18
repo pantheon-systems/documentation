@@ -243,7 +243,7 @@ You follow this section twice: once to deploy the Drupal 11 changes, and again t
 
    ```bash{promptUser: user}
    terminus multidev:merge-to-dev <site>.<multidev> --updatedb
-   terminus drush <site>.dev -- cim -y
+   terminus drush <site>.dev -- config:import -y
    ```
 
    If the deploy changes the database type, Dev migrates its database in a separate **Change database version for dev** workflow. Wait for it to finish in the Site Dashboard, or check it with `terminus workflow:list <site>`, before you deploy to Test.
