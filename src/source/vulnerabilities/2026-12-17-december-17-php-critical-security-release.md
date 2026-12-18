@@ -2,8 +2,9 @@
 title: "PHP security update: December 17, 2026"
 published_date: "2026-12-17"
 status: fix-rolling-out
+updated_date: "2026-12-18"
 cves: [CVE-2026-151113, CVE-2026-150630, CVE-2026-151070, CVE-2026-128988, CVE-2026-150691, CVE-2024-8928]
-description: "None of the five Critical vulnerabilities in the December 17 PHP security release affect Pantheon sites running the default configuration. A separate High-severity vulnerability (CVE-2024-8928) can disrupt uploads and file-based sessions on some sites, and Pantheon is preparing patched runtimes."
+description: "None of the five Critical vulnerabilities in the December 17 PHP security release affect Pantheon sites running the default configuration. A separate High-severity vulnerability (CVE-2024-8928) can disrupt uploads and file-based sessions on some sites. Every live environment on the affected plans now runs the patched PHP runtime, and the rollout continues for other environments."
 ---
 
 ## What is the vulnerability?
@@ -27,7 +28,9 @@ The separate High-severity issue, CVE-2024-8928, affected some PHP configuration
 
 ## What Pantheon has done
 
-Pantheon reviewed the advisories against the PHP runtime that serves customer sites. All patches are now available, and Pantheon is rolling out the patched runtimes across its infrastructure. We’ll update this entry as the rollout progresses.
+Pantheon reviewed the advisories against the PHP runtime that serves customer sites. All patches are now available, and Pantheon is rolling out the patched runtimes across its infrastructure.
+
+**Update, December 18, 2026:** Every live environment on the Basic, Launch, Pro, and Elite Starter plans has run the patched PHP runtime since December 17, 2026, at 9:31 PM MST. The rollout continues for the remaining environments, mostly non-live environments and other plans. We’ll update this entry as the rollout progresses.
 
 ## What you need to do
 
