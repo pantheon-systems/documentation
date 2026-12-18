@@ -157,7 +157,7 @@ When the migration finishes, confirm that the site runs on the PHP version you s
 
 ### Deploy the Drupal 11 changes
 
-Deploy the Drupal 11 changes, including the PHP and database changes, to Dev, Test, and Live by following [Test and deploy](#test-and-deploy). Keep the module code in place. Each uninstall has to reach every environment before you remove the code, and how it gets there depends on whether the site uses configuration management:
+Deploy the Drupal 11 changes, including any PHP and database changes, to Dev, Test, and Live by following [Test and deploy](#test-and-deploy). Keep the module code in place. Each uninstall has to reach every environment before you remove the code, and how it gets there depends on whether the site uses configuration management:
 
 - **The site uses [configuration management](/drupal-configuration-management):** An uninstall is a configuration change. Export the configuration from the Multidev with `config:export`, and commit the files, so the configuration import in [Test and deploy](#test-and-deploy) applies the uninstall in each environment.
 - **The site doesn't use configuration management:** Nothing in the code carries an uninstall, because it is stored in each environment's database. After you deploy, run the same uninstall commands in Dev, Test, and Live, and replace `<env>` with each one:
