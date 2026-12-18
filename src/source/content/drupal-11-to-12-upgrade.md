@@ -85,7 +85,7 @@ Test the upgrade on a [Multidev](/guides/multidev) environment before it reaches
 
    Then open **Reports** > **Upgrade Status** (`/admin/reports/upgrade-status`) on the Multidev. It scans your contrib and custom code and lists what blocks the upgrade.
 
-1. On Drupal 11, handle each module and theme that Drupal 12 removed from core and that your site uses. Upgrade Status lists them. For the full list, see the [Drupal 12 release notes](https://www.drupal.org/project/drupal/releases/12.0.0).
+1. On Drupal 11, handle each module and theme that Drupal 12 removed from core and that your site uses. The Upgrade Status module lists them. For the full list, see the [Drupal 12 release notes](https://www.drupal.org/project/drupal/releases/12.0.0).
 
    - **It has a contributed replacement** (all removed modules and themes except those in the last bullet). Install the contributed project with Composer, and leave it enabled:
 
@@ -123,7 +123,7 @@ Test the upgrade on a [Multidev](/guides/multidev) environment before it reaches
 
    If a module has no compatible release, check whether its maintainers have a patch or an issue for Drupal 12 support, and apply it with [`cweagans/composer-patches`](https://github.com/cweagans/composer-patches). If the build fails because the plugin is not in `allow-plugins`, see [Integrated Composer troubleshooting](/guides/integrated-composer/ic-troubleshooting). For more details, see [Integrated Composer support](/guides/integrated-composer/ic-support).
 
-1. Scan your custom code for Drupal 12 compatibility with Upgrade Status and [Drupal Rector](https://www.drupal.org/project/rector), and fix the deprecations by hand where needed.
+1. Scan your custom code for Drupal 12 compatibility with the Upgrade Status module and [Drupal Rector](https://www.drupal.org/project/rector), and fix the deprecations by hand where needed.
 
 1. If your custom modules provide Drush commands, port them to the `dr` CLI. Drush 15 doesn't load Drush-style command classes. It only finds Symfony commands that use the `#[AsCommand]` attribute in a module's `src/Command` directory. To learn more about porting the commands, refer to the [Drush command porting guide](https://www.drupal.org/docs/develop/drupal-apis/command-line-interface-cli-api/drush-command-porting-guide-to-the-new-dr-drupal-core-cli) on drupal.org.
 
@@ -171,7 +171,7 @@ Deploy the Drupal 11 changes, including any PHP and database changes, to Dev, Te
 
 Every uninstall has now reached Dev, Test, and Live, so the code of those modules and themes is no longer needed. Remove it here. It deploys with the Drupal 12 changes.
 
-1. Remove the code of the modules and themes you uninstalled, including Upgrade Status. Core modules have no code to remove. Don't run an update yet:
+1. Remove the code of the modules and themes you uninstalled, including the Upgrade Status module. Core modules have no code to remove. Don't run an update yet:
 
    ```bash{promptUser: user}
    composer remove drupal/upgrade_status drupal/<module> --no-update
