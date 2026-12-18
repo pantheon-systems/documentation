@@ -98,8 +98,8 @@ Test the upgrade on a [Multidev](/guides/multidev) environment before it reaches
 1. Uninstall the modules and themes that have no replacement, and any incompatible contributed ones that you no longer need. Use the Drupal UI (**Extend** > **Uninstall**, and themes under **Appearance**) or Terminus:
 
    ```bash{promptUser: user}
-   terminus drush <site>.<multidev> -- pmu <module> -y
-   terminus drush <site>.<multidev> -- thun <theme> -y
+   terminus drush <site>.<multidev> -- pm:uninstall <module> -y
+   terminus drush <site>.<multidev> -- theme:uninstall <theme> -y
    ```
 
    <Alert title="Warning" type="danger">
