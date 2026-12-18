@@ -215,7 +215,7 @@ Every uninstall has now reached Dev, Test, and Live, so the code of those module
 1. When the build finishes, run the database updates, then clear the cache. Drush 15's `updatedb` has no `-y` option, so use `--no-interaction`:
 
    ```bash{promptUser: user}
-   terminus drush <site>.<multidev> -- updb --no-interaction
+   terminus drush <site>.<multidev> -- updatedb --no-interaction
    terminus drush <site>.<multidev> -- cache:rebuild
    ```
 
