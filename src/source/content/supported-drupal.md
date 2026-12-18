@@ -123,7 +123,7 @@ On a new Drupal 12 site, `dr install` prints "Drupal is already installed" and e
 terminus drush <site>.<env> -- install
 ```
 
-The Drupal 12 upstream on Pantheon always defines a database connection. To install Drupal, use the web installer at `/core/install.php` on your site.
+The Drupal 12 upstream on Pantheon includes a `settings.php` that always defines a database connection, so `dr install` always stops with this message on a new site. To install Drupal, go to `/core/install.php` on your site and use the web installer.
 
 For more information, see [Drupal core issue #3594320](https://www.drupal.org/project/drupal/issues/3594320).
 
