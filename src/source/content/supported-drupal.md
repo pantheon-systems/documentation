@@ -57,7 +57,7 @@ Refer to [Create a New CMS Site](/guides/getstarted/addsite/#create-a-new-cms-si
 * **A command line built into core.** Drupal 12 includes `dr`, a command line tool for everyday site tasks. Drush 15 builds on `dr`.
 * **Faster.** On a cold cache, pages need less than half the database queries of Drupal 11.0 (194 instead of 468). CSS and JavaScript compress 15–25% better, and native HTMX needs up to 71% less JavaScript.
 * **Leaner.** Core ships about 61% less code to production, and more than 400 outdated APIs are removed.
-* **Easier to secure.** The Drupal Security Team covers Drupal 12 until December 2030 for sites that stay current. New and upgraded sites hash passwords with argon2id, and existing passwords are rehashed the next time each user logs in. To keep PHP's default algorithm (bcrypt), set `password.algorithm` to `~` in your `services.yml` file.
+* **Easier to secure.** The Drupal Security Team covers Drupal 12 until December 2030 for sites that stay current. New and upgraded sites hash passwords with argon2id, a stronger algorithm than before.
 
 For more details, see [Drupal 12](https://new.drupal.org/about/12) on drupal.org. For the changes that affect an upgrade, see [Upgrade Drupal 11 to Drupal 12](/drupal-11-to-12-upgrade).
 
