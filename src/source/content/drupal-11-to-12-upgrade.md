@@ -223,7 +223,7 @@ Every uninstall has now reached Dev, Test, and Live, so the code of those module
 
    <Alert title="Note" type="info">
 
-   Drush 15 is built on Drupal core's [`dr` CLI](https://www.drupal.org/node/3584928), so some options differ from earlier Drush versions, and custom or contrib commands written for earlier versions can stop appearing. Run `terminus drush <site>.<multidev> -- list` to see the commands available on the site. Drush 15 adds its commands to Drupal core's `dr` command-line tool, and `terminus drush` runs that tool. For more information, see [Drush 15 and `dr`](/supported-drupal#drush-15-and-dr).
+   Drush 15 is built on Drupal core's [`dr` CLI](https://www.drupal.org/node/3584928), so some options differ from earlier Drush versions, and custom or contrib commands written for earlier versions can stop appearing. You still run commands with `terminus drush`. To see the commands available on the site, run `terminus drush <site>.<multidev> -- list`. For more information, see [Drush 15 and `dr`](/supported-drupal#drush-15-and-dr).
 
    </Alert>
 
