@@ -162,7 +162,7 @@ Deploy the Drupal 11 changes, including any PHP and database changes, to Dev, Te
 
   ```bash{promptUser: user}
   terminus drush <site>.<env> -- pm:uninstall <module> -y
-  terminus drush <site>.<env> -- thun <theme> -y
+  terminus drush <site>.<env> -- theme:uninstall <theme> -y
   ```
 
 ### Clean up
