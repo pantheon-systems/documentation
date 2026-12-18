@@ -25,7 +25,9 @@ Be sure that you have:
 - [Terminus](/terminus) installed on your local computer.
 - A [local clone](/guides/git/git-config#clone-your-site-codebase) of your code repository.
 - A recent [backup](/guides/backups) of Live.
-- MariaDB 10.6 on Dev, Test, and Live. Pantheon migrates a site to MySQL 8.4 only from MariaDB 10.6, so a site on an older MariaDB version must upgrade to 10.6 first. The guide covers this in the PHP and database step.
+- MariaDB 10.6 on Dev, Test, and Live. Pantheon migrates a site to MySQL 8.4 only from MariaDB 10.6, so a site on an older MariaDB version must upgrade to 10.6 first. The guide covers this in [Set PHP and MySQL](#set-php-and-mysql).
+
+On Pantheon, Drupal 12 runs on PHP 8.5 and [MySQL 8.4](/guides/mariadb-mysql/mysql-84). If your site runs an older PHP version or MariaDB, follow [Set PHP and MySQL](#set-php-and-mysql) to upgrade both.
 
 ## Prepare the site on a Multidev environment
 
