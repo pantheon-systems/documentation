@@ -131,35 +131,39 @@ Test the upgrade on a [Multidev](/guides/multidev) environment before it reaches
    terminus drush <site>.<multidev> -- pmu upgrade_status -y
    ```
 
-1. Set the PHP version and move the database to MySQL 8.4 on Drupal 11, before the Drupal 12 code arrives, so the database migration finishes on its own. On Pantheon, Drupal 12 needs PHP 8.5 or later and [MySQL 8.4](/guides/mariadb-mysql/mysql-84). If the site already runs a later PHP version, keep it. Add or update these keys in `pantheon.yml`, then commit and push to the Multidev:
+### Set PHP and MySQL
 
-   ```yaml:title=pantheon.yml
-   api_version: 1
-   php_version: 8.5
-   database:
-     type: mysql
-     version: 8.4
-   ```
+Set the PHP version and move the database to MySQL 8.4 on Drupal 11, before the Drupal 12 code arrives, so the database migration finishes on its own. On Pantheon, Drupal 12 needs PHP 8.5 or later and [MySQL 8.4](/guides/mariadb-mysql/mysql-84). If the site already runs a later PHP version, keep it. Add or update these keys in `pantheon.yml`, then commit and push to the Multidev:
 
-   <Alert title="Note" type="info">
+```yaml:title=pantheon.yml
+api_version: 1
+php_version: 8.5
+database:
+  type: mysql
+  version: 8.4
+```
 
-   Changing the database type migrates the data after you push, which can take a few minutes. Wait for it to finish in the Site Dashboard before you continue.
+<Alert title="Note" type="info">
 
-   Pantheon migrates to MySQL 8.4 only from MariaDB 10.6, not from earlier versions, so every environment (Dev, Test, and Live) must run MariaDB 10.6 first. If an environment runs an older version, push `version: 10.6`, deploy it to Test and Live, and wait for each upgrade to finish before you push `type: mysql`. For the steps, see [Migrating to MySQL 8.4](/guides/mariadb-mysql/mysql-84) and [Push Rejected When Enabling MySQL 8.4](/guides/mariadb-mysql/mysql-84#push-rejected-when-enabling-mysql-84).
+Changing the database type migrates the data after you push, which can take a few minutes. Wait for it to finish in the Site Dashboard before you continue.
 
-   </Alert>
+Pantheon migrates to MySQL 8.4 only from MariaDB 10.6, not from earlier versions, so every environment (Dev, Test, and Live) must run MariaDB 10.6 first. If an environment runs an older version, push `version: 10.6`, deploy it to Test and Live, and wait for each upgrade to finish before you push `type: mysql`. For the steps, see [Migrating to MySQL 8.4](/guides/mariadb-mysql/mysql-84) and [Push Rejected When Enabling MySQL 8.4](/guides/mariadb-mysql/mysql-84#push-rejected-when-enabling-mysql-84).
 
-   When the migration finishes, confirm that the site runs on the PHP version you set in the status report (**Reports** > **Status report**, or `/admin/reports/status`).
+</Alert>
 
-1. Deploy the Drupal 11 changes, including the PHP and database changes, to Dev, Test, and Live by following [Test and deploy](#test-and-deploy). Keep the module code in place. Each uninstall has to reach every environment before you remove the code, and how it gets there depends on whether the site uses configuration management:
+When the migration finishes, confirm that the site runs on the PHP version you set in the status report (**Reports** > **Status report**, or `/admin/reports/status`).
 
-   - **The site uses [configuration management](/drupal-configuration-management):** An uninstall is a configuration change. Export the configuration from the Multidev with `config:export`, and commit the files, so the configuration import in [Test and deploy](#test-and-deploy) applies the uninstall in each environment.
-   - **The site doesn't use configuration management:** Nothing in the code carries an uninstall, because it is stored in each environment's database. After you deploy, run the same uninstall commands in Dev, Test, and Live, and replace `<env>` with each one:
+### Deploy the Drupal 11 changes
 
-     ```bash{promptUser: user}
-     terminus drush <site>.<env> -- pmu <module> -y
-     terminus drush <site>.<env> -- thun <theme> -y
-     ```
+Deploy the Drupal 11 changes, including the PHP and database changes, to Dev, Test, and Live by following [Test and deploy](#test-and-deploy). Keep the module code in place. Each uninstall has to reach every environment before you remove the code, and how it gets there depends on whether the site uses configuration management:
+
+- **The site uses [configuration management](/drupal-configuration-management):** An uninstall is a configuration change. Export the configuration from the Multidev with `config:export`, and commit the files, so the configuration import in [Test and deploy](#test-and-deploy) applies the uninstall in each environment.
+- **The site doesn't use configuration management:** Nothing in the code carries an uninstall, because it is stored in each environment's database. After you deploy, run the same uninstall commands in Dev, Test, and Live, and replace `<env>` with each one:
+
+  ```bash{promptUser: user}
+  terminus drush <site>.<env> -- pmu <module> -y
+  terminus drush <site>.<env> -- thun <theme> -y
+  ```
 
 ### Clean up
 
