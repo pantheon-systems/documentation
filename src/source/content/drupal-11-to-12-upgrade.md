@@ -27,7 +27,7 @@ Be sure that you have:
 - A recent [backup](/guides/backups) of Live.
 - MariaDB 10.6 on Dev, Test, and Live. Pantheon migrates a site to MySQL 8.4 only from MariaDB 10.6, so a site on an older MariaDB version must upgrade to 10.6 first.
 
-On Pantheon, Drupal 12 runs on PHP 8.5 and [MySQL 8.4](/guides/mariadb-mysql/mysql-84). If your site runs an older PHP version or MariaDB, follow this guide to upgrade both. For the steps, see [Set PHP and MySQL](#set-php-and-mysql).
+On Pantheon, Drupal 12 runs on PHP 8.5 and [MySQL 8.4](/guides/mariadb-mysql/mysql-84). If your site runs an older PHP version or MariaDB, follow this guide to upgrade both. For the steps, see [Set PHP 8.5 and MySQL 8.4](#set-php-85-and-mysql-84).
 
 ## Prepare the site on a Multidev environment
 
@@ -133,7 +133,7 @@ Test the upgrade on a [Multidev](/guides/multidev) environment before it reaches
    terminus drush <site>.<multidev> -- pmu upgrade_status -y
    ```
 
-### Set PHP and MySQL
+### Set PHP 8.5 and MySQL 8.4
 
 On Pantheon, Drupal 12 runs on PHP 8.5 and [MySQL 8.4](/guides/mariadb-mysql/mysql-84). If your site already uses both, skip this section. Otherwise, set the PHP version and move the database to MySQL 8.4 on Drupal 11, so the database migration is finished before the Drupal 12 code arrives. If the site already runs PHP 8.5, keep it. Add or update these keys in `pantheon.yml`, then commit and push to the Multidev:
 
