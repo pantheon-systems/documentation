@@ -216,7 +216,7 @@ Every uninstall has now reached Dev, Test, and Live, so the code of those module
 
    ```bash{promptUser: user}
    terminus drush <site>.<multidev> -- updb --no-interaction
-   terminus drush <site>.<multidev> -- cr
+   terminus drush <site>.<multidev> -- cache:rebuild
    ```
 
    <Alert title="Note" type="info">
