@@ -52,12 +52,12 @@ Test the upgrade on a [Multidev](/guides/multidev) environment before it reaches
 
 ### Update Drupal 11
 
-1. Make sure Drupal core is on 11.5.x or later. If it isn't, update it:
+1. Drupal 12 requires Drupal core 11.5.x or later. If your site runs an earlier version, update core to the latest 11.x release:
 
    ```bash{promptUser: user}
    composer update "drupal/core-*" --with-all-dependencies
    git add composer.json composer.lock
-   git commit -m "Update Drupal core to the latest 11.x release"
+   git commit -m "Update Drupal core to the latest Drupal 11 release"
    git push origin <multidev>
    ```
 
