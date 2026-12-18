@@ -117,15 +117,15 @@ For more information, see [drupal.org issue #3634413](https://www.drupal.org/pro
 Autopilot doesn't fully support Drupal 12 yet. Until support is added, update your site with Terminus or the dashboard.
 
 #### Installing with the `dr install` command
-[Drupal core issue #3594320](https://www.drupal.org/project/drupal/issues/3594320) affects the `dr install` command. It reports Drupal as installed as soon as `settings.php` defines a database connection, even if the database is empty.
-
-The Drupal 12 upstream on Pantheon always defines one, so on a new site `dr install` exits without installing:
+On a new Drupal 12 site, `dr install` prints "Drupal is already installed" and exits without installing. It treats a site as installed as soon as `settings.php` defines a database connection, even if the database is empty.
 
 ```bash{promptUser: user}
 terminus drush <site>.<env> -- install
 ```
 
-To install Drupal, use the web installer at `/core/install.php` on your site.
+The Drupal 12 upstream on Pantheon always defines a database connection. To install Drupal, use the web installer at `/core/install.php` on your site.
+
+For more information, see [Drupal core issue #3594320](https://www.drupal.org/project/drupal/issues/3594320).
 
 ## Drupal 10 and 11 on Pantheon
 Refer to [Create a New CMS Site](/guides/getstarted/addsite/#create-a-new-cms-site) for how to create a new Drupal 10 or 11 site from the Pantheon dashboard.
