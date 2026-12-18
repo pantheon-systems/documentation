@@ -223,7 +223,7 @@ Every uninstall has now reached Dev, Test, and Live, so the code of those module
 
    <Alert title="Note" type="info">
 
-   Drush 15 is built on Drupal core's [`dr` CLI](https://www.drupal.org/node/3584928), so some options differ from earlier Drush versions, and custom or contrib commands written for earlier versions can stop appearing. Run `terminus drush <site>.<multidev> -- list` to see the commands available on the site. Drush 15 includes the `dr` commands, so you can run them with `terminus drush`. For more information, see [Drush 15 and `dr`](/supported-drupal#drush-15-and-dr).
+   Drush 15 is built on Drupal core's [`dr` CLI](https://www.drupal.org/node/3584928), so some options differ from earlier Drush versions, and custom or contrib commands written for earlier versions can stop appearing. Run `terminus drush <site>.<multidev> -- list` to see the commands available on the site. Drush 15 adds its commands to Drupal core's `dr` command-line tool, and `terminus drush` runs that tool. For more information, see [Drush 15 and `dr`](/supported-drupal#drush-15-and-dr).
 
    </Alert>
 
@@ -269,3 +269,4 @@ You follow this section twice: once to deploy the Drupal 11 changes, and again t
 - [Drupal 12 release notes](https://www.drupal.org/project/drupal/releases/12.0.0)
 - [How to upgrade from Drupal 11 to Drupal 12](https://www.drupal.org/docs/upgrading-drupal/upgrading-drupal/how-to-upgrade-from-drupal-11-to-drupal-12) on drupal.org
 - [`dr`: the Drupal CLI](https://www.drupal.org/node/3584928) on drupal.org
+- [Drush 15: The Doctor will see you now](https://weitzman.github.io/blog/drush-15) by Moshe Weitzman
