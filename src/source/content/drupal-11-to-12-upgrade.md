@@ -123,7 +123,7 @@ Test the upgrade on a [Multidev](/guides/multidev) environment before it reaches
 
    If a module has no compatible release, check whether its maintainers have a patch or an issue for Drupal 12 support, and apply it with [`cweagans/composer-patches`](https://github.com/cweagans/composer-patches). If the build fails because `cweagans/composer-patches` is not in `allow-plugins`, see [Integrated Composer troubleshooting](/guides/integrated-composer/ic-troubleshooting). For more information, refer to [Integrated Composer support](/guides/integrated-composer/ic-support).
 
-1. Scan your custom code again for Drupal 12 compatibility with the Upgrade Status module and [Drupal Rector](https://www.drupal.org/project/rector), and fix the deprecations by hand where needed.
+1. Scan your custom code again for Drupal 12 compatibility with the [Upgrade Status](https://www.drupal.org/project/upgrade_status) module and [Drupal Rector](https://www.drupal.org/project/rector), and fix the deprecations by hand where needed.
 
 1. If your custom modules provide Drush commands, port them to the `dr` CLI. Drush 15 doesn't load Drush-style command classes. It finds only Symfony commands that use the `#[AsCommand]` attribute in a module's `src/Command` directory. To learn more about porting the commands, refer to the [Drush command porting guide](https://www.drupal.org/docs/develop/drupal-apis/command-line-interface-cli-api/drush-command-porting-guide-to-the-new-dr-drupal-core-cli) on drupal.org.
 
