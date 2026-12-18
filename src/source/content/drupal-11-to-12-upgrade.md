@@ -149,7 +149,7 @@ database:
 
 Changing the database type migrates the data after you push, which can take a few minutes. Wait for it to finish in the Site Dashboard before you continue.
 
-Pantheon migrates to MySQL 8.4 only from MariaDB 10.6, so every environment (Dev, Test, and Live) must run MariaDB 10.6 first. If an environment runs an older version, push `version: 10.6`, deploy it to Test and Live, and wait for each upgrade to finish before you push `type: mysql`. For the steps, see [Migrating to MySQL 8.4](/guides/mariadb-mysql/mysql-84) and [Push Rejected When Enabling MySQL 8.4](/guides/mariadb-mysql/mysql-84#push-rejected-when-enabling-mysql-84).
+Pantheon migrates to MySQL 8.4 only from MariaDB 10.6, so every environment (Dev, Test, and Live) must run MariaDB 10.6 first. If an environment runs an older version, push `version: 10.6`, deploy it to Test and Live, and wait for each upgrade to finish before you push `type: mysql`. For the steps, see [Migrating to MySQL 8.4](/guides/mariadb-mysql/mysql-84). If you run into problems, see [Troubleshooting](/guides/mariadb-mysql/mysql-84#troubleshooting).
 
 </Alert>
 
