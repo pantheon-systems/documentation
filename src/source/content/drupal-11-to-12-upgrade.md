@@ -93,7 +93,9 @@ Test the upgrade on a [Multidev](/guides/multidev) environment before it reaches
 
      Don't uninstall the module or theme first, because uninstalling deletes its data and configuration. Check each replacement, because the Drupal Security Team doesn't cover all of them.
 
-     Install the replacement on Drupal 11, before you upgrade to Drupal 12. If you skip it, `drush updatedb` stops with "Requirements check reports errors". Some modules need more than the Composer step:
+     Install the replacement on Drupal 11, before you upgrade to Drupal 12. If you skip it, `drush updatedb` can stop with "Requirements check reports errors". Drush can also skip the warnings and errors that `update.php` shows for missing modules and themes, so a finished update doesn't confirm that every removed module is covered. After the upgrade, the status report (**Reports** > **Status report**) lists errors for missing modules. For more information, see the [Drupal 12.0.0 release notes](https://www.drupal.org/project/drupal/releases/12.0.0).
+
+Some modules need more than the Composer step:
 
      - **Search.** Install [`drupal/search`](https://www.drupal.org/project/search), and also enable its submodules. Without them, the search page returns an HTTP 500 error, even though `drush updatedb` and the requirements check report no errors. Enable the submodules that match the search plugins your site uses, for example:
 
