@@ -83,7 +83,7 @@ Test the upgrade on a [Multidev](/guides/multidev) environment before it reaches
 
    Then open **Reports** > **Upgrade Status** (`/admin/reports/upgrade-status`) on the Multidev. It scans your contributed and custom code and lists what blocks the upgrade.
 
-1. On Drupal 11, handle each module and theme that Drupal 12 removed from core and that your site uses. The Upgrade Status module lists them. Drupal 12 removes these core modules: Ban, Contact, Field Layout, History, Migrate Drupal, Migrate Drupal UI, Navigation Top Bar, Search, Settings Tray, Shortcut, Telephone, Text with Summary, and Toolbar. It also removes the Claro, Olivero, and Stable 9 themes. For the full list, see the [Drupal 12 release notes](https://www.drupal.org/project/drupal/releases/12.0.0).
+1. On Drupal 11, handle each module and theme that Drupal 12 removed from core and that your site uses. The Upgrade Status module lists them. Drupal 12 removes these core modules: [Ban](https://www.drupal.org/project/ban), [Contact](https://www.drupal.org/project/contact), Field Layout, History, Migrate Drupal, Migrate Drupal UI, Navigation Top Bar, [Search](https://www.drupal.org/project/search), [Settings Tray](https://www.drupal.org/project/settings_tray), [Shortcut](https://www.drupal.org/project/shortcut), [Telephone](https://www.drupal.org/project/telephone), [Text with Summary](https://www.drupal.org/project/text_with_summary), and [Toolbar](https://www.drupal.org/project/toolbar). It also removes the [Claro](https://www.drupal.org/project/claro), [Olivero](https://www.drupal.org/project/olivero), and [Stable 9](https://www.drupal.org/project/stable9) themes. For the full list, see the [Drupal 12 release notes](https://www.drupal.org/project/drupal/releases/12.0.0).
 
    - **It has a contributed replacement.** Install the contributed project with Composer, and leave it enabled:
 
@@ -91,8 +91,21 @@ Test the upgrade on a [Multidev](/guides/multidev) environment before it reaches
      composer require drupal/<project>
      ```
 
-     Don't uninstall the module or theme first, because uninstalling deletes its data and configuration. Drupal uses the contributed version automatically. Check each replacement, because the Drupal Security Team doesn't cover all of them.
-   - **Claro is your administration theme.** Switch to the Default Admin theme in **Appearance**, or install the contributed Claro theme and keep it enabled.
+     Don't uninstall the module or theme first, because uninstalling deletes its data and configuration. Check each replacement, because the Drupal Security Team doesn't cover all of them.
+
+     Install the replacement on Drupal 11, before you upgrade to Drupal 12. If you skip it, `drush updatedb` can stop with "Requirements check reports errors". Drush can also skip the warnings and errors that `update.php` shows for missing modules and themes, so a finished update doesn't confirm that every removed module is covered. After the upgrade, the status report (**Reports** > **Status report**) lists errors for missing modules. For more information, see the [Drupal 12.0.0 release notes](https://www.drupal.org/project/drupal/releases/12.0.0).
+
+Some modules need more than the Composer step:
+
+     - **Search.** Install [`drupal/search`](https://www.drupal.org/project/search), and also enable its submodules. Without them, the search page returns an HTTP 500 error, even though `drush updatedb` and the requirements check report no errors. Enable the submodules that match the search plugins your site uses, for example:
+
+       ```bash{promptUser: user}
+       terminus drush <site>.<multidev> -- en search_node search_user
+       ```
+
+     - **Toolbar.** Install [`drupal/toolbar`](https://www.drupal.org/project/toolbar). If the Navigation module is enabled, which is the default on a standard Drupal 11.5 install, the classic toolbar doesn't appear until you uninstall Navigation.
+     - **Telephone.** Install [`drupal/telephone`](https://www.drupal.org/project/telephone). If you skip it, the site returns an HTTP 500 error on `/user/login`, because the Telephone field type no longer exists.
+   - **Claro is your administration theme.** Switch to the Default Admin theme in **Appearance**, or install the contributed [Claro](https://www.drupal.org/project/claro) theme and keep it enabled.
    - **It has no contributed replacement.** Migrate Drupal, Migrate Drupal UI, and the Navigation Top Bar module have none. Uninstall them. If you still need to migrate content from Drupal 6 or 7, finish that migration on Drupal 11 first, because Drupal 12 removes the core migration path.
 
 1. Uninstall the modules and themes that have no replacement, and any incompatible contributed ones that you no longer need. Use the Drupal UI (**Extend** > **Uninstall**, and themes under **Appearance**) or Terminus:
