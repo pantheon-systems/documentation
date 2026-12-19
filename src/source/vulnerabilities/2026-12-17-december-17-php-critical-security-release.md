@@ -1,10 +1,10 @@
 ---
 title: "CVE-2026-151113, CVE-2026-150630, CVE-2026-151070, CVE-2026-128988, CVE-2026-150691, and CVE-2024-8928: PHP security update, December 17, 2026"
 published_date: "2026-12-17"
-status: fix-rolling-out
-updated_date: "2026-12-18"
+status: patched
+updated_date: "2026-12-20"
 cves: [CVE-2026-151113, CVE-2026-150630, CVE-2026-151070, CVE-2026-128988, CVE-2026-150691, CVE-2024-8928]
-description: "None of the five Critical vulnerabilities in the December 17 PHP security release affect Pantheon sites running the default configuration. A separate High-severity vulnerability (CVE-2024-8928) can disrupt uploads and file-based sessions on some sites. Every live environment on the affected paid plans now runs the patched PHP runtimes, and the rollout continues for other environments."
+description: "None of the five Critical vulnerabilities in the December 17 PHP security release affect Pantheon sites running the default configuration. A separate High-severity vulnerability (CVE-2024-8928) can disrupt uploads and file-based sessions on some sites. Pantheon has patched all environments."
 ---
 
 ## What is the vulnerability?
@@ -28,13 +28,13 @@ The separate High-severity issue, CVE-2024-8928, affected some PHP configuration
 
 ## What Pantheon has done
 
-Pantheon reviewed the advisories against the PHP runtime that serves customer sites. All patches are now available, and Pantheon is rolling out the patched runtimes across its infrastructure.
+Pantheon reviewed the advisories against the PHP runtime that serves customer sites.
 
-**Update, December 18, 2026:** Every live environment on the affected paid plans is now running the patched PHP runtimes. The rollout continues for the remaining environments. We’ll update this entry as the rollout progresses.
+**Update, December 20, 2026:** Pantheon has patched all environments.
 
 ## What you need to do
 
-No action is required. Pantheon is automatically rolling out the PHP security patches. You don’t need to change your site’s PHP version or deploy any updates.  
+No action is required. You do not need to change your site's PHP version or deploy any updates.
 
 ## References
 
