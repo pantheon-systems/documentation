@@ -95,14 +95,14 @@ Test the upgrade on a [Multidev](/guides/multidev) environment before it reaches
 
      Install the replacement on Drupal 11, before you upgrade to Drupal 12. If you skip it, `drush updatedb` stops with "Requirements check reports errors". Some modules need more than the Composer step:
 
-     - **Search.** Install `drupal/search`, and also enable its submodules. Without them, the search page returns an HTTP 500 error, even though `drush updatedb` and the requirements check report no errors. Enable the submodules that match the search plugins your site uses, for example:
+     - **Search.** Install [`drupal/search`](https://www.drupal.org/project/search), and also enable its submodules. Without them, the search page returns an HTTP 500 error, even though `drush updatedb` and the requirements check report no errors. Enable the submodules that match the search plugins your site uses, for example:
 
        ```bash{promptUser: user}
        terminus drush <site>.<multidev> -- en search_node search_user
        ```
 
-     - **Toolbar.** Install `drupal/toolbar`. If the Navigation module is enabled, which is the default on a standard Drupal 11.5 install, the classic toolbar doesn't appear until you uninstall Navigation.
-     - **Telephone.** Install `drupal/telephone`. If you skip it, the site returns an HTTP 500 error on `/user/login`, because the Telephone field type no longer exists.
+     - **Toolbar.** Install [`drupal/toolbar`](https://www.drupal.org/project/toolbar). If the Navigation module is enabled, which is the default on a standard Drupal 11.5 install, the classic toolbar doesn't appear until you uninstall Navigation.
+     - **Telephone.** Install [`drupal/telephone`](https://www.drupal.org/project/telephone). If you skip it, the site returns an HTTP 500 error on `/user/login`, because the Telephone field type no longer exists.
    - **Claro is your administration theme.** Switch to the Default Admin theme in **Appearance**, or install the contributed Claro theme and keep it enabled.
    - **It has no contributed replacement.** Migrate Drupal, Migrate Drupal UI, and the Navigation Top Bar module have none. Uninstall them. If you still need to migrate content from Drupal 6 or 7, finish that migration on Drupal 11 first, because Drupal 12 removes the core migration path.
 
