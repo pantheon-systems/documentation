@@ -304,9 +304,9 @@ Two causes come from removed core modules and field types that have no replaceme
 
 Other requirement errors, such as the PHP or database version, aren't specific to removed modules. Check them in **Reports** > **Status report**.
 
-### The search page doesn't work after the upgrade
+### The Search page returns a 404 or 500 error after the upgrade
 
-If you enabled Search by hand on a fresh Drupal 11.5 install, its submodules might not be enabled. The search page then fails after the upgrade, even though `drush updatedb` and the requirements check report no errors. Testing returned an HTTP 404 or 500 error, depending on the site. Enable the submodules your site uses:
+The submodules `search_node` and `search_user` might not be enabled, for example if you enabled Search by hand on a fresh Drupal 11.5 install. Then `/search` and `/search/node` return an HTTP 404 or 500 error (it varies by site), even though `drush updatedb` and the requirements check report no errors. Enable the submodules your site uses:
 
 ```bash{promptUser: user}
 terminus drush <site>.<multidev> -- en search_node,search_user
