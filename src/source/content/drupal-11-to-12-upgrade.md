@@ -106,17 +106,24 @@ git commit -m "Add replacements for modules removed in Drupal 12"
 git push origin <multidev>
 ```
 
-If you skip a replacement, `drush updatedb` fails with the error "Requirements check reports errors". The error names the removed core module, for example "Removed core modules: Contact", or the missing field type, "Missing text_with_summary field type". If you skip Telephone, the site also returns an HTTP 500 error on `/user/login`.
+If you skip a replacement:
+
+- `drush updatedb` fails with the error "Requirements check reports errors". The error names what is missing, for example "Removed core modules: Contact" or "Missing text_with_summary field type".
+- If you skip Telephone, `/user/login` also returns an HTTP 500 error.
+
+Install the missing replacement, then run `drush updatedb` again.
 
 #### Install in the Drupal 12 update
 
 <Alert title="Note" type="info">
 
-Drupal 11.5 replaces Search, Toolbar, and Shortcut, so `composer require drupal/search drupal/toolbar drupal/shortcut` reports "Nothing to modify in lock file" and installs nothing. Add the modules that your site uses to `composer.json` in the same update that moves core to Drupal 12, as described in [Move to Drupal 12](#move-to-drupal-12). If you skip them, `drush updatedb` fails with the same "Requirements check reports errors" error.
+Drupal 11.5 replaces [Search](https://www.drupal.org/project/search), [Toolbar](https://www.drupal.org/project/toolbar), and [Shortcut](https://www.drupal.org/project/shortcut), so `composer require drupal/search drupal/toolbar drupal/shortcut` reports "Nothing to modify in lock file" and installs nothing. Add the ones that your site uses to `composer.json` in the same Composer update that moves core to Drupal 12. The commands are in [Move to Drupal 12](#move-to-drupal-12). If you skip them, `drush updatedb` fails with the same "Requirements check reports errors" error.
 
 </Alert>
 
-- **Search.** Install [`drupal/search`](https://www.drupal.org/project/search) with the Drupal 12 update. Then enable the submodules your site uses (`search_node`, `search_user`, `search_help`). Drush 15 takes the modules as one comma-separated list:
+After the Drupal 12 update, finish these steps:
+
+- **Search.** Enable the submodules your site uses (`search_node`, `search_user`, `search_help`). Drush 15 takes the modules as one comma-separated list:
 
   ```bash{promptUser: user}
   terminus drush <site>.<multidev> -- en search_node,search_user
@@ -124,8 +131,7 @@ Drupal 11.5 replaces Search, Toolbar, and Shortcut, so `composer require drupal/
 
   To use Solr instead of the Search module's database search, see [Pantheon Search](/pantheon-search).
 
-- **Toolbar.** Install [`drupal/toolbar`](https://www.drupal.org/project/toolbar) with the Drupal 12 update. If the Navigation module is enabled, the classic toolbar doesn't appear until you uninstall Navigation.
-- **Shortcut.** Install [`drupal/shortcut`](https://www.drupal.org/project/shortcut) with the Drupal 12 update.
+- **Toolbar.** If the Navigation module is enabled, the classic toolbar doesn't appear until you uninstall Navigation.
 
 #### Themes
 
@@ -233,7 +239,7 @@ Every uninstall has now reached Dev, Test, and Live, so the code of those module
    - `drush/drush`: `15.0.0-rc1`. Drush 15 is still a release candidate. Update the pin to `^15` when a stable Drush 15 release is out.
    - `chi-teck/drupal-code-generator`: `4.x-dev`. Drush 15 depends on it, and its stable releases don't support Symfony 8. Remove the pin when a stable release does.
    - `composer/installers`: `^2.4`
-   - `drupal/search`, `drupal/toolbar`, and `drupal/shortcut`, only if your site uses them. Drupal 11.5 replaces them, so install them here (see [Install in the Drupal 12 update](#install-in-the-drupal-12-update)). In testing, `drupal/search` 1.0.0, `drupal/toolbar` 2.0.0, and `drupal/shortcut` 2.0.0 worked.
+   - `drupal/search`, `drupal/toolbar`, and `drupal/shortcut`, only if your site uses them. Install them here, in the same update as the core bump (see [Install in the Drupal 12 update](#install-in-the-drupal-12-update)). In testing, `drupal/search` 1.0.0, `drupal/toolbar` 2.0.0, and `drupal/shortcut` 2.0.0 worked.
    - `symfony/runtime`: Drupal 11.4 and later need `"symfony/runtime": true` in `config.allow-plugins`. Your site might already have it. If it doesn't, the first command below adds it.
 
    Run these commands to set them:
