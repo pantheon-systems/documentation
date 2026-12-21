@@ -116,7 +116,7 @@ Drupal 11.5 replaces Search, Toolbar, and Shortcut, so `composer require drupal/
 
 </Alert>
 
-- **Search.** [`drupal/search`](https://www.drupal.org/project/search). After the Drupal 12 update, enable the submodules your site uses (`search_node`, `search_user`, `search_help`). Drush 15 takes the modules as one comma-separated list:
+- **Search.** Install [`drupal/search`](https://www.drupal.org/project/search) with the Drupal 12 update. Then enable the submodules your site uses (`search_node`, `search_user`, `search_help`). Drush 15 takes the modules as one comma-separated list:
 
   ```bash{promptUser: user}
   terminus drush <site>.<multidev> -- en search_node,search_user
@@ -124,8 +124,8 @@ Drupal 11.5 replaces Search, Toolbar, and Shortcut, so `composer require drupal/
 
   To use Solr instead of the Search module's database search, see [Pantheon Search](/pantheon-search).
 
-- **Toolbar.** [`drupal/toolbar`](https://www.drupal.org/project/toolbar). If the Navigation module is enabled, the classic toolbar doesn't appear until you uninstall Navigation.
-- **Shortcut.** [`drupal/shortcut`](https://www.drupal.org/project/shortcut).
+- **Toolbar.** Install [`drupal/toolbar`](https://www.drupal.org/project/toolbar) with the Drupal 12 update. If the Navigation module is enabled, the classic toolbar doesn't appear until you uninstall Navigation.
+- **Shortcut.** Install [`drupal/shortcut`](https://www.drupal.org/project/shortcut) with the Drupal 12 update. It needs no other steps.
 
 #### Themes
 
