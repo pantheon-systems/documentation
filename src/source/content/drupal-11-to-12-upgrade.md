@@ -144,7 +144,7 @@ Migrate Drupal, Migrate Drupal UI, and the Navigation Top Bar module have no con
 
 #### Check for missing replacements
 
-If you skip a replacement, `drush updatedb` can stop with "Requirements check reports errors" and name the module or field type, for example "Removed core modules: Contact, History, Shortcut" or "Missing text_with_summary field type". Install the replacement that the message names, then run `drush updatedb` again. After the upgrade, check the status report (**Reports** > **Status report**), because Drush can skip the warnings that `update.php` shows for missing modules. For problems after the upgrade, see [Troubleshooting](#troubleshooting). For more information, see the [Drupal 12.0.0 release notes](https://www.drupal.org/project/drupal/releases/12.0.0).
+After the upgrade, check the status report (**Reports** > **Status report**), because Drush can skip the warnings that `update.php` shows for missing modules. For problems after the upgrade, see [Troubleshooting](#troubleshooting). For more information, see the [Drupal 12.0.0 release notes](https://www.drupal.org/project/drupal/releases/12.0.0).
 
 ### Update and scan your code
 
