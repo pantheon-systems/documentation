@@ -212,11 +212,19 @@ Every uninstall has now reached Dev, Test, and Live, so the code of those module
    composer config allow-plugins.symfony/runtime true
    composer require 'drupal/core-recommended:^12' 'drupal/core-composer-scaffold:^12' 'pantheon-systems/drupal-integrations:^12' 'drush/drush:15.0.0-rc1' 'chi-teck/drupal-code-generator:4.x-dev' 'composer/installers:^2.4' --no-update
    composer require 'drupal/core-dev:^12' --dev --no-update
-   # Only for the modules your site uses:
+   ```
+
+   <Alert title="Note" type="info">
+
+   Drupal 11.5 replaces Search, Toolbar, and Shortcut, so they don't install on Drupal 11. If your site uses them, add them to `composer.json` here, in the same update as the core bump. Run only the commands for the modules your site uses:
+
+   ```bash{promptUser: user}
    composer require 'drupal/search:^1.0' --no-update
    composer require 'drupal/toolbar:^2.0' --no-update
    composer require 'drupal/shortcut:^2.0' --no-update
    ```
+
+   </Alert>
 
 1. Run the update locally. Composer updates core and, where a module's version constraint allows it, moves that module to a release that supports Drupal 12. Fix any version conflicts that Composer reports:
 
