@@ -106,12 +106,12 @@ git commit -m "Add replacements for modules removed in Drupal 12"
 git push origin <multidev>
 ```
 
-| Removed module    | Package                    | What happens if the replacement is missing                         |
-| ----------------- | -------------------------- | ------------------------------------------------------------------ |
-| Telephone         | `drupal/telephone`         | `/user/login` returns an HTTP 500 error.                           |
-| Contact           | `drupal/contact`           | `drush updatedb` stops with "Removed core modules".                |
-| History           | `drupal/history`           | `drush updatedb` stops with "Removed core modules".                |
-| Text with Summary | `drupal/text_with_summary` | `drush updatedb` stops with "Missing text_with_summary field type". |
+| Removed module    | Package                    | What happens if the replacement is missing                                 |
+| ----------------- | -------------------------- | -------------------------------------------------------------------------- |
+| Telephone         | `drupal/telephone`         | `/user/login` returns an HTTP 500 error.                                   |
+| Contact           | `drupal/contact`           | `drush updatedb` fails with the error "Removed core modules".              |
+| History           | `drupal/history`           | `drush updatedb` fails with the error "Removed core modules".              |
+| Text with Summary | `drupal/text_with_summary` | `drush updatedb` fails with the error "Missing text_with_summary field type". |
 
 #### Install in the Drupal 12 update
 
