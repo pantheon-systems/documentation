@@ -97,7 +97,7 @@ Check each replacement, because the Drupal Security Team doesn't cover all of th
 
 #### Install on Drupal 11
 
-These modules have a contributed replacement that installs on Drupal 11.5. Install the replacements for the modules that your site uses, and leave them enabled. Don't uninstall the core module first.
+Install the replacements for the modules that your site uses, and leave them enabled: `drupal/telephone`, `drupal/contact`, `drupal/history`, and `drupal/text_with_summary`.
 
 ```bash{promptUser: user}
 composer require drupal/<project>
@@ -106,20 +106,13 @@ git commit -m "Add replacements for modules removed in Drupal 12"
 git push origin <multidev>
 ```
 
-| Removed module    | Package                    | What happens if the replacement is missing                                 |
-| ----------------- | -------------------------- | -------------------------------------------------------------------------- |
-| Telephone         | `drupal/telephone`         | `/user/login` returns an HTTP 500 error.                                   |
-| Contact           | `drupal/contact`           | `drush updatedb` fails with the error "Removed core modules".              |
-| History           | `drupal/history`           | `drush updatedb` fails with the error "Removed core modules".              |
-| Text with Summary | `drupal/text_with_summary` | `drush updatedb` fails with the error "Missing text_with_summary field type". |
+If you skip Telephone, `/user/login` returns an HTTP 500 error. If you skip Contact, History, or Text with Summary, `drush updatedb` fails and prints an error. The error names the removed core module, for example "Removed core modules: Contact", or the missing field type, "Missing text_with_summary field type".
 
 #### Install in the Drupal 12 update
 
-Drupal 11.5 replaces Search, Toolbar, and Shortcut, so they don't install on Drupal 11.
-
 <Alert title="Note" type="info">
 
-`composer require drupal/search drupal/toolbar drupal/shortcut` on Drupal 11.5 reports "Nothing to modify in lock file" and installs nothing. Add the modules that your site uses to `composer.json` in the same update that moves core to Drupal 12, as described in [Move to Drupal 12](#move-to-drupal-12).
+Drupal 11.5 replaces Search, Toolbar, and Shortcut, so `composer require drupal/search drupal/toolbar drupal/shortcut` reports "Nothing to modify in lock file" and installs nothing. Add the modules that your site uses to `composer.json` in the same update that moves core to Drupal 12, as described in [Move to Drupal 12](#move-to-drupal-12).
 
 </Alert>
 
@@ -144,7 +137,7 @@ Migrate Drupal, Migrate Drupal UI, and the Navigation Top Bar module have no con
 
 #### Check for missing replacements
 
-After the upgrade, check the status report (**Reports** > **Status report**), because Drush can skip the warnings that `update.php` shows for missing modules. For problems after the upgrade, see [Troubleshooting](#troubleshooting). For more information, see the [Drupal 12.0.0 release notes](https://www.drupal.org/project/drupal/releases/12.0.0).
+After the upgrade, check the status report (**Reports** > **Status report**), because Drush can skip the warnings that `update.php` shows for missing modules. For problems after the upgrade, see [Troubleshooting](#troubleshooting).
 
 ### Update and scan your code
 
@@ -240,7 +233,7 @@ Every uninstall has now reached Dev, Test, and Live, so the code of those module
    - `drush/drush`: `15.0.0-rc1`. Drush 15 is still a release candidate. Update the pin to `^15` when a stable Drush 15 release is out.
    - `chi-teck/drupal-code-generator`: `4.x-dev`. Drush 15 depends on it, and its stable releases don't support Symfony 8. Remove the pin when a stable release does.
    - `composer/installers`: `^2.4`
-   - `drupal/search`, `drupal/toolbar`, and `drupal/shortcut`, only if your site uses them: Drupal 11.5 replaces them, so install them here, in the same update as the core bump. In testing, `drupal/search` 1.0.0, `drupal/toolbar` 2.0.0, and `drupal/shortcut` 2.0.0 worked.
+   - `drupal/search`, `drupal/toolbar`, and `drupal/shortcut`, only if your site uses them. Drupal 11.5 replaces them, so install them here (see [Install in the Drupal 12 update](#install-in-the-drupal-12-update)). In testing, `drupal/search` 1.0.0, `drupal/toolbar` 2.0.0, and `drupal/shortcut` 2.0.0 worked.
    - `symfony/runtime`: Drupal 11.4 and later need `"symfony/runtime": true` in `config.allow-plugins`. Your site might already have it. If it doesn't, the first command below adds it.
 
    Run these commands to set them:
@@ -251,17 +244,13 @@ Every uninstall has now reached Dev, Test, and Live, so the code of those module
    composer require 'drupal/core-dev:^12' --dev --no-update
    ```
 
-   <Alert title="Note" type="info">
-
-   Drupal 11.5 replaces Search, Toolbar, and Shortcut, so they don't install on Drupal 11. If your site uses them, add them to `composer.json` here, in the same update as the core bump. Run only the commands for the modules your site uses:
+   If your site uses Search, Toolbar, or Shortcut, run the commands for the ones it uses:
 
    ```bash{promptUser: user}
    composer require 'drupal/search:^1.0' --no-update
    composer require 'drupal/toolbar:^2.0' --no-update
    composer require 'drupal/shortcut:^2.0' --no-update
    ```
-
-   </Alert>
 
 1. Run the update locally. Composer updates core and, where a module's version constraint allows it, moves that module to a release that supports Drupal 12. Fix any version conflicts that Composer reports:
 
@@ -332,11 +321,7 @@ You follow this section twice: once to deploy the Drupal 11 changes, and again t
 
 ### The core Search page doesn't work after the upgrade
 
-The submodules `search_node` and `search_user` might not be enabled, for example if you enabled Search by hand on a fresh Drupal 11.5 install. Then `/search` and `/search/node` return an HTTP 404 or 500 error (it varies by site), even though `drush updatedb` and the requirements check report no errors. Enable the submodules your site uses:
-
-```bash{promptUser: user}
-terminus drush <site>.<multidev> -- en search_node,search_user
-```
+The submodules `search_node` and `search_user` might not be enabled, for example if you enabled Search by hand on a fresh Drupal 11.5 install. Then `/search` and `/search/node` return an HTTP 404 or 500 error (it varies by site), even though `drush updatedb` and the requirements check report no errors. Enable the submodules your site uses, as described in [Install in the Drupal 12 update](#install-in-the-drupal-12-update).
 
 A site that was updated from an earlier Drupal 11 release already has them, because Drupal 11.4 and later install `search_node` and `search_user` with `search_update_11402` and `search_update_11403`. A fresh Drupal 11.5 install never runs those updates.
 
