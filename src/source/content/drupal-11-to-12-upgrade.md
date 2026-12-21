@@ -106,13 +106,13 @@ git commit -m "Add replacements for modules removed in Drupal 12"
 git push origin <multidev>
 ```
 
-If you skip Telephone, `/user/login` returns an HTTP 500 error. If you skip Contact, History, or Text with Summary, `drush updatedb` fails and prints an error. The error names the removed core module, for example "Removed core modules: Contact", or the missing field type, "Missing text_with_summary field type".
+If you skip a replacement, `drush updatedb` fails with the error "Requirements check reports errors". The error names the removed core module, for example "Removed core modules: Contact", or the missing field type, "Missing text_with_summary field type". If you skip Telephone, the site also returns an HTTP 500 error on `/user/login`.
 
 #### Install in the Drupal 12 update
 
 <Alert title="Note" type="info">
 
-Drupal 11.5 replaces Search, Toolbar, and Shortcut, so `composer require drupal/search drupal/toolbar drupal/shortcut` reports "Nothing to modify in lock file" and installs nothing. Add the modules that your site uses to `composer.json` in the same update that moves core to Drupal 12, as described in [Move to Drupal 12](#move-to-drupal-12).
+Drupal 11.5 replaces Search, Toolbar, and Shortcut, so `composer require drupal/search drupal/toolbar drupal/shortcut` reports "Nothing to modify in lock file" and installs nothing. Add the modules that your site uses to `composer.json` in the same update that moves core to Drupal 12, as described in [Move to Drupal 12](#move-to-drupal-12). If you skip them, `drush updatedb` fails with the same "Requirements check reports errors" error.
 
 </Alert>
 
