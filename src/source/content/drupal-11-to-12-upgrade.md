@@ -295,7 +295,14 @@ You follow this section twice: once to deploy the Drupal 11 changes, and again t
 
 ### `drush updatedb` stops with "Requirements check reports errors"
 
-A removed core module or field type has no replacement. For example, "Removed core modules: Contact, History, Shortcut" or "Missing text_with_summary field type". Install the replacements as described in [Update Drupal 11](#update-drupal-11), then run `drush updatedb` again.
+This message is generic, and many different requirements can cause it. Read the lines that Drush prints under it, because each one names the requirement that failed. Fix each one, then run `drush updatedb` again.
+
+Two causes come from removed core modules and field types that have no replacement installed:
+
+- **"Removed core modules: Contact, History, Shortcut"** (or other removed modules). Install the contributed replacement for each module that the message lists, as described in [Update Drupal 11](#update-drupal-11).
+- **"Missing text_with_summary field type".** Install [`drupal/text_with_summary`](https://www.drupal.org/project/text_with_summary).
+
+Other requirement errors, such as the PHP or database version, aren't specific to removed modules. Check them in **Reports** > **Status report**.
 
 ### The search page doesn't work after the upgrade
 
