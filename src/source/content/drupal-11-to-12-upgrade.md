@@ -125,7 +125,7 @@ Drupal 11.5 replaces Search, Toolbar, and Shortcut, so `composer require drupal/
   To use Solr instead of the Search module's database search, see [Pantheon Search](/pantheon-search).
 
 - **Toolbar.** Install [`drupal/toolbar`](https://www.drupal.org/project/toolbar) with the Drupal 12 update. If the Navigation module is enabled, the classic toolbar doesn't appear until you uninstall Navigation.
-- **Shortcut.** Install [`drupal/shortcut`](https://www.drupal.org/project/shortcut) with the Drupal 12 update. It needs no other steps.
+- **Shortcut.** Install [`drupal/shortcut`](https://www.drupal.org/project/shortcut) with the Drupal 12 update.
 
 #### Themes
 
