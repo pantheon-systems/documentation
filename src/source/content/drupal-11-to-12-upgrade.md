@@ -83,7 +83,7 @@ Test the upgrade on a [Multidev](/guides/multidev) environment before it reaches
 
    Then open **Reports** > **Upgrade Status** (`/admin/reports/upgrade-status`) on the Multidev. It scans your contributed and custom code and lists what blocks the upgrade.
 
-1. On Drupal 11, handle each module and theme that Drupal 12 removed from core and that your site uses. The Upgrade Status module lists them. Drupal 12 removes these core modules: [Ban](https://www.drupal.org/project/ban), [Contact](https://www.drupal.org/project/contact), Field Layout, History, Migrate Drupal, Migrate Drupal UI, Navigation Top Bar, [Search](https://www.drupal.org/project/search), [Settings Tray](https://www.drupal.org/project/settings_tray), [Shortcut](https://www.drupal.org/project/shortcut), [Telephone](https://www.drupal.org/project/telephone), [Text with Summary](https://www.drupal.org/project/text_with_summary), and [Toolbar](https://www.drupal.org/project/toolbar). It also removes the [Claro](https://www.drupal.org/project/claro), [Olivero](https://www.drupal.org/project/olivero), and [Stable 9](https://www.drupal.org/project/stable9) themes. For the full list, see the [Drupal 12 release notes](https://www.drupal.org/project/drupal/releases/12.0.0).
+1. On Drupal 11, handle each module and theme that Drupal 12 removed from core and that your site uses. The Upgrade Status module lists them. Drupal 12 removes these core modules: [Ban](https://www.drupal.org/project/ban), [Contact](https://www.drupal.org/project/contact), Field Layout, [History](https://www.drupal.org/project/history), Migrate Drupal, Migrate Drupal UI, Navigation Top Bar, [Search](https://www.drupal.org/project/search), [Settings Tray](https://www.drupal.org/project/settings_tray), [Shortcut](https://www.drupal.org/project/shortcut), [Telephone](https://www.drupal.org/project/telephone), [Text with Summary](https://www.drupal.org/project/text_with_summary), and [Toolbar](https://www.drupal.org/project/toolbar). It also removes the [Claro](https://www.drupal.org/project/claro), [Olivero](https://www.drupal.org/project/olivero), and [Stable 9](https://www.drupal.org/project/stable9) themes. For the full list, see the [Drupal 12 release notes](https://www.drupal.org/project/drupal/releases/12.0.0).
 
    - **It has a contributed replacement.** Install the contributed project with Composer, and leave it enabled:
 
@@ -93,18 +93,19 @@ Test the upgrade on a [Multidev](/guides/multidev) environment before it reaches
 
      Don't uninstall the module or theme first, because uninstalling deletes its data and configuration. Check each replacement, because the Drupal Security Team doesn't cover all of them.
 
-     Install the replacement on Drupal 11, before you upgrade to Drupal 12. If you skip it, `drush updatedb` can stop with "Requirements check reports errors". Drush can also skip the warnings and errors that `update.php` shows for missing modules and themes, so a finished update doesn't confirm that every removed module is covered. After the upgrade, the status report (**Reports** > **Status report**) lists errors for missing modules. For more information, see the [Drupal 12.0.0 release notes](https://www.drupal.org/project/drupal/releases/12.0.0).
+     Install each replacement before you run `drush updatedb` on Drupal 12. Most replacements install on Drupal 11 with `composer require`. Search and Toolbar don't: Drupal 11.5 declares them as replaced by core, so `composer require drupal/search drupal/toolbar` reports "Nothing to modify in lock file" and installs nothing. Add them to `composer.json` and install them in the same update that moves core to Drupal 12, as described in [Move to Drupal 12](#move-to-drupal-12). If you skip a replacement, `drush updatedb` can stop with "Requirements check reports errors", for example "Removed core modules: Contact, History, Shortcut" or "Missing text_with_summary field type". Drush can also skip the warnings and errors that `update.php` shows for missing modules and themes, so a finished update doesn't confirm that every removed module is covered. After the upgrade, the status report (**Reports** > **Status report**) lists errors for missing modules. For more information, see the [Drupal 12.0.0 release notes](https://www.drupal.org/project/drupal/releases/12.0.0).
 
-Some modules need more than the Composer step:
+     Some modules need more than the Composer step:
 
-     - **Search.** Install [`drupal/search`](https://www.drupal.org/project/search), and also enable its submodules. Without them, the search page returns an HTTP 500 error, even though `drush updatedb` and the requirements check report no errors. Enable the submodules that match the search plugins your site uses, for example:
+     - **Search.** Install [`drupal/search`](https://www.drupal.org/project/search) with the Drupal 12 update. If you enabled Search by hand on a fresh Drupal 11.5 install, its submodules might not be enabled. In that case the search page returns an HTTP 500 error after the upgrade, even though `drush updatedb` and the requirements check report no errors. In testing, a site that was updated from an earlier Drupal 11 release already had the submodules enabled. Check which of `search_node`, `search_user`, and `search_help` your site uses, and enable them:
 
        ```bash{promptUser: user}
        terminus drush <site>.<multidev> -- en search_node search_user
        ```
 
-     - **Toolbar.** Install [`drupal/toolbar`](https://www.drupal.org/project/toolbar). If the Navigation module is enabled, which is the default on a standard Drupal 11.5 install, the classic toolbar doesn't appear until you uninstall Navigation.
-     - **Telephone.** Install [`drupal/telephone`](https://www.drupal.org/project/telephone). If you skip it, the site returns an HTTP 500 error on `/user/login`, because the Telephone field type no longer exists.
+     - **Toolbar.** Install [`drupal/toolbar`](https://www.drupal.org/project/toolbar) with the Drupal 12 update. If the Navigation module is enabled, which is the default on a standard Drupal 11.5 install, the classic toolbar doesn't appear until you uninstall Navigation.
+     - **Telephone.** Install [`drupal/telephone`](https://www.drupal.org/project/telephone) on Drupal 11. If you skip it, the site returns an HTTP 500 error on `/user/login`, because the Telephone field type no longer exists.
+     - **Contact, History, Shortcut, and Text with Summary.** Install [`drupal/contact`](https://www.drupal.org/project/contact), [`drupal/history`](https://www.drupal.org/project/history), [`drupal/shortcut`](https://www.drupal.org/project/shortcut), and [`drupal/text_with_summary`](https://www.drupal.org/project/text_with_summary). Without them, `drush updatedb` stops on the removed modules and the missing field type.
    - **Claro is your administration theme.** Switch to the Default Admin theme in **Appearance**, or install the contributed [Claro](https://www.drupal.org/project/claro) theme and keep it enabled.
    - **It has no contributed replacement.** Migrate Drupal, Migrate Drupal UI, and the Navigation Top Bar module have none. Uninstall them. If you still need to migrate content from Drupal 6 or 7, finish that migration on Drupal 11 first, because Drupal 12 removes the core migration path.
 
@@ -200,6 +201,7 @@ Every uninstall has now reached Dev, Test, and Live, so the code of those module
    - `drush/drush`: `15.0.0-rc1`. Drush 15 is still a release candidate. Update the pin to `^15` when a stable Drush 15 release is out.
    - `chi-teck/drupal-code-generator`: `4.x-dev`. Drush 15 depends on it, and its stable releases don't support Symfony 8. Remove the pin when a stable release does.
    - `composer/installers`: `^2.4`
+   - `drupal/search` and `drupal/toolbar`, only if your site uses them: Drupal 11.5 replaces them, so install them here, in the same update as the core bump. In testing, `drupal/search` 1.0.0 and `drupal/toolbar` 2.0.0 worked.
    - `symfony/runtime`: Drupal 11.4 and later need `"symfony/runtime": true` in `config.allow-plugins`. Your site might already have it. If it doesn't, the first command below adds it.
 
    Run these commands to set them:
@@ -208,6 +210,7 @@ Every uninstall has now reached Dev, Test, and Live, so the code of those module
    composer config allow-plugins.symfony/runtime true
    composer require 'drupal/core-recommended:^12' 'drupal/core-composer-scaffold:^12' 'pantheon-systems/drupal-integrations:^12' 'drush/drush:15.0.0-rc1' 'chi-teck/drupal-code-generator:4.x-dev' 'composer/installers:^2.4' --no-update
    composer require 'drupal/core-dev:^12' --dev --no-update
+   composer require 'drupal/search:^1.0' 'drupal/toolbar:^2.0' --no-update
    ```
 
 1. Run the update locally. Composer updates core and, where a module's version constraint allows it, moves that module to a release that supports Drupal 12. Fix any version conflicts that Composer reports:
