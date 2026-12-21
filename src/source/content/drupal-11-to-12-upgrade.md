@@ -103,6 +103,8 @@ Test the upgrade on a [Multidev](/guides/multidev) environment before it reaches
        terminus drush <site>.<multidev> -- en search_node,search_user
        ```
 
+       To use Solr instead of the Search module's database search, see [Pantheon Search](/pantheon-search).
+
      - **Toolbar.** Install [`drupal/toolbar`](https://www.drupal.org/project/toolbar) with the Drupal 12 update. If the Navigation module is enabled, which is the default on a standard Drupal 11.5 install, the classic toolbar doesn't appear until you uninstall Navigation.
      - **Telephone.** Install [`drupal/telephone`](https://www.drupal.org/project/telephone) on Drupal 11. If you skip it, the site returns an HTTP 500 error on `/user/login`, because the Telephone field type no longer exists.
      - **Contact, History, Shortcut, and Text with Summary.** Install [`drupal/contact`](https://www.drupal.org/project/contact), [`drupal/history`](https://www.drupal.org/project/history), [`drupal/shortcut`](https://www.drupal.org/project/shortcut), and [`drupal/text_with_summary`](https://www.drupal.org/project/text_with_summary). Without them, `drush updatedb` stops on the removed modules and the missing field type. On Drupal 11.5, `drupal/shortcut` reports "Nothing to modify in lock file", so install it in the same update as the core bump, as for Search and Toolbar. In testing, `drupal/contact` 1.0.0, `drupal/history` 1.0.0, and `drupal/text_with_summary` 1.0.0 installed on Drupal 11.5, and `drupal/shortcut` 2.0.0 installed with the core bump.
