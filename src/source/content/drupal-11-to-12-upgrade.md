@@ -97,17 +97,21 @@ Check each replacement, because the Drupal Security Team doesn't cover all of th
 
 #### Install on Drupal 11
 
-These modules have a contributed replacement that installs on Drupal 11.5. Install the replacements for the modules that your site uses, and leave them enabled:
+These modules have a contributed replacement that installs on Drupal 11.5. Install the replacements for the modules that your site uses, and leave them enabled. Don't uninstall the core module first.
 
 ```bash{promptUser: user}
-composer require drupal/telephone drupal/contact drupal/history drupal/text_with_summary
+composer require drupal/<project>
 git add composer.json composer.lock
 git commit -m "Add replacements for modules removed in Drupal 12"
 git push origin <multidev>
 ```
 
-- **Telephone.** [`drupal/telephone`](https://www.drupal.org/project/telephone). If you skip it, the site returns an HTTP 500 error on `/user/login`.
-- **Contact, History, and Text with Summary.** [`drupal/contact`](https://www.drupal.org/project/contact), [`drupal/history`](https://www.drupal.org/project/history), and [`drupal/text_with_summary`](https://www.drupal.org/project/text_with_summary).
+| Removed module    | Package                    | What happens if the replacement is missing                         |
+| ----------------- | -------------------------- | ------------------------------------------------------------------ |
+| Telephone         | `drupal/telephone`         | `/user/login` returns an HTTP 500 error.                           |
+| Contact           | `drupal/contact`           | `drush updatedb` stops with "Removed core modules".                |
+| History           | `drupal/history`           | `drush updatedb` stops with "Removed core modules".                |
+| Text with Summary | `drupal/text_with_summary` | `drush updatedb` stops with "Missing text_with_summary field type". |
 
 #### Install in the Drupal 12 update
 
