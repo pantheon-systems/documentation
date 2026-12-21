@@ -303,10 +303,6 @@ terminus drush <site>.<multidev> -- en search_node,search_user
 
 A site that was updated from an earlier Drupal 11 release already has them, because Drupal 11.4 and later install `search_node` and `search_user` with `search_update_11402` and `search_update_11403`. A fresh Drupal 11.5 install never runs those updates.
 
-### Versions that worked in testing
-
-On Drupal 11.5, `drupal/contact` 1.0.0, `drupal/history` 1.0.0, `drupal/text_with_summary` 1.0.0, and `drupal/telephone` 2.0.0 installed with `composer require`. With the Drupal 12 update, `drupal/search` 1.0.0, `drupal/toolbar` 2.0.0, and `drupal/shortcut` 2.0.0 installed.
-
 ## More resources
 
 - [Drupal 12 release notes](https://www.drupal.org/project/drupal/releases/12.0.0)
