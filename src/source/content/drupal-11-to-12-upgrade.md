@@ -97,7 +97,7 @@ Test the upgrade on a [Multidev](/guides/multidev) environment before it reaches
 
      Some modules need more than the Composer step:
 
-     - **Search.** Install [`drupal/search`](https://www.drupal.org/project/search) with the Drupal 12 update. If you enabled Search by hand on a fresh Drupal 11.5 install, its submodules might not be enabled. In that case the search page doesn't work after the upgrade (testing returned an HTTP 404 or 500 error, depending on the site), even though `drush updatedb` and the requirements check report no errors. In testing, a site that was updated from an earlier Drupal 11 release already had the submodules enabled. Check which of `search_node`, `search_user`, and `search_help` your site uses, and enable them. Drush 15 takes the modules as one comma-separated list:
+     - **Search.** Install [`drupal/search`](https://www.drupal.org/project/search) with the Drupal 12 update. If you enabled Search by hand on a fresh Drupal 11.5 install, its submodules might not be enabled. In that case the search page doesn't work after the upgrade (testing returned an HTTP 404 or 500 error, depending on the site), even though `drush updatedb` and the requirements check report no errors. A site that was updated from an earlier Drupal 11 release already has them, because Drupal 11.4 and later install `search_node` and `search_user` with `search_update_11402` and `search_update_11403`. A fresh 11.5 install never runs those updates. Check which of `search_node`, `search_user`, and `search_help` your site uses, and enable them. Drush 15 takes the modules as one comma-separated list:
 
        ```bash{promptUser: user}
        terminus drush <site>.<multidev> -- en search_node,search_user
