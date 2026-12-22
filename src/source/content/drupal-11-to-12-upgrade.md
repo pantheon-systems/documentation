@@ -85,6 +85,12 @@ Test the upgrade on a [Multidev](/guides/multidev) environment before it reaches
 
 ### Handle removed modules and themes
 
+<Alert title="Note" type="info">
+
+Sites installed with the standard profile on Drupal 11.3 or earlier have History, Search, Shortcut, and Toolbar enabled by default. Sites installed on 11.4 or later don't, so you only need these steps for the modules and themes that your site actually uses.
+
+</Alert>
+
 On Drupal 11, handle each module and theme that Drupal 12 removed from core and that your site uses. The Upgrade Status module lists them. Drupal 12 removes these core modules: [Ban](https://www.drupal.org/project/ban), [Contact](https://www.drupal.org/project/contact), [Field Layout](https://www.drupal.org/project/field_layout), [History](https://www.drupal.org/project/history), Migrate Drupal, Migrate Drupal UI, Navigation Top Bar, [Search](https://www.drupal.org/project/search), [Settings Tray](https://www.drupal.org/project/settings_tray), [Shortcut](https://www.drupal.org/project/shortcut), [Telephone](https://www.drupal.org/project/telephone), [Text with Summary](https://www.drupal.org/project/text_with_summary), and [Toolbar](https://www.drupal.org/project/toolbar). It also removes the [Claro](https://www.drupal.org/project/claro), [Olivero](https://www.drupal.org/project/olivero), and [Stable 9](https://www.drupal.org/project/stable9) themes. For the full list, see the [Drupal 12 release notes](https://www.drupal.org/project/drupal/releases/12.0.0).
 
 <Alert title="Warning" type="danger">
@@ -118,7 +124,7 @@ Drupal 11.5 replaces [Search](https://www.drupal.org/project/search), [Toolbar](
 
 After the Drupal 12 update, finish these steps:
 
-- **Search.** Enable the submodules your site uses (`search_node`, `search_user`, `search_help`). Drush 15 takes the modules as one comma-separated list:
+- **Search:** Enable the submodules your site uses (`search_node`, `search_user`, `search_help`). Drush 15 takes the modules as one comma-separated list:
 
   ```bash{promptUser: user}
   terminus drush <site>.<multidev> -- en search_node,search_user -y
@@ -128,12 +134,12 @@ After the Drupal 12 update, finish these steps:
 
   To use Solr instead of the Search module's database search, see [Pantheon Search](/pantheon-search).
 
-- **Toolbar.** If the Navigation module is enabled, the classic toolbar doesn't appear until you uninstall Navigation.
+- **Toolbar:** If the Navigation module is enabled, the classic toolbar doesn't appear until you uninstall Navigation.
 
 #### Themes
 
-- **Claro.** If Claro is your administration theme, switch to the Default Admin theme in **Appearance**, or install the contributed [Claro](https://www.drupal.org/project/claro) theme and keep it enabled.
-- **Olivero and Stable 9.** If your front-end theme is Olivero, or a subtheme of yours is based on Stable 9, install the contributed [Olivero](https://www.drupal.org/project/olivero) or [Stable 9](https://www.drupal.org/project/stable9) theme with Composer and keep it enabled.
+- **Claro:** If Claro is your administration theme, switch to the Default Admin theme in **Appearance**, or install the contributed [Claro](https://www.drupal.org/project/claro) theme and keep it enabled.
+- **Olivero and Stable 9:** If your front-end theme is Olivero, or a subtheme of yours is based on Stable 9, install the contributed [Olivero](https://www.drupal.org/project/olivero) or [Stable 9](https://www.drupal.org/project/stable9) theme with Composer and keep it enabled.
 
 #### Modules with no replacement
 
