@@ -109,7 +109,7 @@ git push origin <multidev>
 If you skip a replacement:
 
 - `drush updatedb` stops with "Requirements check reports errors" and lists what is missing, for example "Removed core modules: Contact" or "Missing text_with_summary field type".
-- If you skip Telephone, `/user/login` also returns an HTTP 500 error.
+- If you skip Telephone, the site can return an HTTP 500 error, for example on `/user/login`, because Drupal can't find the Telephone field type.
 
 Install the missing replacement, then run `drush updatedb` again.
 
@@ -140,10 +140,6 @@ If Claro is your administration theme, switch to the Default Admin theme in **Ap
 #### Modules with no replacement
 
 Migrate Drupal, Migrate Drupal UI, and the Navigation Top Bar module have no contributed replacement. Uninstall them. If you still need to migrate content from Drupal 6 or 7, finish that migration on Drupal 11 first, because Drupal 12 removes the core migration path.
-
-#### Check for missing replacements
-
-After the upgrade, check the status report (**Reports** > **Status report**), because Drush can skip the warnings that `update.php` shows for missing modules. For problems after the upgrade, see [Troubleshooting](#troubleshooting).
 
 ### Update and scan your code
 
