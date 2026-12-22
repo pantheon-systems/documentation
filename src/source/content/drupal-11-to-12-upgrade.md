@@ -106,7 +106,7 @@ git commit -m "Add replacements for modules removed in Drupal 12"
 git push origin <multidev>
 ```
 
-If you skip a replacement, the removed module is missing after the upgrade, and you can get errors such as:
+If you skip a replacement, a removed module is missing after the upgrade. This triggers missing module errors, broken field dependencies, or Composer conflicts. For example:
 
 - `drush updatedb` throws the error "Requirements check reports errors" and lists what is missing, for example "Removed core modules: Contact" or "Missing text_with_summary field type".
 - The status report (**Reports** > **Status report**) lists errors for the missing modules.
