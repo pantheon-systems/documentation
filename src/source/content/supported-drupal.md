@@ -48,6 +48,8 @@ Create a Drupal 12 site with Terminus:
 terminus site:create <site-name> "<site-label>" drupal-12-composer-managed --org=<org>
 ```
 
+Refer to [Create a New CMS Site](/guides/getstarted/addsite/#create-a-new-cms-site) for how to create a new Drupal 12 site from the Pantheon dashboard.
+
 ### What's new in Drupal 12
 
 * **A modern foundation.** Drupal 12 runs on PHP 8.5, Symfony 8, HTMX 4, and PHPUnit 12.
