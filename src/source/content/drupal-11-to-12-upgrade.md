@@ -106,7 +106,7 @@ git commit -m "Add replacements for modules removed in Drupal 12"
 git push origin <multidev>
 ```
 
-If you skip a replacement, `drush updatedb` throws the error "Requirements check reports errors" and lists what is missing, for example "Removed core modules: Contact" or "Missing text_with_summary field type". If you skip Telephone, the site can also return an HTTP 500 error, for example on `/user/login`, because Drupal can't find the Telephone field type. Install the missing replacement, then run `drush updatedb` again.
+If you skip a replacement, `drush updatedb` throws the error "Requirements check reports errors" and lists what is missing, for example "Removed core modules: Contact" or "Missing text_with_summary field type". If you skip Telephone, the site can also return an HTTP 500 error, for example on `/user/login`. Install the missing replacement, then run `drush updatedb` again.
 
 #### Install in the Drupal 12 update
 
