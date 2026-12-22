@@ -106,12 +106,7 @@ git commit -m "Add replacements for modules removed in Drupal 12"
 git push origin <multidev>
 ```
 
-If you skip a replacement, Drupal 12 can't find the module that core used to provide, and you get missing module errors. For example:
-
-- `drush updatedb` fails with "Requirements check reports errors. Resolve them and run updatedb again." It lists each problem: "Removed core modules" and "Removed core themes" (the contributed projects that you need to add), "Missing or invalid modules" (for example `search_node` or `text_with_summary`), and "Missing text_with_summary field type".
-- Pages that depend on the module return an HTTP 500 error. For example, `/search/node` shows "The website encountered an unexpected error" when Search is missing, and `/user/login` returns a 500 error when Telephone is missing.
-
-Install the missing replacements, then run `drush updatedb` again.
+If you skip a replacement, `drush updatedb` fails with "Requirements check reports errors" and lists the missing modules, themes, and field types. Install them, then run `drush updatedb` again.
 
 #### Install in the Drupal 12 update
 
