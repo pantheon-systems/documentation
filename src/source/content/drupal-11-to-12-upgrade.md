@@ -201,8 +201,6 @@ Changing the database type migrates the data after you push, which can take a fe
 
 Pantheon migrates to MySQL 8.4 only from MariaDB 10.6, so every environment (Dev, Test, and Live) must run MariaDB 10.6 first. If an environment runs an older version, push `version: 10.6`, deploy it to Test and Live, and wait for each upgrade to finish before you push `type: mysql`. For the steps, see [Migrating to MySQL 8.4](/guides/mariadb-mysql/mysql-84). If you run into problems, see [Troubleshooting](/guides/mariadb-mysql/mysql-84#troubleshooting).
 
-If you skip the migration, the Drupal 12 database updates fail. See [Troubleshooting](#troubleshooting).
-
 </Alert>
 
 When the migration finishes, confirm that the site runs on the PHP version you set in the status report (**Reports** > **Status report**, or `/admin/reports/status`).
