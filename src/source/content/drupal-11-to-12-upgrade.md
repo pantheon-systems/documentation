@@ -203,7 +203,7 @@ Every environment (Dev, Test, and Live) must run MariaDB 10.6 first, as noted in
 
 </Alert>
 
-If you skip the database change, `drush updatedb` fails with an error such as "The database server version 10.6 is less than the minimum required version 10.11". When the migration finishes, confirm that the site runs on the PHP version you set in the status report (**Reports** > **Status report**, or `/admin/reports/status`).
+When the migration finishes, confirm that the site runs on the PHP version you set in the status report (**Reports** > **Status report**, or `/admin/reports/status`).
 
 ### Deploy the Drupal 11 changes
 
