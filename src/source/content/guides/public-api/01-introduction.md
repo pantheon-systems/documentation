@@ -37,3 +37,4 @@ The complete, interactive API reference is available at [api.pantheon.io/docs](h
 1. [Authenticate with the Public API](/guides/public-api/authentication): create a Personal Access Token and make your first request.
 1. [Get site information](/guides/public-api/sites): look up a site by its UUID or name.
 1. [Start and monitor workflows](/guides/public-api/workflows): create a multidev environment and poll for completion.
+1. [Deprecated endpoints](/guides/public-api/deprecations): recognize deprecation headers and find the replacement.
