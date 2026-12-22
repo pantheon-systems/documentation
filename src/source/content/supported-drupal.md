@@ -83,7 +83,7 @@ Drupal 12 compatibility for Pantheon's modules is in progress. These modules sup
 * Pantheon Advanced Page Cache [version 2.5.0](https://www.drupal.org/project/pantheon_advanced_page_cache/releases/2.5.0)
 * Pantheon Secrets [version 1.1.3](https://www.drupal.org/project/pantheon_secrets/releases/1.1.3)
 * Pantheon Domain Masking [version 2.3.0](https://github.com/pantheon-systems/pantheon_domain_masking/releases/tag/2.3.0)
-* [Search API Pantheon](https://www.drupal.org/project/search_api_pantheon) on its development branch (`8.x-dev`) until a stable release ships
+* Search API Pantheon [development branch (`8.x-dev`)](https://www.drupal.org/project/search_api_pantheon/releases/8.x-dev) until a stable release ships
 
 Install Search API Pantheon with the development branch of Search API Solr:
 
