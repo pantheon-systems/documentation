@@ -199,7 +199,9 @@ database:
 
 Changing the database type migrates the data after you push, which can take a few minutes. Wait for it to finish in the Site Dashboard before you continue.
 
-Every environment (Dev, Test, and Live) must run MariaDB 10.6 first, as noted in [Before you begin](#before-you-begin). If an environment runs an older version, push `version: 10.6`, deploy it to Test and Live, and wait for each upgrade to finish before you push `type: mysql`. For the steps, see [Migrating to MySQL 8.4](/guides/mariadb-mysql/mysql-84). If you run into problems, see [Troubleshooting](/guides/mariadb-mysql/mysql-84#troubleshooting).
+Before you push `type: mysql`, make sure that Dev, Test, and Live all run MariaDB 10.6. If an environment runs an older version, push `version: 10.6`, deploy it to Test and Live, and wait for each upgrade to finish first. For the steps, see [Migrating to MySQL 8.4](/guides/mariadb-mysql/mysql-84). If you run into problems, see [Troubleshooting](/guides/mariadb-mysql/mysql-84#troubleshooting).
+
+If you skip the migration, the Drupal 12 database updates fail with an error such as "The database server version 10.6 is less than the minimum required version 10.11".
 
 </Alert>
 
