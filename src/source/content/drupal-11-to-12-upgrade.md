@@ -108,11 +108,10 @@ git push origin <multidev>
 
 If you skip a replacement, Drupal 12 can't find the module that core used to provide, and you get missing module errors. For example:
 
-- `drush updatedb` throws the error "Requirements check reports errors" and lists what is missing, for example "Removed core modules: Contact" or "Missing text_with_summary field type".
-- The status report (**Reports** > **Status report**) lists errors for the missing modules.
-- Pages return an HTTP 500 error. For example, `/user/login` returns one when Telephone is missing.
+- `drush updatedb` fails with "Requirements check reports errors. Resolve them and run updatedb again." It lists each problem: "Removed core modules" and "Removed core themes" (the contributed projects that you need to add), "Missing or invalid modules" (for example `search_node` or `text_with_summary`), and "Missing text_with_summary field type".
+- Pages that depend on the module return an HTTP 500 error. For example, `/search/node` shows "The website encountered an unexpected error" when Search is missing, and `/user/login` returns a 500 error when Telephone is missing.
 
-Install the missing replacement, then run `drush updatedb` again.
+Install the missing replacements, then run `drush updatedb` again.
 
 #### Install in the Drupal 12 update
 
@@ -203,7 +202,7 @@ Every environment (Dev, Test, and Live) must run MariaDB 10.6 first, as noted in
 
 </Alert>
 
-When the migration finishes, confirm that the site runs on the PHP version you set in the status report (**Reports** > **Status report**, or `/admin/reports/status`).
+If you skip the database change, `drush updatedb` fails with an error such as "The database server version 10.6 is less than the minimum required version 10.11". When the migration finishes, confirm that the site runs on the PHP version you set in the status report (**Reports** > **Status report**, or `/admin/reports/status`).
 
 ### Deploy the Drupal 11 changes
 
