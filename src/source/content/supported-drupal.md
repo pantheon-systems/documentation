@@ -125,6 +125,19 @@ The Drupal 12 upstream on Pantheon includes a `settings.php` that always defines
 
 For more information, see [Drupal core issue #3594320](https://www.drupal.org/project/drupal/issues/3594320).
 
+#### Site Audit tool
+The [Site Audit](https://drupal.org/project/site_audit) tool isn't available on Drupal 12 sites that use Drush 15. Its command, `aa`, returns an error:
+
+```bash{promptUser: user}
+terminus drush <site>.<env> -- aa
+```
+
+```text
+Command "aa" is not defined.
+```
+
+Pantheon doesn't support the Site Audit tool on Drush 15 yet. The Site Audit checks in [Launch Check](/drupal-launch-check) rely on this command, so they may not appear or update on these sites.
+
 ## Drupal 10 and 11 on Pantheon
 Refer to [Create a New CMS Site](/guides/getstarted/addsite/#create-a-new-cms-site) for how to create a new Drupal 10 or 11 site from the Pantheon dashboard.
 
