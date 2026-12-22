@@ -106,7 +106,7 @@ git commit -m "Add replacements for modules removed in Drupal 12"
 git push origin <multidev>
 ```
 
-If you skip a replacement, running the database updates fails with "Requirements check reports errors" and lists what's missing, for example "Removed core modules: Contact" or "Missing text_with_summary field type". A missing field type can also cause HTTP 500 errors when Drupal loads the field definitions. Install the missing replacements, then run the database updates again.
+If you skip a replacement, running the database updates fails with "Requirements check reports errors" and lists what's missing, for example "Removed core modules: Contact" or "Missing text_with_summary field type". A missing field type, such as Telephone, can also cause HTTP 500 errors when Drupal loads the field definitions, for example on `/user/login`. Install the missing replacements, then run the database updates again.
 
 #### Install in the Drupal 12 update
 
