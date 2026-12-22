@@ -108,7 +108,7 @@ git push origin <multidev>
 
 If you skip a replacement:
 
-- `drush updatedb` fails with the error "Requirements check reports errors". The error names what is missing, for example "Removed core modules: Contact" or "Missing text_with_summary field type".
+- `drush updatedb` stops with "Requirements check reports errors" and lists what is missing, for example "Removed core modules: Contact" or "Missing text_with_summary field type".
 - If you skip Telephone, `/user/login` also returns an HTTP 500 error.
 
 Install the missing replacement, then run `drush updatedb` again.
@@ -117,7 +117,7 @@ Install the missing replacement, then run `drush updatedb` again.
 
 <Alert title="Note" type="info">
 
-Drupal 11.5 replaces [Search](https://www.drupal.org/project/search), [Toolbar](https://www.drupal.org/project/toolbar), and [Shortcut](https://www.drupal.org/project/shortcut), so `composer require drupal/search drupal/toolbar drupal/shortcut` reports "Nothing to modify in lock file" and installs nothing. Add the ones that your site uses to `composer.json` in the same Composer update that moves core to Drupal 12. The commands are in [Move to Drupal 12](#move-to-drupal-12). If you skip them, `drush updatedb` fails with the same "Requirements check reports errors" error.
+Drupal 11.5 replaces [Search](https://www.drupal.org/project/search), [Toolbar](https://www.drupal.org/project/toolbar), and [Shortcut](https://www.drupal.org/project/shortcut), and Composer treats them as already installed. `composer require drupal/search drupal/toolbar drupal/shortcut` reports "Nothing to modify in lock file" and installs nothing. You can't install them until core moves to Drupal 12, so add the ones that your site uses to `composer.json` in the same Composer update that moves core to Drupal 12. The commands are in [Move to Drupal 12](#move-to-drupal-12). If you skip them, `drush updatedb` stops with the same "Requirements check reports errors" error.
 
 </Alert>
 
