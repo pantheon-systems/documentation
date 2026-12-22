@@ -106,7 +106,7 @@ git commit -m "Add replacements for modules removed in Drupal 12"
 git push origin <multidev>
 ```
 
-If you skip a replacement, `drush updatedb` fails with "Requirements check reports errors" and lists the missing modules, themes, and field types. Install them, then run `drush updatedb` again.
+If you skip a replacement, running the database updates with `drush updatedb` fails with "Requirements check reports errors" and lists the missing modules, themes, and field types. Install them, then run the database updates again.
 
 #### Install in the Drupal 12 update
 
