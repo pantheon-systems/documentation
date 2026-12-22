@@ -85,7 +85,7 @@ Test the upgrade on a [Multidev](/guides/multidev) environment before it reaches
 
 ### Handle removed modules and themes
 
-On Drupal 11, handle each module and theme that Drupal 12 removed from core and that your site uses. The Upgrade Status module lists them. Drupal 12 removes these core modules: [Ban](https://www.drupal.org/project/ban), [Contact](https://www.drupal.org/project/contact), Field Layout, [History](https://www.drupal.org/project/history), Migrate Drupal, Migrate Drupal UI, Navigation Top Bar, [Search](https://www.drupal.org/project/search), [Settings Tray](https://www.drupal.org/project/settings_tray), [Shortcut](https://www.drupal.org/project/shortcut), [Telephone](https://www.drupal.org/project/telephone), [Text with Summary](https://www.drupal.org/project/text_with_summary), and [Toolbar](https://www.drupal.org/project/toolbar). It also removes the [Claro](https://www.drupal.org/project/claro), [Olivero](https://www.drupal.org/project/olivero), and [Stable 9](https://www.drupal.org/project/stable9) themes. For the full list, see the [Drupal 12 release notes](https://www.drupal.org/project/drupal/releases/12.0.0).
+On Drupal 11, handle each module and theme that Drupal 12 removed from core and that your site uses. The Upgrade Status module lists them. Drupal 12 removes these core modules: [Ban](https://www.drupal.org/project/ban), [Contact](https://www.drupal.org/project/contact), [Field Layout](https://www.drupal.org/project/field_layout), [History](https://www.drupal.org/project/history), Migrate Drupal, Migrate Drupal UI, Navigation Top Bar, [Search](https://www.drupal.org/project/search), [Settings Tray](https://www.drupal.org/project/settings_tray), [Shortcut](https://www.drupal.org/project/shortcut), [Telephone](https://www.drupal.org/project/telephone), [Text with Summary](https://www.drupal.org/project/text_with_summary), and [Toolbar](https://www.drupal.org/project/toolbar). It also removes the [Claro](https://www.drupal.org/project/claro), [Olivero](https://www.drupal.org/project/olivero), and [Stable 9](https://www.drupal.org/project/stable9) themes. For the full list, see the [Drupal 12 release notes](https://www.drupal.org/project/drupal/releases/12.0.0).
 
 <Alert title="Warning" type="danger">
 
@@ -97,7 +97,7 @@ Check each replacement, because the Drupal Security Team doesn't cover all of th
 
 #### Install on Drupal 11
 
-Install the replacements for the modules that your site uses, and leave them enabled: `drupal/telephone`, `drupal/contact`, `drupal/history`, and `drupal/text_with_summary`.
+Install the replacements for the modules that your site uses, and leave them enabled: `drupal/telephone`, `drupal/contact`, `drupal/history`, `drupal/text_with_summary`, `drupal/ban`, and `drupal/field_layout`.
 
 ```bash{promptUser: user}
 composer require drupal/<project>
@@ -112,7 +112,7 @@ If you skip a replacement, `drush updatedb` throws the error "Requirements check
 
 <Alert title="Note" type="info">
 
-Drupal 11.5 replaces [Search](https://www.drupal.org/project/search), [Toolbar](https://www.drupal.org/project/toolbar), and [Shortcut](https://www.drupal.org/project/shortcut), and Composer treats them as already installed. `composer require drupal/search drupal/toolbar drupal/shortcut` reports "Nothing to modify in lock file" and installs nothing. You can't install them until core moves to Drupal 12, so add the ones that your site uses to `composer.json` in the same Composer update that moves core to Drupal 12. The commands are in [Move to Drupal 12](#move-to-drupal-12). If you skip them, `drush updatedb` throws the same "Requirements check reports errors" error.
+Drupal 11.5 replaces [Search](https://www.drupal.org/project/search), [Toolbar](https://www.drupal.org/project/toolbar), [Shortcut](https://www.drupal.org/project/shortcut), and [Settings Tray](https://www.drupal.org/project/settings_tray), and Composer treats them as already installed. `composer require drupal/search drupal/toolbar drupal/shortcut drupal/settings_tray` reports "Nothing to modify in lock file" and installs nothing. You can't install them until core moves to Drupal 12, so add the ones that your site uses to `composer.json` in the same Composer update that moves core to Drupal 12. The commands are in [Move to Drupal 12](#move-to-drupal-12). If you skip them, `drush updatedb` throws the same "Requirements check reports errors" error.
 
 </Alert>
 
@@ -121,8 +121,10 @@ After the Drupal 12 update, finish these steps:
 - **Search.** Enable the submodules your site uses (`search_node`, `search_user`, `search_help`). Drush 15 takes the modules as one comma-separated list:
 
   ```bash{promptUser: user}
-  terminus drush <site>.<multidev> -- en search_node,search_user
+  terminus drush <site>.<multidev> -- en search_node,search_user -y
   ```
+
+  Enabling a module reaches Dev, Test, and Live the same way as an uninstall does (see [Deploy the Drupal 11 changes](#deploy-the-drupal-11-changes)). If your site uses configuration management, export the configuration with `config:export` and commit it. If it doesn't, run the same command in each environment.
 
   To use Solr instead of the Search module's database search, see [Pantheon Search](/pantheon-search).
 
@@ -130,7 +132,8 @@ After the Drupal 12 update, finish these steps:
 
 #### Themes
 
-If Claro is your administration theme, switch to the Default Admin theme in **Appearance**, or install the contributed [Claro](https://www.drupal.org/project/claro) theme and keep it enabled.
+- **Claro.** If Claro is your administration theme, switch to the Default Admin theme in **Appearance**, or install the contributed [Claro](https://www.drupal.org/project/claro) theme and keep it enabled.
+- **Olivero and Stable 9.** If your front-end theme is Olivero, or a subtheme of yours is based on Stable 9, install the contributed [Olivero](https://www.drupal.org/project/olivero) or [Stable 9](https://www.drupal.org/project/stable9) theme with Composer and keep it enabled.
 
 #### Modules with no replacement
 
@@ -176,7 +179,7 @@ Migrate Drupal, Migrate Drupal UI, and the Navigation Top Bar module have no con
 
 ### Set PHP 8.5 and MySQL 8.4
 
-On Pantheon, Drupal 12 runs on PHP 8.5 and [MySQL 8.4](/guides/mariadb-mysql/mysql-84). If your site already uses both, skip this section. Otherwise, set the PHP version and move the database to MySQL 8.4 on Drupal 11, so the database migration is finished before the Drupal 12 code arrives. If the site already runs PHP 8.5, keep it. Add or update these keys in `pantheon.yml`, then commit and push to the Multidev:
+On Pantheon, Drupal 12 runs on PHP 8.5 and [MySQL 8.4](/guides/mariadb-mysql/mysql-84). If your site already uses both, skip this section. Otherwise, set the PHP version and move the database to MySQL 8.4 on Drupal 11, so the database migration is finished before the Drupal 12 code arrives. Add or update these keys in `pantheon.yml`, then commit and push to the Multidev:
 
 ```yaml:title=pantheon.yml
 api_version: 1
@@ -190,7 +193,7 @@ database:
 
 Changing the database type migrates the data after you push, which can take a few minutes. Wait for it to finish in the Site Dashboard before you continue.
 
-Pantheon migrates to MySQL 8.4 only from MariaDB 10.6, so every environment (Dev, Test, and Live) must run MariaDB 10.6 first. If an environment runs an older version, push `version: 10.6`, deploy it to Test and Live, and wait for each upgrade to finish before you push `type: mysql`. For the steps, see [Migrating to MySQL 8.4](/guides/mariadb-mysql/mysql-84). If you run into problems, see [Troubleshooting](/guides/mariadb-mysql/mysql-84#troubleshooting).
+Every environment (Dev, Test, and Live) must run MariaDB 10.6 first, as noted in [Before you begin](#before-you-begin). If an environment runs an older version, push `version: 10.6`, deploy it to Test and Live, and wait for each upgrade to finish before you push `type: mysql`. For the steps, see [Migrating to MySQL 8.4](/guides/mariadb-mysql/mysql-84). If you run into problems, see [Troubleshooting](/guides/mariadb-mysql/mysql-84#troubleshooting).
 
 </Alert>
 
@@ -212,13 +215,13 @@ Deploy the Drupal 11 changes, including any PHP and database changes, to Dev, Te
 
 Every uninstall has now reached Dev, Test, and Live, so the code of those modules and themes is no longer needed. Remove it here. It deploys with the Drupal 12 changes.
 
-1. Remove the code of the modules and themes you uninstalled, including the Upgrade Status module. Core modules have no code to remove. Don't run an update yet:
+Remove the code of the modules and themes you uninstalled, including the Upgrade Status module. Core modules have no code to remove. Don't run an update yet:
 
-   ```bash{promptUser: user}
-   composer remove drupal/upgrade_status drupal/<module> --no-update
-   ```
+```bash{promptUser: user}
+composer remove drupal/upgrade_status drupal/<module> --no-update
+```
 
-   Replace `<module>` with each contributed module or theme package you uninstalled, and leave it out if there are none. Composer ignores a package that isn't in `composer.json`. If you committed a module's code by hand, delete its directory with `git rm -r` instead.
+Replace `<module>` with each contributed module or theme package you uninstalled, and leave it out if there are none. Composer ignores a package that isn't in `composer.json`. If you committed a module's code by hand, delete its directory with `git rm -r` instead.
 
 ### Move to Drupal 12
 
@@ -230,7 +233,7 @@ Every uninstall has now reached Dev, Test, and Live, so the code of those module
    - `drush/drush`: `15.0.0-rc1`. Drush 15 is still a release candidate. Update the pin to `^15` when a stable Drush 15 release is out.
    - `chi-teck/drupal-code-generator`: `4.x-dev`. Drush 15 depends on it, and its stable releases don't support Symfony 8. Remove the pin when a stable release does.
    - `composer/installers`: `^2.4`
-   - `drupal/search`, `drupal/toolbar`, and `drupal/shortcut`, only if your site uses them. Install them here, in the same update as the core bump (see [Install in the Drupal 12 update](#install-in-the-drupal-12-update)). In testing, `drupal/search` 1.0.0, `drupal/toolbar` 2.0.0, and `drupal/shortcut` 2.0.0 worked.
+   - `drupal/search`, `drupal/toolbar`, `drupal/shortcut`, and `drupal/settings_tray`, only if your site uses them. Install them here, in the same update as the core bump (see [Install in the Drupal 12 update](#install-in-the-drupal-12-update)). In testing, `drupal/search` 1.0.0, `drupal/toolbar` 2.0.0, and `drupal/shortcut` 2.0.0 worked.
    - `symfony/runtime`: Drupal 11.4 and later need `"symfony/runtime": true` in `config.allow-plugins`. Your site might already have it. If it doesn't, the first command below adds it.
 
    Run these commands to set them:
@@ -241,12 +244,13 @@ Every uninstall has now reached Dev, Test, and Live, so the code of those module
    composer require 'drupal/core-dev:^12' --dev --no-update
    ```
 
-   If your site uses Search, Toolbar, or Shortcut, run the commands for the ones it uses:
+   If your site uses Search, Toolbar, Shortcut, or Settings Tray, run the commands for the ones it uses:
 
    ```bash{promptUser: user}
    composer require 'drupal/search:^1.0' --no-update
    composer require 'drupal/toolbar:^2.0' --no-update
    composer require 'drupal/shortcut:^2.0' --no-update
+   composer require 'drupal/settings_tray:^1.0' --no-update
    ```
 
 1. Run the update locally. Composer updates core and, where a module's version constraint allows it, moves that module to a release that supports Drupal 12. Fix any version conflicts that Composer reports:
@@ -287,7 +291,7 @@ Before you deploy to an environment, [create a backup](/guides/backups/create-ba
 
 You can merge and deploy from the Site Dashboard or with Terminus. The steps below use Terminus. For the Dashboard, see [Pantheon Workflow](/pantheon-workflow).
 
-You follow this section twice: once to deploy the Drupal 11 changes, and again to deploy the Drupal 12 changes.
+You follow this section twice: once to deploy the Drupal 11 changes, and again to deploy the Drupal 12 changes. Drupal 11 sites run Drush 13 and Drupal 12 sites run Drush 15. The `-y` flag works with `config:import`, `en`, and `pm:uninstall` in both versions. Only `updatedb` differs: Drush 15 has no `-y`, so use `--no-interaction`.
 
 1. Test the site on the Multidev environment against everything it does in production. Check that the status report and logs show no new errors, that all features work as before, and that add-ons and integrations behave as before.
 
