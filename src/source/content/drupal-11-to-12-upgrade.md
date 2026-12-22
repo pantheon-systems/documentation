@@ -201,7 +201,7 @@ Changing the database type migrates the data after you push, which can take a fe
 
 Before you push `type: mysql`, make sure that Dev, Test, and Live all run MariaDB 10.6. If an environment runs an older version, push `version: 10.6`, deploy it to Test and Live, and wait for each upgrade to finish first. For the steps, see [Migrating to MySQL 8.4](/guides/mariadb-mysql/mysql-84). If you run into problems, see [Troubleshooting](/guides/mariadb-mysql/mysql-84#troubleshooting).
 
-If you skip the migration, the Drupal 12 database updates fail with an error such as "The database server version 10.6 is less than the minimum required version 10.11".
+If you skip the migration, the Drupal 12 database updates fail. See [Troubleshooting](#troubleshooting).
 
 </Alert>
 
@@ -333,6 +333,10 @@ You follow this section twice: once to deploy the Drupal 11 changes, and again t
 The submodules `search_node` and `search_user` might not be enabled, for example if you enabled Search by hand on a fresh Drupal 11.5 install. Then `/search` and `/search/node` return an HTTP 404 or 500 error (it varies by site), even though `drush updatedb` and the requirements check report no errors. Enable the submodules your site uses, as described in [Install in the Drupal 12 update](#install-in-the-drupal-12-update).
 
 A site that was updated from an earlier Drupal 11 release already has them, because Drupal 11.4 and later install `search_node` and `search_user` with `search_update_11402` and `search_update_11403`. A fresh Drupal 11.5 install never runs those updates.
+
+### The Drupal 12 database updates fail on the database version
+
+The error reads "The database server version 10.6 is less than the minimum required version 10.11". The environment still runs MariaDB 10.6, because the MySQL 8.4 migration didn't happen or isn't finished. Complete the steps in [Set PHP 8.5 and MySQL 8.4](#set-php-85-and-mysql-84) for every environment, wait for each migration to finish, then run the database updates again.
 
 ## More resources
 
