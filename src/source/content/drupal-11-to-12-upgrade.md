@@ -332,9 +332,17 @@ The submodules `search_node` and `search_user` might not be enabled, for example
 
 A site that was updated from an earlier Drupal 11 release already has them, because Drupal 11.4 and later install `search_node` and `search_user` with `search_update_11402` and `search_update_11403`. A fresh Drupal 11.5 install never runs those updates.
 
-### The Drupal 12 database updates fail on the database version
+### Database updates fail with minimum required database server version error
 
-The error reads "The database server version 10.6 is less than the minimum required version 10.11". The environment still runs MariaDB 10.6, because the MySQL 8.4 migration didn't happen or isn't finished. Complete the steps in [Set PHP 8.5 and MySQL 8.4](#set-php-85-and-mysql-84) for every environment, wait for each migration to finish, then run the database updates again.
+The Drupal 12 database updates fail with this error:
+
+```text
+The database server version 10.6 is less than the minimum required version 10.11
+```
+
+On Pantheon, Drupal 12 requires MySQL 8.4. The MySQL 8.4 migration for the environment hasn't started or hasn't finished, so it still runs MariaDB 10.6.
+
+To fix it, complete the steps in [Set PHP 8.5 and MySQL 8.4](#set-php-85-and-mysql-84) for every environment. Wait until each migration finishes, then run the database updates again.
 
 ## More resources
 
