@@ -128,7 +128,7 @@ The Drupal 12 upstream on Pantheon includes a `settings.php` that always defines
 For more information, see [Drupal core issue #3594320](https://www.drupal.org/project/drupal/issues/3594320).
 
 #### Site Audit tool
-On Drupal 12 sites that use Drush 15, the Site Audit checks in [Launch Check](/drupal-launch-check) can fail to update. The [Site Audit tool](/drupal-launch-check#how-does-it-work) relies on Drush commands that `dr` doesn't have. Other information on the Status tab, such as Redis and database usage, still updates.
+The [Site Audit tool](/drupal-launch-check#how-does-it-work) doesn't support `dr` yet. On Drupal 12 sites that use Drush 15, the Site Audit checks in [Launch Check](/drupal-launch-check) might fail. Other information on the Status tab, such as Redis and database usage, will still show.
 
 ## Drupal 10 and 11 on Pantheon
 Drupal 10 reached its end of life on December 11, 2026. It no longer receives security updates from the Drupal community. Upgrade to Drupal 11 first, then Drupal 12. For more information, see the [related article](https://pantheon.io/learning-center/drupal/10-end-of-life).
