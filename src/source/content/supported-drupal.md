@@ -131,11 +131,11 @@ For more information, see [Drupal core issue #3594320](https://www.drupal.org/pr
 The [Site Audit tool](/drupal-launch-check#how-does-it-work) doesn't support `dr` yet. On Drupal 12 sites that use Drush 15, the Site Audit checks in [Launch Check](/drupal-launch-check) might fail. Other information on the Status tab, such as Redis and database usage, will still show.
 
 ## Drupal 10 and 11 on Pantheon
-Drupal 10 reached its end of life on December 11, 2026. It no longer receives security updates from the Drupal community. Upgrade to Drupal 11 first, then Drupal 12. For more information, see the [related article](https://pantheon.io/learning-center/drupal/10-end-of-life).
+Refer to [Create a New CMS Site](/guides/getstarted/addsite/#create-a-new-cms-site) for how to create a new Drupal 11 site from the Pantheon dashboard.
 
-Refer to [Create a New CMS Site](/guides/getstarted/addsite/#create-a-new-cms-site) for how to create a new Drupal 11 site from the Pantheon dashboard. Drupal 10 is no longer an option when you create a site in the dashboard. Pantheon will also remove Drupal 10 from Terminus site creation and from the Drupal upstreams on January 13, 2027. Existing Drupal 10 sites keep running.
+Drupal 10 reached its end of life on December 11, 2026. Drupal 10 is no longer an option when you create a site in the dashboard. Pantheon will also remove Drupal 10 from Terminus site creation and from the Drupal upstreams on January 13, 2027.
 
-If you already have a Drupal 10 site on Pantheon, follow [Upgrade Drupal 10 to Drupal 11](/drupal-10-to-11-upgrade) to upgrade your existing site to Drupal 11 via Composer. For the general process, see [How to upgrade from Drupal 10 to Drupal 11](https://www.drupal.org/docs/upgrading-drupal/upgrading-from-drupal-8-or-later/how-to-upgrade-from-drupal-10-to-drupal-11) on Drupal.org.
+Existing Drupal 10 sites keep running, but they no longer receive security updates from the Drupal community. [Upgrade to Drupal 11](/drupal-10-to-11-upgrade) with Composer as soon as possible, then [upgrade to Drupal 12](/drupal-11-to-12-upgrade). For the general process, see [How to upgrade from Drupal 10 to Drupal 11](https://www.drupal.org/docs/upgrading-drupal/upgrading-from-drupal-8-or-later/how-to-upgrade-from-drupal-10-to-drupal-11) on Drupal.org. For more information, see the [related article](https://pantheon.io/learning-center/drupal/10-end-of-life).
 
 ## Drupal 8 and 9 on Pantheon
 
