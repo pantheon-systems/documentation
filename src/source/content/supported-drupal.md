@@ -48,6 +48,8 @@ Create a Drupal 12 site with Terminus:
 terminus site:create <site-name> "<site-label>" drupal-12-composer-managed --org=<org>
 ```
 
+Refer to [Create a New CMS Site](/guides/getstarted/addsite/#create-a-new-cms-site) for how to create a new Drupal 12 site from the Pantheon dashboard.
+
 ### What's new in Drupal 12
 
 * **A modern foundation.** Drupal 12 runs on PHP 8.5, Symfony 8, HTMX 4, and PHPUnit 12.
@@ -81,7 +83,7 @@ Drupal 12 compatibility for Pantheon's modules is in progress. These modules sup
 * Pantheon Advanced Page Cache [version 2.5.0](https://www.drupal.org/project/pantheon_advanced_page_cache/releases/2.5.0)
 * Pantheon Secrets [version 1.1.3](https://www.drupal.org/project/pantheon_secrets/releases/1.1.3)
 * Pantheon Domain Masking [version 2.3.0](https://github.com/pantheon-systems/pantheon_domain_masking/releases/tag/2.3.0)
-* [Search API Pantheon](https://www.drupal.org/project/search_api_pantheon) on its development branch (`8.x-dev`) until a stable release ships
+* Search API Pantheon [development branch (`8.x-dev`)](https://www.drupal.org/project/search_api_pantheon/releases/8.x-dev) until a stable release ships
 
 Install Search API Pantheon with the development branch of Search API Solr:
 
@@ -125,12 +127,15 @@ The Drupal 12 upstream on Pantheon includes a `settings.php` that always defines
 
 For more information, see [Drupal core issue #3594320](https://www.drupal.org/project/drupal/issues/3594320).
 
+#### Site Audit tool
+The [Site Audit tool](/drupal-launch-check#how-does-it-work) doesn't support `dr` yet. On Drupal 12 sites that use Drush 15, the Site Audit checks in [Launch Check](/drupal-launch-check) might fail. Other information on the Status tab, such as Redis and database usage, will still show.
+
 ## Drupal 10 and 11 on Pantheon
-Refer to [Create a New CMS Site](/guides/getstarted/addsite/#create-a-new-cms-site) for how to create a new Drupal 10 or 11 site from the Pantheon dashboard.
+Refer to [Create a New CMS Site](/guides/getstarted/addsite/#create-a-new-cms-site) for how to create a new Drupal 11 site from the Pantheon dashboard.
 
-If you already have a Drupal 10 site on Pantheon, follow [Upgrade Drupal 10 to Drupal 11](/drupal-10-to-11-upgrade) to upgrade your existing site to Drupal 11 via Composer. For the general process, see [How to upgrade from Drupal 10 to Drupal 11](https://www.drupal.org/docs/upgrading-drupal/upgrading-from-drupal-8-or-later/how-to-upgrade-from-drupal-10-to-drupal-11) on Drupal.org.
+Drupal 10 [reached its end of life](https://www.drupal.org/psa-2026-12-11) on December 11, 2026. Drupal 10 is no longer an option when you create a site in the dashboard. Pantheon will also remove Drupal 10 from Terminus site creation and from the Drupal upstreams on January 13, 2027.
 
-Drupal 10 reached its end of life on December 11, 2026. It no longer receives security updates from the Drupal community. Upgrade to Drupal 11 first, then Drupal 12. For more information, see the [related article](https://pantheon.io/learning-center/drupal/10-end-of-life).
+Existing Drupal 10 sites keep running, but they no longer receive security updates from the Drupal community. [Upgrade to Drupal 11](/drupal-10-to-11-upgrade) with Composer as soon as possible, then [upgrade to Drupal 12](/drupal-11-to-12-upgrade). For more details, see [How to upgrade from Drupal 10 to Drupal 11](https://www.drupal.org/docs/upgrading-drupal/upgrading-from-drupal-8-or-later/how-to-upgrade-from-drupal-10-to-drupal-11) on Drupal.org.
 
 ## Drupal 8 and 9 on Pantheon
 
