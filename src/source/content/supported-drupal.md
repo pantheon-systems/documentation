@@ -135,7 +135,7 @@ Refer to [Create a New CMS Site](/guides/getstarted/addsite/#create-a-new-cms-si
 
 Drupal 10 [reached its end of life](https://www.drupal.org/psa-2026-12-11) on December 11, 2026. Drupal 10 is no longer an option when you create a site in the dashboard. Pantheon will also remove Drupal 10 from Terminus site creation and from the Drupal upstreams on January 13, 2027.
 
-Existing Drupal 10 sites keep running, but they no longer receive security updates from the Drupal community. [Upgrade to Drupal 11](/drupal-10-to-11-upgrade) with Composer as soon as possible, then [upgrade to Drupal 12](/drupal-11-to-12-upgrade). For the general process, see [How to upgrade from Drupal 10 to Drupal 11](https://www.drupal.org/docs/upgrading-drupal/upgrading-from-drupal-8-or-later/how-to-upgrade-from-drupal-10-to-drupal-11) on Drupal.org. For more information, see the [related article](https://pantheon.io/learning-center/drupal/10-end-of-life).
+Existing Drupal 10 sites keep running, but they no longer receive security updates from the Drupal community. [Upgrade to Drupal 11](/drupal-10-to-11-upgrade) with Composer as soon as possible, then [upgrade to Drupal 12](/drupal-11-to-12-upgrade). For more details, see [How to upgrade from Drupal 10 to Drupal 11](https://www.drupal.org/docs/upgrading-drupal/upgrading-from-drupal-8-or-later/how-to-upgrade-from-drupal-10-to-drupal-11) on Drupal.org.
 
 ## Drupal 8 and 9 on Pantheon
 
