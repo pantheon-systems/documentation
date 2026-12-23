@@ -297,7 +297,7 @@ Before you deploy to an environment, [create a backup](/guides/backups/create-ba
 
 You can merge and deploy from the Site Dashboard or with Terminus. The steps below use Terminus. For the Dashboard, see [Pantheon Workflow](/pantheon-workflow).
 
-You follow this section twice: once to deploy the Drupal 11 changes, and again to deploy the Drupal 12 changes. Drupal 11 sites run Drush 13 and Drupal 12 sites run Drush 15. The `-y` flag works with `config:import`, `en`, and `pm:uninstall` in both versions. Only `updatedb` differs: Drush 15 has no `-y`, so use `--no-interaction`.
+You follow this section twice: once to deploy the Drupal 11 changes, and again to deploy the Drupal 12 changes. The `-y` flag works with `config:import`, `en`, and `pm:uninstall` in all versions. For `updatedb`, use `--no-interaction` on Drush 15, and `-y` on earlier Drush versions.
 
 1. Test the site on the Multidev environment against everything it does in production. Check that the status report and logs show no new errors, that all features work as before, and that add-ons and integrations behave as before.
 
