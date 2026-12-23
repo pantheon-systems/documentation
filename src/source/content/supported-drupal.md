@@ -131,7 +131,7 @@ For more information, see [Drupal core issue #3594320](https://www.drupal.org/pr
 On Drupal 12 sites that use Drush 15, the Site Audit checks in [Launch Check](/drupal-launch-check) can fail to update. The [Site Audit tool](/drupal-launch-check#how-does-it-work) relies on Drush commands that `dr` doesn't have. Other information on the Status tab, such as Redis and database usage, still updates.
 
 ## Drupal 10 and 11 on Pantheon
-Refer to [Create a New CMS Site](/guides/getstarted/addsite/#create-a-new-cms-site) for how to create a new Drupal 10 or 11 site from the Pantheon dashboard.
+Refer to [Create a New CMS Site](/guides/getstarted/addsite/#create-a-new-cms-site) for how to create a new Drupal 11 site from the Pantheon dashboard. Drupal 10 is no longer an option when you create a site in the dashboard. Pantheon will also remove Drupal 10 from Terminus site creation and from the Drupal upstreams on January 13, 2027. Existing Drupal 10 sites keep running.
 
 If you already have a Drupal 10 site on Pantheon, follow [Upgrade Drupal 10 to Drupal 11](/drupal-10-to-11-upgrade) to upgrade your existing site to Drupal 11 via Composer. For the general process, see [How to upgrade from Drupal 10 to Drupal 11](https://www.drupal.org/docs/upgrading-drupal/upgrading-from-drupal-8-or-later/how-to-upgrade-from-drupal-10-to-drupal-11) on Drupal.org.
 
