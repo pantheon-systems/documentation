@@ -3,7 +3,7 @@ title: Upgrade Drupal 11 to Drupal 12
 description: Upgrade a Composer-managed Drupal 11 site on Pantheon to Drupal 12.
 contributors: [rkunjappan]
 tags: [composer, updates, multidev]
-reviewed: "2026-12-16"
+reviewed: "2026-12-29"
 contenttype: [doc]
 innav: [true]
 showtoc: true
