@@ -236,7 +236,7 @@ Replace `<module>` with each contributed module or theme package you uninstalled
    - `drupal/core-recommended` and `drupal/core-composer-scaffold`: `^12`
    - `drupal/core-dev`, in `require-dev`: `^12`
    - `pantheon-systems/drupal-integrations`: `^12`
-   - `drush/drush`: `15.0.0-rc1`. Drush 15 is still a release candidate. Update the pin to `^15` when a stable Drush 15 release is out.
+   - `drush/drush`: `^15`
    - `chi-teck/drupal-code-generator`: `4.x-dev`. Drush 15 depends on it, and its stable releases don't support Symfony 8. Remove the pin when a stable release does.
    - `composer/installers`: `^2.4`
    - `drupal/search`, `drupal/toolbar`, `drupal/shortcut`, and `drupal/settings_tray`, only if your site uses them. Install them here, in the same update as the core bump (see [Install in the Drupal 12 update](#install-in-the-drupal-12-update)). In testing, `drupal/search` 1.0.0, `drupal/toolbar` 2.0.0, and `drupal/shortcut` 2.0.0 worked.
