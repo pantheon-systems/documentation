@@ -29,7 +29,7 @@ The external repository integration is designed to work with Multidev environmen
 Our separate [GitHub Action](/github-actions) is designed for more customized workflows that might involve building code elsewhere and deploying to Pantheon. The external repository integration is designed for teams that want to use Pantheon as their build server.
 
 Currently, Pantheon executes a `composer install` command through our [Integrated Composer](/guides/integrated-composer) feature.
-If you need compilation of front-end assets in your WordPress or Drupal theme through something like `npm run build` you should use [our GitHub Action](https://github.com/pantheon-systems/push-to-pantheon) now and [follow this item on our roadmap for eventual inclusion of such functionality within a Pantheon-prodived build step](https://roadmap.pantheon.io/c/115-github-gitlab-and-bitbucket-integration).
+If you need compilation of front-end assets in your WordPress or Drupal theme through something like `npm run build` you should use [our GitHub Action](https://github.com/pantheon-systems/push-to-pantheon) now and [follow this item on our roadmap for eventual inclusion of such functionality within a Pantheon-provided build step](https://roadmap.pantheon.io/c/115-github-gitlab-and-bitbucket-integration).
 
 ### Security and Permissions
 
