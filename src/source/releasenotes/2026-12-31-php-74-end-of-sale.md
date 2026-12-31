@@ -1,7 +1,7 @@
 ---
 title: "PHP 7.4 is now End of Sale"
 published_date: "2026-12-31"
-published_at: ""
+published_at: "2026-12-31T17:54:50Z"
 categories: [infrastructure, deprecated, action-required]
 ---
 
