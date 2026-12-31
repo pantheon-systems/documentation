@@ -145,6 +145,10 @@ add_filter( 'wp_headers', 'additional_securityheaders' );
 
 **Note:** The headers are applied by PHP code when WordPress is invoked. This means that headers will not be added when directly accessing assets like `https://example.com/wp-content/uploads/2020/01/sample.json`.
 
+The example sets `X-Frame-Options` to `SAMEORIGIN` so only pages from the same origin can frame the page. If you also set `frame-ancestors` in an enforced Content Security Policy, modern browsers follow that directive instead.
+
+After deployment, inspect the response headers in your browser’s developer tools. For a public site, you can also use the [Ironfang Clickjacking Checker](https://ironfang.com/tools/clickjacking-checker) to see which framing restrictions apply to the home page.
+
 ## More Resources
 
 - [Secure Development on Pantheon](/guides/secure-development)
