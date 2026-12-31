@@ -21,6 +21,8 @@ If your organization bought the custom certificate add-on, you can manage your o
 
 Pantheon creates the private key when you generate the CSR and keeps it. You never see, handle, or send a private key.
 
+Existing custom certificates can't be transferred to the next-generation GCDN. Put a new certificate in place before March 31, 2027. Otherwise, visitors see security errors after the [automatic move](/guides/nextgen-gcdn/required-upgrade).
+
 ## Before you begin
 
 Be sure that you have:
@@ -113,5 +115,6 @@ Both commands ask for confirmation. Add `-y` to skip the prompt.
 
 - [Next-generation GCDN setup](/guides/nextgen-gcdn/setup)
 - [Next-generation GCDN FAQ](/guides/nextgen-gcdn/faq)
+- [Required Upgrade to the Next-generation GCDN](/guides/nextgen-gcdn/required-upgrade)
 - [Custom Certificates on Pantheon Advanced and Global CDN](/custom-certificates)
 - [GCDN Terminus plugin](https://github.com/pantheon-systems/terminus-gcdn-plugin)

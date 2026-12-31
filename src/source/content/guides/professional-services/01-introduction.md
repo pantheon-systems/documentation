@@ -1,7 +1,7 @@
 ---
 title: Pantheon Professional Services
 subtitle: Introduction
-description: Pantheon Professional Services include consulting, migrations, load testing, application performance and architecture, training, AGCDN, Managed Updates, and dedicated Customer Success Managers.
+description: Pantheon Professional Services include consulting, migrations, load testing, application performance and architecture, Advanced Edge (formerly AGCDN), Managed Updates, and dedicated Customer Success Managers.
 contenttype: [guide]
 innav: [true]
 categories: [help]
@@ -10,7 +10,7 @@ audience: [development, sysadmin]
 product: [--]
 integration: [--]
 tags: [services, migration, AGCDN, managed updates]
-reviewed: "2021-04-01"
+reviewed: "2026-12-18"
 showtoc: true
 permalink: docs/guides/professional-services
 editpath: professional-services/01-introduction.md
@@ -38,13 +38,13 @@ Visit the [Site Migrations](/guides/professional-services/website-migration-serv
 
 Pantheon's Managed Updates service keeps your site up to date with minimal interruption to end users. Allow Pantheon’s PS team to apply core and contributed plugin/module updates.
 
-Your Engagement Manager monitors the process and works with you to ensure that updates are being applied cleanly and tested, minimizing interference with your day-to-day operations.
+Updates are applied on a regular cadence with visual-regression testing before production. Repair work is not included: your team or agency fixes issues that updates cause.
 
 Visit our [Managed Updates](/guides/professional-services/managed-updates) doc, or [contact us](https://pantheon.io/professional-services/managed-updates?docs) for details.
 
-## Advanced Global CDN
+## Advanced Edge (formerly Advanced Global CDN)
 
-Implement additional services like IP-based geolocation, extended WAF, Image Optimization, and Domain Masking using our [Advanced Global CDN](/guides/professional-services/advanced-global-cdn) implementation.
+Advanced Edge is Pantheon's next-generation edge platform powered by Cloudflare. Professional Services manages migration for existing Advanced Global CDN customers. See [Advanced Edge](https://docs.pantheon.io/guides/nextgen-gcdn/advanced-edge) for details.
 
 **Advanced Global CDN process overview:**
 
@@ -77,12 +77,6 @@ The following services are not fulfilled by the Professional Services team but a
 ### Customer Success Management
 
 Pantheon Customer Success Managers (**CSMs**) work proactively with you, helping you build agile website operations, achieve business goals, adopt best practices, and stay ahead of the competition. A dedicated CSM is included for all Enterprise (contract) Accounts. Your dedicated CSM meets with you regularly to provide site performance audits, review team usage of the platform, extend early access to new features, and ensure that you are getting the most value possible from the platform. [Contact us](https://pantheon.io/contact-us) for details.
-
-### Expert Training
-
-Highly customized, one-on-one training from Pantheon's Developer Advocacy experts to help your development team apply custom workflows to active Pantheon projects. Tailored WebOps training for your entire team is also available.
-
-We review your current projects and workflow to deliver trainings designed specifically to improve website operations for your team. These trainings can be delivered remotely, on-site, or online for multiple offices. [Contact us](https://pantheon.io/learn-pantheon?docs) for details.
 
 ### Onboarding
 

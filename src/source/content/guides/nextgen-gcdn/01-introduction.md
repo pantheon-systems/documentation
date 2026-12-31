@@ -19,6 +19,8 @@ integration: [--]
 
 Pantheon's next-generation GCDN provides the same caching and content delivery you rely on today, plus new security features built into the CDN layer.
 
+Pantheon is moving every site to the next-generation GCDN. Upgrade by March 31, 2027, or Pantheon moves your site automatically as early as April 2027. See [Required Upgrade to the Next-generation GCDN](/guides/nextgen-gcdn/required-upgrade) for the setups to check first.
+
 <Alert title="Special instructions for Advanced Global CDN (AGCDN) sites" type="info">
 
 If your site uses [Advanced Global CDN (AGCDN)](/guides/agcdn) and you're already working with Pantheon on your migration, keep going. This guidance is for AGCDN sites that haven't started.
@@ -67,6 +69,8 @@ Keep in mind:
 - Verified bots (such as Googlebot and Bingbot) are allowed through automatically and do not need a token.
 
 After migrating to the next-generation GCDN, monitor your automated integrations (CI/CD tools, feed importers, monitoring services, API clients) to ensure they are not being blocked. If a service stops working, generate a bot bypass token and add it to that service's requests as described above. If the bypass token doesn't cover your situation, contact Pantheon support to request an exception.
+
+If Pantheon moves your site automatically before you've tested these services, bot protection may challenge their requests and cause them to fail. Upgrade and test first. See [Required Upgrade to the Next-generation GCDN](/guides/nextgen-gcdn/required-upgrade).
 
 ### User-Agent bypass
 
@@ -143,6 +147,8 @@ Sites using [customer-provided TLS certificates](/custom-certificates) are now s
 
 Organizations with the custom certificate add-on can generate CSRs and upload signed certificates themselves with Terminus. See [Custom certificates](/guides/nextgen-gcdn/custom-certificates).
 
+Existing custom certificates can't be transferred to the next-generation GCDN. Put a new certificate in place before March 31, 2027. Otherwise, visitors see security errors after the [automatic move](/guides/nextgen-gcdn/required-upgrade).
+
 ### Platform vanity domains
 
 Organization-owned [vanity hostnames](/guides/domains/vanity-domains) (e.g., `live-mysite.example-agency.com`) are fully supported. Migration for these sites is owned by our Professional Services team and coordinated through support — [open a support ticket](/guides/support/contact-support/) to get started.
@@ -191,4 +197,4 @@ Next-generation GCDN sites must use Terminus [version 4.1.9](https://github.com/
 
 ### CNAMEs to Platform Hostnames Not Supported
 
-Custom domains that use a CNAME in their DNS configuration pointing to a Pantheon platform hostname (for example, `live-yoursite.pantheonsite.io`) are not supported. Custom domains must resolve via A/AAAA records, or — after migration — via the CNAME values for the GCDN edge provided by the dashboard. Sites with a CNAME to a platform hostname will experience interruptions when migrated. See [Custom Domains](/guides/domains/custom-domains) and contact Pantheon Support before migration if affected.
+Custom domains that use a CNAME in their DNS configuration pointing to a Pantheon platform hostname (for example, `live-yoursite.pantheonsite.io`) are not supported. Custom domains must resolve via A/AAAA records, or — after migration — via the CNAME values for the GCDN edge provided by the dashboard. Sites with a CNAME to a platform hostname will experience interruptions when migrated. See [Custom Domains](/guides/domains/custom-domains) and contact Pantheon Support before migration if affected. This is one of the setups to address before the [automatic move](/guides/nextgen-gcdn/required-upgrade).

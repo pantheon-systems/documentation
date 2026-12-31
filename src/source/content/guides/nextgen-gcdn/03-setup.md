@@ -19,6 +19,8 @@ integration: [--]
 
 ## Setup
 
+Upgrade by March 31, 2027. Pantheon moves sites that haven't upgraded automatically as early as April 2027, and some setups can break when that happens. See [Required Upgrade to the Next-generation GCDN](/guides/nextgen-gcdn/required-upgrade) before you start.
+
 <Alert title="Special instructions for Advanced Global CDN (AGCDN) sites" type="info">
 
 If your site uses [Advanced Global CDN (AGCDN)](/guides/agcdn) and you're already working with Pantheon on your migration, keep going. This guidance is for AGCDN sites that haven't started.
@@ -286,3 +288,5 @@ When configuring your CDN, for each custom domain:
 If your CDN cannot set the outbound SNI independently of the configured origin hostname, it cannot be used in front of the next-generation GCDN. Azure Front Door currently has this limitation (see [Known Limitations](#known-limitations)).
 
 If the service in front of Pantheon is your own Cloudflare zone, use the [Orange-to-Orange configuration](/guides/nextgen-gcdn/o2o) instead.
+
+Upgrade before the [automatic move](/guides/nextgen-gcdn/required-upgrade). After the automatic move, your CDN's connection to Pantheon stops matching, and forwarded traffic may be rejected.

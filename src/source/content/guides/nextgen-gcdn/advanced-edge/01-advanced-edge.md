@@ -247,6 +247,8 @@ masking:
 
 ## Moving from AGCDN
 
+Complete your migration by March 31, 2027. Sites that haven't migrated by then are [moved automatically](/guides/nextgen-gcdn/required-upgrade) as early as April 2027, lose their advanced edge features, and may see errors or service interruptions.
+
 Pantheon migrates your AGCDN configuration for you, but a few behaviors differ on Advanced Edge. Each feature page has a "Moving from AGCDN" note. The main differences:
 
 - **Custom Error Pages:** you manage them in the Dashboard instead of Pantheon writing them for you. See [Custom Error Pages](/guides/nextgen-gcdn/advanced-edge/custom-error-pages).
