@@ -33,6 +33,12 @@ Start by getting the MySQL connection for the environment you want to access. To
 
 ## Create a New MySQL Connection
 
+<Alert title="Direct connections are restricted" type="danger">
+
+The **Standard (TCP/IP)** method below works only from an IP address on the allowlist. From any other address, set **Connection Method** to **Standard TCP/IP over SSH** and follow [Secure Connections to Pantheon Services](/guides/secure-development/ssh-tunnels).
+
+</Alert>
+
 1. Start MySQL Workbench and click the **+** icon on the top left of the screen to create a MySQL connection.
 
 1. Enter the information to connect to the database. The following fields are required:
