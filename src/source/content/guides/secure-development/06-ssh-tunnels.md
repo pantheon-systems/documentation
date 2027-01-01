@@ -28,6 +28,14 @@ There are currently two services on Pantheon that support SSH tunneling:
 
 - [Object Cache](/object-cache)
 
+<Alert title="Direct connections are restricted" type="danger">
+
+Pantheon blocks direct MySQL and Redis connections from outside the platform unless the source IP address is on an allowlist. From any other address, a direct connection times out, even with TLS. Connect through an SSH tunnel instead. Your site's own connections to these services are not affected.
+
+If a tool cannot use an SSH tunnel and connects from a static IP address that you control, [contact Support](/guides/support/contact-support) to request that the address be added.
+
+</Alert>
+
 You should consider [Secure Runtime Access](/guides/secure-development/secure-runtime-access) if you want to allow only SSH tunnels to access the dbserver.
 
 ## Prerequisites
@@ -40,15 +48,17 @@ You should consider [Secure Runtime Access](/guides/secure-development/secure-ru
 
 ## Create Secure Connection to MySQL using TLS
 
+TLS applies to direct connections, so this method works only from an IP address on the allowlist. From any other address, [create an SSH tunnel](#manually-create-an-ssh-tunnel-to-connect-to-a-mysql-database).
+
 Later versions of the MySQL client support the `--ssl` option. Using this command line option will encrypt your connection to the database server with TLS.
 
 First, determine if your MySQL client supports TLS.
 
 1. Run `man mysql`
 
-1. Search for the `--ssl` option. If you add the `--ssl` option to your command there is no need to setup an SSH tunnel as described below.
+1. Search for the `--ssl` option. If your address is on the allowlist and you add the `--ssl` option to your command, you do not need an SSH tunnel.
 
-Set up your SSH tunnel in Terminus:
+Connect with TLS through Terminus:
 
 1. Use the following Bash script to establish secure MySQL connections via TLS using the `—ssl` option and [Terminus](/terminus):
 

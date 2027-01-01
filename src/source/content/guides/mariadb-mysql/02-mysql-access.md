@@ -29,6 +29,12 @@ Due to the nature of our platform, the connection information will change from t
 
 ### Access Your Database Directly
 
+<Alert title="Direct connections are restricted" type="danger">
+
+Pantheon blocks direct database connections from outside the platform unless the source IP address is on an allowlist. From any other address, the connection times out. [Connect through an SSH tunnel](/guides/secure-development/ssh-tunnels) instead.
+
+</Alert>
+
 You cannot access the database directly if you have purchased [Secure Runtime Access](/guides/secure-development/secure-runtime-access).
 
 The database credentials for each site environment are located in your Site Dashboard.
@@ -174,6 +180,14 @@ This error occurs when a request is sent to a database server that is in sleep m
 ```bash{promptUser: user}
 terminus env:wake <site>.<env>
 ```
+
+### Connection Times Out from Your Computer or an External Service
+
+```sql
+ERROR 2002 (HY000): Can't connect to server on 'dbserver.$ENV.$SITE.drush.in' (115)
+```
+
+If the environment is awake and a direct connection still times out, your IP address is probably not on the allowlist. [Connect through an SSH tunnel](/guides/secure-development/ssh-tunnels).
 
 ### Can't Connect to Local MySQL Server Through Socket
 
